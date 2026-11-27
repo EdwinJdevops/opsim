@@ -1,5 +1,11 @@
 # v0.3 candidate: executed results
 
+The later storage and operator implementation has a separate
+[validation record](implementation-v0.4/validation.json): 30 tests, three repeated
+13-case native matrices, the four-case process-crash probe, expected repair exit
+codes and the 13-case Chaos Toolkit adapter run passed locally. These results
+remain internal. Earlier evidence below belongs to its recorded source revision.
+
 Date: 2026-11-25. Scope: internal audit and validation on Linux x86_64, Python 3.12.14.
 
 ## Frozen v0.2 challenge

@@ -7,7 +7,8 @@ The priorities below are engineering decisions, not market statistics.
 | Gate | Current evidence or gap | Evidence required to close the gate |
 | --- | --- | --- |
 | Evaluator validity | Internal repairs and controls share authorship; independent review issue #1 remains open | An outside reviewer records expected outcomes first, runs without grader changes, and submits a valid alternative and an unsafe repair; investigate every false acceptance/rejection |
-| SQLite storage behavior | Graceful restart evidence exists; the new experiment covers selected process-kill boundaries | Record explicit supported storage settings and transaction policy; test lock contention, worker failure, disk-full handling and recovery; keep host/power failure claims out until separately tested |
+| SQLite storage behavior | Explicit writer settings, lock timeout/recovery, engine-capacity failure and process-kill tests are implemented | Extend to actual filesystem ENOSPC, failed synchronization and supported filesystem/runtime combinations; keep host/power failure claims out until separately tested |
+| Operator workflow | Persistent deploy/inspect/configure/restart/verify/debrief/destroy is implemented and internally tested | An outside engineer completes the full session without intervention, records confusing behavior and verifies cleanup; tracked in issue #4 |
 | Reproducibility and laptop budget | Specific Linux runs exist; no validated minimum RAM or complete OS/Python matrix | Fresh unassisted runs with recorded runtime versions, cold setup time, peak process/resource measurements and cleanup checks on each advertised platform; publish failures and supported limits |
 | Safe execution boundary | Repair modules execute with the user's permissions and can access the grader | Keep submissions trusted and review code before running; before accepting arbitrary uploads, build and adversarially test process/host isolation, restricted mounts/network and resource limits; never market local digests as remote attestation |
 | Practical team value | One synthetic fixture; no completed independent participant or repeat team use is claimed | Outside users name the task it improves, finish unaided and choose to reuse it; proposed gates remain three unassisted outside runs and two teams choosing a second session |
@@ -16,8 +17,8 @@ The priorities below are engineering decisions, not market statistics.
 
 ## Execution order
 
-1. Complete the storage probe and publish exact results and limitations.
-2. Define explicit storage settings and test contention/error behavior in a new revision.
+1. Retain the implemented storage/operator revision and its passing internal evidence.
+2. Complete the physical-storage failure experiments needed for broader durability claims.
 3. Complete one outside review against a named frozen revision. Fix the contract or
    grader when evidence requires it; preserve the failed revision.
 4. Run unassisted setup and a repeat team session. Use the result to decide whether

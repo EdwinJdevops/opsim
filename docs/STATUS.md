@@ -1,6 +1,30 @@
 # Status snapshot
 
-Updated: 2026-11-27. Version: experimental v0.3 candidate with a cleanup patch.
+Updated: 2026-11-27. Version: experimental development revision.
+
+## Current implementation and validation
+
+The current revision adds an explicit SQLite writer policy and storage-failure
+diagnostics, plus the persistent Linux [operator workflow](OPERATOR_WORKFLOW.md).
+It implements deploy, inspect, configure, restart, verify, debrief and idempotent
+destroy with retained evidence. The source digests and command outputs are in
+[the implementation validation record](../evidence/implementation-v0.4/validation.json).
+
+Executed locally: 30 tests passed; 39 native case executions over three repetitions
+matched the 13-case matrix; the four-case process-crash experiment matched its
+expected outcomes; 13 Chaos Toolkit cases matched using the same evaluator.
+The sample, unsafe and raising repair modules returned expected exits 0, 1 and 2.
+
+The new tests cover storage-setting readback, lock-timeout visibility and recovery,
+bounded SQLite capacity exhaustion, operator session round trips, repeat
+verification, pre-repair rejection, missing-work preservation, PID ownership,
+namespace mismatch, concurrent session locking, interrupted verification,
+witness/revision mismatch and startup-gate EOF. They are internally authored.
+
+The physical-storage failure portions of issue #3, outside workflow trial in #4,
+independent evaluator review, hardware budgets and hiring validity remain open.
+The earlier evaluator is retained under `audit/frozen-v0.3-storage/lab.py` and at
+its published commit; older raw reports do not describe this changed implementation.
 
 ## Implemented
 
@@ -11,7 +35,7 @@ Updated: 2026-11-27. Version: experimental v0.3 candidate with a cleanup patch.
 - A Chaos Toolkit adapter using the same evaluator.
 - Frozen counterexamples, failed attempts, raw reports and review protocol.
 
-## Recorded validation
+## Earlier v0.3 validation (historical)
 
 15 unit/integration tests passed; 39 native case executions over three repeated
 13-case matrices matched expectations; 13 framework cases matched with the same
@@ -31,12 +55,13 @@ The earlier raw evidence describes the original candidate, not the patched sourc
 
 ## Outside validation
 
-The later [SQLite storage experiment](SQLITE_STORAGE.md) exercises actual POSIX
+The earlier [SQLite storage experiment](SQLITE_STORAGE.md) exercises actual POSIX
 process kills after HTTP acknowledgement, inside the worker transaction and after
 commit, plus an unsafe split-commit control. Three local repetitions matched all
-four expected outcomes. The evaluator source remains unchanged from the cleanup
-patch. Host/power failures, contention and explicit cross-runtime storage policy
-remain unvalidated; see [the remaining gates](ENGINEERING_GATES.md).
+four expected outcomes. At that earlier revision, the evaluator source was unchanged
+from the cleanup patch. The current implementation above has its own source digests.
+Host/power and physical filesystem-full failures remain unvalidated;
+see [the remaining gates](ENGINEERING_GATES.md).
 
 Independent review, unassisted runs, repeat team use and hiring validity remain
 pending. A review request has been sent; no independent result or endorsement is

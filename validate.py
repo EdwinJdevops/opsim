@@ -13,21 +13,23 @@ from lab import STRATEGIES
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chaos-python", type=Path)
+    parser.add_argument("--evidence-dir", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
-    evidence = root / "evidence"
-    evidence.mkdir(exist_ok=True)
+    evidence = (args.evidence_dir.absolute() if args.evidence_dir else
+                root / "evidence" / ("validation-" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")))
+    evidence.mkdir(parents=True, exist_ok=False)
     commands = [(0, [sys.executable, "-m", "unittest", "-v"]),
-                (0, [sys.executable, "storage_probe.py", "--output", "evidence/storage-probe.json"]),
+                (0, [sys.executable, "storage_probe.py", "--output", str(evidence / "storage-probe.json")]),
                 (0, [sys.executable, "audit_v01.py"])]
     for repetition in range(1, 4):
-        commands.append((0, [sys.executable, "lab.py", "compare", "--output", f"evidence/run-{repetition:02d}.json"]))
+        commands.append((0, [sys.executable, "lab.py", "compare", "--output", str(evidence / f"run-{repetition:02d}.json")]))
     for name, expected in (("sample", 0), ("unsafe", 1), ("raising", 2)):
         commands.append((expected, [sys.executable, "lab.py", "evaluate", "--repair-file",
-                                   f"review/{name}_repair.py", "--output", f"evidence/{name}-repair.json"]))
+                                   f"review/{name}_repair.py", "--output", str(evidence / f"{name}-repair.json")]))
     if args.chaos_python:
         # Preserve the venv launcher path; resolving its symlink loses venv identity.
-        commands.append((0, [str(args.chaos_python.absolute()), "framework_compare.py", "--output", "evidence/chaostoolkit-run.json"]))
+        commands.append((0, [str(args.chaos_python.absolute()), "framework_compare.py", "--output", str(evidence / "chaostoolkit-run.json")]))
     outcomes = []
     for expected, command in commands:
         try:

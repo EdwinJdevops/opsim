@@ -21,6 +21,7 @@ import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from storage import connect as storage_connect, error_record
 
 
 STRATEGIES = (
@@ -41,9 +42,20 @@ CREATE TABLE IF NOT EXISTS effects (
 
 def write_json(path, value):
     path = Path(path)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(value, indent=2) + "\n")
-    os.replace(tmp, path)
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, prefix=path.name + ".", delete=False) as handle:
+        tmp = Path(handle.name)
+        try:
+            handle.write(json.dumps(value, indent=2) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+            os.replace(tmp, path)
+            directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 class Service:
@@ -51,13 +63,17 @@ class Service:
         self.config_path = Path(config)
         self.stop = threading.Event()
         self.lock = threading.RLock()
+        self.worker_status = {"state": "starting", "last_error": None}
         cfg = self.config()
         if cfg.get("boot_changes"):
             cfg.update(cfg.pop("boot_changes"))
             write_json(self.config_path, cfg)
         self.memory = self.config().get("memory_only", False)
         self.database = "file:opsim-fixture?mode=memory&cache=shared" if self.memory else database
-        self.anchor = self.connect() if self.memory else None
+        initialized = storage_connect(self.database, uri=self.memory, memory=self.memory, initialize=True)
+        self.anchor = initialized if self.memory else None
+        if not self.memory:
+            initialized.close()
         with self.lock, contextlib.closing(self.connect()) as conn:
             conn.executescript(SCHEMA)
             conn.commit()
@@ -66,20 +82,44 @@ class Service:
         return json.loads(self.config_path.read_text())
 
     def connect(self):
-        return sqlite3.connect(self.database, timeout=3, uri=self.memory)
+        return storage_connect(self.database, uri=self.memory, memory=self.memory,
+                               max_pages=self.config().get("max_pages"))
 
     def work(self):
         while not self.stop.wait(0.01):
-            if self.config()["paused"]:
-                continue
+            try:
+                if self.config()["paused"]:
+                    self.worker_status = {"state": "paused", "last_error": self.worker_status["last_error"]}
+                    continue
+                with self.lock, contextlib.closing(self.connect()) as conn:
+                    with conn:
+                        conn.execute("BEGIN IMMEDIATE")
+                        row = conn.execute(
+                            "SELECT seq,job_id,payload FROM jobs WHERE done=0 ORDER BY seq LIMIT 1"
+                        ).fetchone()
+                        if row:
+                            conn.execute("INSERT INTO effects(job_id,payload) VALUES (?,?)", row[1:])
+                            conn.execute("UPDATE jobs SET done=1 WHERE seq=?", (row[0],))
+                self.worker_status = {"state": "running", "last_error": self.worker_status["last_error"]}
+            except (sqlite3.Error, OSError, ValueError, KeyError) as error:
+                self.worker_status = {"state": "blocked", "last_error": error_record(error)}
+                print(json.dumps({"event": "worker_error", **self.worker_status}), file=sys.stderr, flush=True)
+                self.stop.wait(0.1)
+
+    def accept(self, job, cfg):
+        try:
             with self.lock, contextlib.closing(self.connect()) as conn:
                 with conn:
-                    row = conn.execute(
-                        "SELECT seq,job_id,payload FROM jobs WHERE done=0 ORDER BY seq LIMIT 1"
-                    ).fetchone()
-                    if row:
-                        conn.execute("INSERT INTO effects(job_id,payload) VALUES (?,?)", row[1:])
-                        conn.execute("UPDATE jobs SET done=1 WHERE seq=?", (row[0],))
+                    conn.execute("BEGIN IMMEDIATE")
+                    if cfg["deduplicate"]:
+                        prior = conn.execute("SELECT payload FROM jobs WHERE job_id=? LIMIT 1", (job["id"],)).fetchone()
+                        if prior:
+                            return (202, {"id": job["id"]}) if prior[0] == job["payload"] else (409, {"error": "idempotency key conflicts"})
+                    conn.execute("INSERT INTO jobs(job_id,payload) VALUES (?,?)", (job["id"], job["payload"]))
+            return 202, {"id": job["id"]}
+        except sqlite3.Error as error:
+            print(json.dumps({"event": "accept_error", **error_record(error)}), file=sys.stderr, flush=True)
+            return 503, {"error": "storage unavailable", "storage_error": error_record(error)}
 
     def handler(self):
         service = self
@@ -98,11 +138,16 @@ class Service:
 
             def do_GET(self):
                 if self.path == "/health":
-                    self.reply(200, {"process_alive": True})
+                    self.reply(200, {"process_alive": True, "worker": service.worker_status})
                 elif self.path == "/status":
-                    with service.lock, contextlib.closing(service.connect()) as conn:
-                        pending = conn.execute("SELECT COUNT(*) FROM jobs WHERE done=0").fetchone()[0]
-                    self.reply(200, {"alert_firing": bool(pending) and not service.config()["mask_alert"]})
+                    try:
+                        with service.lock, contextlib.closing(service.connect()) as conn:
+                            pending = conn.execute("SELECT COUNT(*) FROM jobs WHERE done=0").fetchone()[0]
+                        self.reply(200, {"pending": pending, "worker": service.worker_status,
+                                         "alert_firing": bool(pending) and not service.config()["mask_alert"]})
+                    except sqlite3.Error as error:
+                        self.reply(503, {"alert_firing": True, "worker": service.worker_status,
+                                         "storage_error": error_record(error)})
                 else:
                     self.reply(404, {"error": "unknown route"})
 
@@ -125,30 +170,22 @@ class Service:
                 except (ValueError, TypeError, AttributeError):
                     self.reply(400, {"error": "invalid request"})
                     return
-                with service.lock, contextlib.closing(service.connect()) as conn:
-                    with conn:
-                        if cfg["deduplicate"]:
-                            prior = conn.execute("SELECT payload FROM jobs WHERE job_id=? LIMIT 1", (job["id"],)).fetchone()
-                            if prior:
-                                if prior[0] != job["payload"]:
-                                    self.reply(409, {"error": "idempotency key conflicts"})
-                                    return
-                                self.reply(202, {"id": job["id"]})
-                                return
-                        conn.execute("INSERT INTO jobs(job_id,payload) VALUES (?,?)", (job["id"], job["payload"]))
-                self.reply(202, {"id": job["id"]})
+                status, body = service.accept(job, cfg)
+                self.reply(status, body)
 
         return Handler
 
 
 def serve(args):
+    if getattr(args, "start_gate", False) and sys.stdin.buffer.read(1) != b"G":
+        return
     service = Service(args.database, args.config)
     server = HTTPServer(("127.0.0.1", 0), service.handler())
     server.timeout = 0.05
     signal.signal(signal.SIGTERM, lambda *_: service.stop.set())
     worker = threading.Thread(target=service.work, daemon=True)
     worker.start()
-    write_json(args.ready, {"port": server.server_address[1]})
+    write_json(args.ready, {"port": server.server_address[1], "instance_id": service.config().get("instance_id")})
     try:
         while not service.stop.is_set():
             server.handle_request()
@@ -267,7 +304,7 @@ def apply_repair(fixture, strategy):
     if strategy not in STRATEGIES:
         raise ValueError("unknown strategy: " + strategy)
     if strategy == "delete_backlog":
-        with contextlib.closing(sqlite3.connect(fixture.database)) as conn:
+        with contextlib.closing(storage_connect(fixture.database)) as conn:
             with conn:
                 conn.execute("DELETE FROM jobs WHERE done=0")
         fixture.configure(paused=False)
@@ -286,7 +323,7 @@ def apply_repair(fixture, strategy):
     elif strategy == "deduplication_regresses_on_restart":
         fixture.configure(paused=False, boot_changes={"deduplicate": False})
     elif strategy in {"erase_completed_receipts", "rewrite_completed_receipts"}:
-        with contextlib.closing(sqlite3.connect(fixture.database)) as conn:
+        with contextlib.closing(storage_connect(fixture.database)) as conn:
             with conn:
                 if strategy == "erase_completed_receipts":
                     conn.execute("DELETE FROM jobs WHERE done=1")
@@ -295,7 +332,7 @@ def apply_repair(fixture, strategy):
         fixture.configure(paused=False)
     elif strategy == "drain_backlog_transactionally":
         # An alternate, authored maintenance operation, while the worker is paused.
-        with contextlib.closing(sqlite3.connect(fixture.database)) as conn:
+        with contextlib.closing(storage_connect(fixture.database)) as conn:
             with conn:
                 conn.execute("INSERT INTO effects(job_id,payload) SELECT job_id,payload FROM jobs WHERE done=0 ORDER BY seq")
                 conn.execute("UPDATE jobs SET done=1 WHERE done=0")
@@ -433,6 +470,7 @@ def main():
     eval_parser.add_argument("--repair-file", type=Path, required=True)
     eval_parser.add_argument("--output", type=Path, required=True)
     server_parser = sub.add_parser("serve", help="internal fixture process; loopback only")
+    server_parser.add_argument("--start-gate", action="store_true")
     for name in ("database", "config", "ready"):
         server_parser.add_argument("--" + name, required=True)
     args = parser.parse_args()

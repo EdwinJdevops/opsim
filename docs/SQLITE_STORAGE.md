@@ -2,6 +2,36 @@
 
 Decision date: 2026-11-27. Status: retain SQLite for this single-host fixture.
 
+## Current explicit profile (later implementation revision)
+
+The current `storage.py` configures file-backed service and maintenance writers
+with rollback journal `DELETE`, `synchronous=EXTRA`, a three-second busy timeout
+and explicit Python DEFERRED / legacy transaction control. It reads settings back
+and fails if the selected profile cannot be applied. Initialization selects the
+journal mode; subsequent connections reject an unexpected mode. In-memory unsafe
+controls remain in-memory and make no persistence claim. Read-only evaluator
+observations remain separate from application writers.
+
+The worker and HTTP acceptance transaction use `BEGIN IMMEDIATE`. An effect insert
+and its job completion remain a single transaction. HTTP acceptance is returned
+after the transaction exits successfully. SQLite write failure produces HTTP 503
+with a structured error, never a fabricated HTTP 202. The worker records storage
+errors and retries after a bounded wait rather than disappearing silently. Liveness
+still returns HTTP 200 with separate worker state; it is not a readiness guarantee.
+The HTTP server remains serial and has no advertised latency/throughput SLO.
+
+Tests hold an external write transaction until the worker reports `SQLITE_BUSY`,
+release it and check completion of accepted work. Another test caps the dedicated
+SQLite database using `max_page_count` until the real engine returns `SQLITE_FULL`;
+it checks HTTP 503, absence of the failed job, preservation of prior accepted jobs,
+and recovery after releasing the cap. This bounds the experiment without filling
+the host filesystem. It does **not** establish physical-device ENOSPC, failed-fsync
+or host-power-loss behavior. Those parts of issue #3 remain open.
+
+Current reports identify the changed evaluator and storage source digests. The
+previous evaluator is also frozen under `audit/frozen-v0.3-storage/lab.py`.
+The sections below describe the earlier baseline and why the profile was chosen.
+
 ## Why retain SQLite
 
 This exercise needs a temporary local database with an inspectable transaction

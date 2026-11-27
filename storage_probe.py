@@ -199,10 +199,11 @@ def probe(output):
         "environment": {"python": platform.python_version(), "sqlite": sqlite3.sqlite_version,
                         "system": platform.system(), "architecture": platform.machine()},
         "source_sha256": {p: hashlib.sha256(Path(__file__).with_name(p).read_bytes()).hexdigest()
-                          for p in ("lab.py", "storage_probe.py")},
+                          for p in ("lab.py", "storage.py", "storage_probe.py")},
         "probe_as_expected": passed, "cases": cases,
     }
     write_json(output, report)
+    print(json.dumps({"environment": report["environment"], "storage_settings": cases[0].get("storage_settings")}))
     for case in cases:
         print(case["name"] + ": " + case["status"] + " observed=" + str(case.get("observed_contract_pass")))
     print("probe_as_expected=" + str(passed))

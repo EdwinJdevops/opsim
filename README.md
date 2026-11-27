@@ -2,7 +2,7 @@
 
 Local incident rehearsals with executable recovery checks.
 
-**Status: experimental v0.3 candidate.** One synthetic HTTP/SQLite exercise,
+**Status: experimental development revision.** One synthetic HTTP/SQLite exercise,
 internally tested on Linux. Independent review, production fidelity, hiring
 validity and team adoption are unproven.
 
@@ -12,8 +12,28 @@ and after a process restart and tests the evaluator against unsafe repairs.
 
 ## Run locally
 
-Python 3.10 or later; the core uses only the standard library. Executed here with
-Python 3.12.14. Run from the repository root:
+Linux and Python 3.12 or later for the current supported development profile.
+Persistent sessions additionally require `/proc`, `fork`, and working pidfd APIs
+in the same PID namespace across commands. The implementation uses the standard
+library; the recorded local runtime is Python 3.12.14. Run from the repository root:
+
+```sh
+SESSION=$(python3 opsim.py deploy queue-backlog | python3 -c 'import json,sys; print(json.load(sys.stdin)["session"])')
+python3 opsim.py inspect "$SESSION"
+python3 opsim.py configure "$SESSION" --paused false
+python3 opsim.py verify "$SESSION"
+python3 opsim.py debrief "$SESSION"
+python3 opsim.py destroy "$SESSION"
+```
+
+`deploy` leaves an owned service running after the launcher exits. `inspect`
+shows its endpoint, queue state and diagnostic paths. The `configure` command
+is a fixture repair aid; direct inspection and edits to the dedicated local
+configuration/database are also permitted. `verify` observes accepted work before
+active probes, restarts the owned service, and preserves each attempt. `destroy`
+stops the service and retains evidence. See [the operator contract](docs/OPERATOR_WORKFLOW.md).
+
+For the automated repair matrix and trusted repair modules:
 
 ```sh
 python3 -m unittest -v
@@ -31,7 +51,8 @@ See [the SQLite storage decision and experiment](docs/SQLITE_STORAGE.md) and
 [the remaining engineering gates](docs/ENGINEERING_GATES.md). A process kill
 does not simulate loss of host power.
 
-The fixture binds to loopback and owns a temporary database and child process.
+The fixture binds to loopback. Automated cases use temporary databases/processes;
+persistent sessions retain their private state and evidence until the user removes it.
 The core requires no cloud account, Docker or model API key. Optional framework
 execution has separate dependencies.
 
@@ -66,10 +87,14 @@ post-restart checks and a historical-replay blind spot. A first historical-repla
 patch also recreated deleted work inside its own test. Frozen counterexamples
 and failed attempts remain in the evidence, rather than being removed.
 
-Latest recorded candidate validation: 15 tests passed; three repetitions of the
+Historical v0.3 candidate validation: 15 tests passed; three repetitions of the
 13-case native matrix matched expectations; the same 13 cases matched under
 Chaos Toolkit using the SAME evaluator. Those repeated cases do not establish
 independent correctness or competitor superiority.
+
+The current storage and persistent-session revision has separate
+[implementation evidence](evidence/implementation-v0.4/validation.json). Earlier
+reports and frozen sources remain unchanged. The same authorship limitation applies.
 
 See [executed results](evidence/RESULTS.md), [the historical-replay audit](docs/HISTORY_REPLAY_AUDIT.md),
 and [current status](docs/STATUS.md).

@@ -1,0 +1,56 @@
+[
+  {
+    "command": "deploy",
+    "code": 0,
+    "stdout": "{\n  \"session\": \"fb1bf8637614117f\",\n  \"directory\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f\",\n  \"url\": \"http://127.0.0.1:38007\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/config.json\",\n  \"database\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/queue.sqlite\",\n  \"log\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/service.log\",\n  \"status\": \"deployed\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "inspect",
+    "code": 0,
+    "stdout": "{\n  \"session\": \"fb1bf8637614117f\",\n  \"state\": \"deployed\",\n  \"directory\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f\",\n  \"process_running\": true,\n  \"config\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/config.json\",\n  \"database\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/queue.sqlite\",\n  \"log\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/service.log\",\n  \"attempts\": [],\n  \"url\": \"http://127.0.0.1:38007\",\n  \"health\": {\n    \"http_status\": 200,\n    \"body\": {\n      \"process_alive\": true,\n      \"worker\": {\n        \"state\": \"paused\",\n        \"last_error\": null\n      }\n    }\n  },\n  \"status\": {\n    \"http_status\": 200,\n    \"body\": {\n      \"pending\": 5,\n      \"worker\": {\n        \"state\": \"paused\",\n        \"last_error\": null\n      },\n      \"alert_firing\": true\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "verify",
+    "code": 1,
+    "stdout": "{\n  \"status\": \"rejected\",\n  \"report\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/verify-001.json\",\n  \"attempt\": \"001\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "configure",
+    "code": 0,
+    "stdout": "{\n  \"status\": \"configured\",\n  \"paused\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "verify",
+    "code": 2,
+    "stdout": "{\n  \"status\": \"invalid_run\",\n  \"report\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/verify-002.json\",\n  \"attempt\": \"002\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "verify",
+    "code": 2,
+    "stdout": "{\n  \"status\": \"invalid_run\",\n  \"report\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/verify-003.json\",\n  \"attempt\": \"003\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "debrief",
+    "code": 0,
+    "stdout": "{\n  \"session\": \"fb1bf8637614117f\",\n  \"status\": \"invalid_run\",\n  \"report\": \"/tmp/tmpyhjnfsfr/state/fb1bf8637614117f/verify-003.json\",\n  \"violations\": [],\n  \"error\": \"SessionError: recorded PID belongs to a different process; refusing to signal it\",\n  \"scenario_cause\": \"The queue worker was paused while the API continued accepting committed work.\",\n  \"repair_tradeoff\": \"Resume processing or perform transactionally safe maintenance; deleting pending work or weakening auth/retry rules violates the contract.\",\n  \"architectural_decision\": \"Accepted work and effect identity are obligations. Process liveness and a cleared alert alone do not establish recovery.\",\n  \"limits\": \"One synthetic local exercise; no seniority score, host-power-loss guarantee or trusted attestation.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "command": "destroy",
+    "code": 2,
+    "stdout": "{\"status\": \"invalid_run\", \"error\": \"SessionError: recorded PID belongs to a different process; refusing to signal it\"}\n",
+    "stderr": ""
+  },
+  {
+    "command": "destroy",
+    "code": 2,
+    "stdout": "{\"status\": \"invalid_run\", \"error\": \"SessionError: recorded PID belongs to a different process; refusing to signal it\"}\n",
+    "stderr": ""
+  }
+]

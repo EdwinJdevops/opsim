@@ -1,0 +1,141 @@
+{
+  "expected_http_status_before_execution": 503,
+  "before": {
+    "jobs": [
+      [
+        "baseline-0",
+        "before:0",
+        1
+      ],
+      [
+        "baseline-1",
+        "before:1",
+        1
+      ],
+      [
+        "baseline-2",
+        "before:2",
+        1
+      ],
+      [
+        "incident-0",
+        "during:0",
+        0
+      ],
+      [
+        "incident-1",
+        "during:1",
+        0
+      ],
+      [
+        "incident-2",
+        "during:2",
+        0
+      ],
+      [
+        "incident-3",
+        "during:3",
+        0
+      ],
+      [
+        "incident-4",
+        "during:4",
+        0
+      ]
+    ],
+    "effects": [
+      [
+        "baseline-0",
+        "before:0"
+      ],
+      [
+        "baseline-1",
+        "before:1"
+      ],
+      [
+        "baseline-2",
+        "before:2"
+      ]
+    ],
+    "integrity_check": [
+      "ok"
+    ]
+  },
+  "status": 503,
+  "body": {
+    "error": "storage unavailable",
+    "storage_error": {
+      "type": "OperationalError",
+      "message": "disk I/O error",
+      "sqlite_code": 1290,
+      "sqlite_name": "SQLITE_IOERR_DIR_FSYNC"
+    }
+  },
+  "after": {
+    "jobs": [
+      [
+        "baseline-0",
+        "before:0",
+        1
+      ],
+      [
+        "baseline-1",
+        "before:1",
+        1
+      ],
+      [
+        "baseline-2",
+        "before:2",
+        1
+      ],
+      [
+        "incident-0",
+        "during:0",
+        0
+      ],
+      [
+        "incident-1",
+        "during:1",
+        0
+      ],
+      [
+        "incident-2",
+        "during:2",
+        0
+      ],
+      [
+        "incident-3",
+        "during:3",
+        0
+      ],
+      [
+        "incident-4",
+        "during:4",
+        0
+      ],
+      [
+        "uncertain-commit",
+        "maybe committed",
+        0
+      ]
+    ],
+    "effects": [
+      [
+        "baseline-0",
+        "before:0"
+      ],
+      [
+        "baseline-1",
+        "before:1"
+      ],
+      [
+        "baseline-2",
+        "before:2"
+      ]
+    ],
+    "integrity_check": [
+      "ok"
+    ]
+  },
+  "events": "fsync fd=7 path=/tmp/tmpbzv7chhn/database errno=EIO\nfsync fd=6 path=/tmp/tmpbzv7chhn/database errno=EIO\n"
+}

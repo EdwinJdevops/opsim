@@ -1,0 +1,16 @@
+{
+  "existing_output": {
+    "exit_code": 2,
+    "unchanged": true,
+    "stderr": "usage: filesystem_probe.py [-h] --output OUTPUT\nfilesystem_probe.py: error: output already exists; retain it and choose a new report filename\n"
+  },
+  "unchanged_namespace": {
+    "exit_code": 2,
+    "report": {
+      "status": "invalid_run",
+      "passed": false,
+      "error": "RuntimeError: refusing to mount in the caller's existing mount namespace"
+    }
+  },
+  "source_sha256": "778c39ff234a1110b4989824d2b95eab5149c8a894d0d6f55d833bef7e8ebe72"
+}

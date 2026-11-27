@@ -4,6 +4,16 @@ Updated: 2026-11-27. Version: experimental development revision.
 
 ## Current implementation and validation
 
+The later [storage-failure gates](STORAGE_FAILURE_GATES.md) add actual kernel
+ENOSPC on a private bounded tmpfs, scoped sync-error injection, and a frozen
+directory-retry counterexample. Storage errors now explicitly report indeterminate
+outcomes. Same-receipt retries attempt directory synchronization before acknowledging
+the stored receipt. The exact current command outputs and source digests are in
+[the storage-failure validation record](../evidence/storage-failure-gates/validation.json).
+Power-loss behavior, physical-device faults and completed outside trials remain open.
+
+The storage/operator results below belong to the earlier implementation revision.
+
 The current revision adds an explicit SQLite writer policy and storage-failure
 diagnostics, plus the persistent Linux [operator workflow](OPERATOR_WORKFLOW.md).
 It implements deploy, inspect, configure, restart, verify, debrief and idempotent
@@ -21,7 +31,7 @@ verification, pre-repair rejection, missing-work preservation, PID ownership,
 namespace mismatch, concurrent session locking, interrupted verification,
 witness/revision mismatch and startup-gate EOF. They are internally authored.
 
-The physical-storage failure portions of issue #3, outside workflow trial in #4,
+The physical-device/power-loss portions of issue #3, outside workflow trial in #4,
 independent evaluator review, hardware budgets and hiring validity remain open.
 The earlier evaluator is retained under `audit/frozen-v0.3-storage/lab.py` and at
 its published commit; older raw reports do not describe this changed implementation.

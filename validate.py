@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chaos-python", type=Path)
     parser.add_argument("--evidence-dir", type=Path)
+    parser.add_argument("--storage-faults", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     evidence = (args.evidence_dir.absolute() if args.evidence_dir else
@@ -22,6 +23,10 @@ def main():
     commands = [(0, [sys.executable, "-m", "unittest", "-v"]),
                 (0, [sys.executable, "storage_probe.py", "--output", str(evidence / "storage-probe.json")]),
                 (0, [sys.executable, "audit_v01.py"])]
+    if args.storage_faults:
+        commands.extend((0, [sys.executable, script, "--output", str(evidence / report)])
+                        for script, report in (("filesystem_probe.py", "filesystem-enospc.json"),
+                                               ("sync_fault_probe.py", "sync-eio.json")))
     for repetition in range(1, 4):
         commands.append((0, [sys.executable, "lab.py", "compare", "--output", str(evidence / f"run-{repetition:02d}.json")]))
     for name, expected in (("sample", 0), ("unsafe", 1), ("raising", 2)):
@@ -57,6 +62,7 @@ def main():
               "python": platform.python_version(), "system": platform.system(), "architecture": platform.machine(),
               "source_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob("*.py")},
               "commands": outcomes, "native_matrix_executions": 3, "native_case_executions": sum(len(r.get("cases", [])) for r in native),
+              "storage_faults_requested": args.storage_faults, "power_loss_tested": False,
               "native_matrices_as_expected": stable, "framework_verdicts_match_native": framework_match,
               "all_checks_passed": all(o["matched"] for o in outcomes) and stable and framework_match is not False}
     (evidence / "validation.json").write_text(json.dumps(result, indent=2) + "\n")

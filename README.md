@@ -96,6 +96,14 @@ The current storage and persistent-session revision has separate
 [implementation evidence](evidence/implementation-v0.4/validation.json). Earlier
 reports and frozen sources remain unchanged. The same authorship limitation applies.
 
+The later [storage-failure gate record](evidence/storage-failure-gates/validation.json)
+adds real kernel ENOSPC on a private tmpfs and scoped file/directory synchronization
+errors. The latter exposed an indeterminate commit and a stored-receipt retry gap;
+the fix and frozen counterexample are described in
+[the storage-failure protocol](docs/STORAGE_FAILURE_GATES.md). A 503 response can
+mean the write outcome is unknown. Reuse the same ID/payload instead of generating
+a new operation ID. These experiments do not establish power-loss safety.
+
 See [executed results](evidence/RESULTS.md), [the historical-replay audit](docs/HISTORY_REPLAY_AUDIT.md),
 and [current status](docs/STATUS.md).
 
@@ -111,6 +119,16 @@ For all local validation commands, raw logs and three repetitions:
 ```sh
 python3 validate.py
 ```
+
+To include the optional Linux mount/compiler fault probes, with a fresh evidence
+directory and the prerequisites documented in the protocol:
+
+```sh
+python3 validate.py --storage-faults
+```
+
+An outside reviewer can use [the trial handoff](docs/OUTSIDE_TRIAL.md). No outside
+completion, independent endorsement, or validated hiring score is claimed.
 
 For existing-framework execution, follow [the Chaos Toolkit adapter instructions](docs/FRAMEWORK_COMPARISON.md).
 The GitHub workflow is manual (`workflow_dispatch`). The

@@ -1,16 +1,31 @@
 """Storage failures must preserve work and never manufacture acceptance."""
 import contextlib
+import errno
 from pathlib import Path
 import sqlite3
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
-from lab import Fixture
+from lab import Fixture, Service
 from storage import connect
 
 
 class StorageTests(unittest.TestCase):
+    def test_receipt_retry_cannot_acknowledge_while_directory_sync_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Fixture(Path(tmp))
+            service = Service(str(fixture.database), fixture.config_path)
+            job = {"id": "receipt", "payload": "same"}
+            self.assertEqual(service.accept(job, fixture.cfg)[0], 202)
+            with patch("storage.os.fsync", side_effect=OSError(errno.EIO, "injected directory sync failure")):
+                status, body = service.accept(job, fixture.cfg)
+            self.assertEqual(status, 503)
+            self.assertEqual(body["outcome"], "indeterminate")
+            self.assertEqual(body["storage_error"]["os_errno"], errno.EIO)
+            self.assertEqual(service.accept(job, fixture.cfg)[0], 202)
+
     def test_explicit_profile_on_each_connection(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "profile.sqlite"

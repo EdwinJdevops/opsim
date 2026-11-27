@@ -28,6 +28,16 @@ and recovery after releasing the cap. This bounds the experiment without filling
 the host filesystem. It does **not** establish physical-device ENOSPC, failed-fsync
 or host-power-loss behavior. Those parts of issue #3 remain open.
 
+The later [failure-gate experiments](STORAGE_FAILURE_GATES.md) cover real kernel
+ENOSPC on a private bounded tmpfs and injected file/directory sync errors. The
+directory experiment found that an HTTP 503 operation can already be stored and
+that a read-only retry could return 202 without retrying the failed directory sync.
+Current error responses explicitly report an indeterminate outcome; file-backed
+stored-receipt retries synchronize the directory before acknowledgement and report
+continuing EIO conservatively. This adds a synchronization cost to retries; no
+latency or throughput improvement is claimed. A frozen negative control reproduces
+the old retry gap. Host-power and physical-device behavior remain untested.
+
 Current reports identify the changed evaluator and storage source digests. The
 previous evaluator is also frozen under `audit/frozen-v0.3-storage/lab.py`.
 The sections below describe the earlier baseline and why the profile was chosen.

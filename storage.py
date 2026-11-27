@@ -1,5 +1,7 @@
 """Explicit SQLite policy for a serial, local-file fixture."""
 import sqlite3
+import os
+from pathlib import Path
 
 
 def connect(database, *, uri=False, memory=False, initialize=False, max_pages=None):
@@ -33,5 +35,15 @@ def connect(database, *, uri=False, memory=False, initialize=False, max_pages=No
 
 def error_record(error):
     return {"type": type(error).__name__, "message": str(error),
+            "os_errno": getattr(error, "errno", None),
             "sqlite_code": getattr(error, "sqlite_errorcode", None),
             "sqlite_name": getattr(error, "sqlite_errorname", None)}
+
+
+def sync_receipt_directory(database):
+    """Do not resolve an indeterminate receipt through an unsynchronized read."""
+    fd = os.open(Path(database).parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)

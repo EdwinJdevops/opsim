@@ -21,7 +21,7 @@ import time
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from storage import connect as storage_connect, error_record
+from storage import connect as storage_connect, error_record, sync_receipt_directory
 
 
 STRATEGIES = (
@@ -114,12 +114,18 @@ class Service:
                     if cfg["deduplicate"]:
                         prior = conn.execute("SELECT payload FROM jobs WHERE job_id=? LIMIT 1", (job["id"],)).fetchone()
                         if prior:
-                            return (202, {"id": job["id"]}) if prior[0] == job["payload"] else (409, {"error": "idempotency key conflicts"})
+                            if prior[0] != job["payload"]:
+                                return 409, {"error": "idempotency key conflicts"}
+                            if not self.memory:
+                                sync_receipt_directory(self.database)
+                            return 202, {"id": job["id"]}
                     conn.execute("INSERT INTO jobs(job_id,payload) VALUES (?,?)", (job["id"], job["payload"]))
             return 202, {"id": job["id"]}
-        except sqlite3.Error as error:
+        except (sqlite3.Error, OSError) as error:
             print(json.dumps({"event": "accept_error", **error_record(error)}), file=sys.stderr, flush=True)
-            return 503, {"error": "storage unavailable", "storage_error": error_record(error)}
+            return 503, {"error": "storage unavailable", "outcome": "indeterminate",
+                         "id": job["id"], "retry": "same id and payload; do not generate a new id",
+                         "storage_error": error_record(error)}
 
     def handler(self):
         service = self

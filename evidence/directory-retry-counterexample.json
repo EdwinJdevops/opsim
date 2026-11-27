@@ -1,0 +1,27 @@
+{
+  "expected_retry_status_before_execution": 503,
+  "source_sha256": {
+    "lab.py": "6a7c1dc3bb10c57a51879a373196b2c64e7b0bb8f737ef59b08c95fe21dbc0c6",
+    "storage.py": "88328d54c8ac30d48f213ff0c24215e54ada3b8973b66064a0558da2ac63bf5f",
+    "faults/sync_eio.c": "adbbcc1529819d0a75a72fb13f3f7fbbbe29501db6f05d5ab874fa77987aa1ae"
+  },
+  "first_status": 503,
+  "first_body": {
+    "error": "storage unavailable",
+    "outcome": "indeterminate",
+    "id": "uncertain-commit",
+    "retry": "same id and payload; do not generate a new id",
+    "storage_error": {
+      "type": "OperationalError",
+      "message": "disk I/O error",
+      "sqlite_code": 1290,
+      "sqlite_name": "SQLITE_IOERR_DIR_FSYNC"
+    }
+  },
+  "retry_status_while_armed": 202,
+  "retry_body": {
+    "id": "uncertain-commit"
+  },
+  "events": "fsync fd=7 path=/tmp/tmp3yvgtrxd/database errno=EIO\nfsync fd=6 path=/tmp/tmp3yvgtrxd/database errno=EIO\n",
+  "expectation_matched": false
+}

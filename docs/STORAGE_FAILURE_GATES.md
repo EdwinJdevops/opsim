@@ -1,0 +1,108 @@
+# Filesystem, synchronization and power-failure gates
+
+Date: 2026-11-27. These are application-level experiments, internally authored.
+They do not establish production readiness, absence of vulnerabilities, or general
+SQLite reliability. SQLite has its own extensive [anomaly/crash tests](https://www.sqlite.org/testing.html).
+
+## Three distinct failure mechanisms
+
+| Experiment | Mechanism exercised | What it cannot establish |
+| --- | --- | --- |
+| `storage_probe.py` | SIGKILL around selected application transaction boundaries | Loss of kernel caches, block writes, or host power |
+| `filesystem_probe.py` | Real kernel ENOSPC on a newly mounted, bounded 8 MiB tmpfs | Physical-device behavior, controller caches, or persistence after power loss |
+| `sync_fault_probe.py` | Test-only Linux dynamic interposition returning EIO for scoped fsync/fdatasync calls | A real drive failing, torn sectors, write reordering, or an actual power cut |
+
+## Real filesystem ENOSPC
+
+The harness creates new user and mount namespaces, maps the non-root caller to
+root only within that user namespace, and uses private mount propagation. It
+refuses a caller's unchanged mount namespace or initial-namespace root mapping.
+It mounts only a fresh temporary directory. No existing filesystem is filled.
+The capacity is verified before filler writes; the declared bound is 8 MiB.
+
+Only the fixture's database and journal live in the bounded filesystem. Config,
+witness, logs and reports stay outside it. The filler reaches an actual kernel
+ENOSPC with zero available filesystem space. The test checks HTTP 503, preservation
+of prior stored state, visible worker failure with a live HTTP process, and recovery
+of accepted work after capacity is released. Cleanup stops the owned service and
+unmounts the temporary filesystem. The outer launcher bounds runtime and kills its
+own isolated process group if interrupted or timed out.
+
+```sh
+python3 filesystem_probe.py --output evidence/my-filesystem-enospc.json
+```
+
+This requires Linux, util-linux `unshare`/`mount`/`umount`, and permitted unprivileged
+user namespaces. Prerequisite failure is an invalid run, never a passed gate.
+Use a new report filename for every execution.
+
+## File and directory synchronization errors
+
+The second harness compiles `faults/sync_eio.c` into a private temporary shared
+library. It supplies LD_PRELOAD only to its owned fixture/control subprocesses;
+it does not install or load the library globally. A private file arms the failure.
+The interposer resolves descriptor paths through `/proc/self/fd` and limits faults
+to files inside the dedicated database directory, or the directory itself in a
+separate case. It records each injected error. A same-library outside-scope control
+must still synchronize successfully. Compiler, binary and source digests are recorded.
+
+```sh
+python3 sync_fault_probe.py --output evidence/my-sync-errors.json
+```
+
+This requires a compatible Linux dynamic loader, libc, `/proc` and a C compiler
+available as `cc`. An unsupported backend or absent injection is not evidence of
+correct recovery.
+
+File-sync failures test rejection without acknowledging the failed write, worker
+error visibility, preservation of prior work and recovery after disarming the fault.
+
+The directory case exposed an indeterminate commit: HTTP 503 /
+SQLITE_IOERR_DIR_FSYNC was returned while the submitted job was already present.
+A second challenge found that the older read-only receipt retry returned 202 while
+the directory sync error remained armed. The prespecified 503 expectation failed;
+[the counterexample is retained](../evidence/directory-retry-counterexample.json),
+with source under `audit/frozen-pre-directory-retry/`.
+
+Current storage error responses explicitly say `outcome=indeterminate` and direct
+the client to reuse the same ID/payload. In this profile, a stored-receipt retry
+attempts to synchronize its directory before acknowledging it. Continuing EIO
+therefore continues to return 503. After the fault is removed, the probe retries
+the same ID, rejects a conflicting payload, and checks one effect after processing
+and restart. A frozen negative-control service must reproduce the old retry gap;
+an invalid execution is not counted as successful reproduction.
+
+This extra directory synchronization is a conservative application policy. It does
+not turn these tests into host-power-loss validation, nor prove every storage
+stack honors synchronization. [Linux documents](https://man7.org/linux/man-pages/man2/fsync.2.html)
+that file and directory synchronization are distinct operations. The precise
+rollback-mode durability assumptions also matter; see [SQLite's documentation](https://www.sqlite.org/pragma.html#pragma_synchronous).
+
+## Power-failure gate remains open
+
+A credible next harness needs a disposable VM or explicit storage-fault model
+whose write-persistence behavior is demonstrated, not assumed. Keep the client
+witness outside the failed storage domain. Target journal creation/writes/sync,
+database writes/sync, journal deletion and directory sync, then recover before
+resubmitting witness payloads. Record exact image, runtime, filesystem, storage/cache
+configuration and failure boundaries.
+
+The oracle must distinguish acknowledged operations from offered but indeterminate
+ones. Loss of acknowledged work under the declared storage assumptions is a failure.
+An indeterminate operation may be absent or present; retrying its same ID/payload
+must not create duplicate effects. Do not redefine expectations after a result.
+Retain invalid runs and counterexamples as well as successful recoveries.
+
+Killing Python is not this test. Killing a VM without demonstrating the guest/block
+cache model is also insufficient to claim that power-loss behavior was validated.
+An emulated storage model still does not certify a physical drive/controller.
+
+## Combined reproduction
+
+```sh
+python3 validate.py --storage-faults
+```
+
+The validator creates a fresh evidence directory. Optional Chaos Toolkit execution
+still uses the same evaluator and does not supply independent review. Current
+aggregate results belong to [their recorded source digests](../evidence/storage-failure-gates/validation.json).

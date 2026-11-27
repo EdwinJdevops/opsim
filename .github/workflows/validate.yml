@@ -38,6 +38,15 @@ jobs:
           cc --version
           unshare --version
       - name: Real filesystem ENOSPC in a private namespace
-        run: python3 filesystem_probe.py --output evidence/github-filesystem.json
+        run: |
+          runner_uid=$(id -u)
+          runner_gid=$(id -g)
+          parent_mount_namespace=$(readlink /proc/self/ns/mnt)
+          sudo -- unshare --user --mount --propagation private \
+            --map-users "0:${runner_uid}:1" --map-groups "0:${runner_gid}:1" \
+            --setgroups deny --setgid 0 --setuid 0 -- \
+            "$(command -v python3)" "$GITHUB_WORKSPACE/filesystem_probe.py" \
+            --inside-namespace --parent-namespace "$parent_mount_namespace" \
+            --output "$GITHUB_WORKSPACE/evidence/github-filesystem.json"
       - name: Scoped synchronization errors and frozen counterexample
         run: python3 sync_fault_probe.py --output evidence/github-sync.json

@@ -1,0 +1,182 @@
+﻿2026-11-27T14:49:02.8022920Z Current runner version: '2.338.2'
+2026-11-27T14:49:02.8047873Z ##[group]Runner Image Provisioner
+2026-11-27T14:49:02.8048700Z Hosted Compute Agent
+2026-11-27T14:49:02.8049322Z Version: 20261111.635
+2026-11-27T14:49:02.8049942Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-27T14:49:02.8050656Z Build Date: 2026-11-11T01:49:01Z
+2026-11-27T14:49:02.8051415Z Worker ID: {e11c3577-438e-440f-a7b8-49bd69841bcb}
+2026-11-27T14:49:02.8052237Z Region: westus2
+2026-11-27T14:49:02.8052801Z Cloud: Azure
+2026-11-27T14:49:02.8053332Z ##[endgroup]
+2026-11-27T14:49:02.8054608Z ##[group]Operating System
+2026-11-27T14:49:02.8055282Z Ubuntu
+2026-11-27T14:49:02.8055775Z 26.04.1
+2026-11-27T14:49:02.8056243Z LTS
+2026-11-27T14:49:02.8056803Z ##[endgroup]
+2026-11-27T14:49:02.8057343Z ##[group]Runner Image
+2026-11-27T14:49:02.8058024Z Image: ubuntu-26.04
+2026-11-27T14:49:02.8058564Z Version: 20261116.202.1
+2026-11-27T14:49:02.8059787Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.202/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-27T14:49:02.8061172Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.202
+2026-11-27T14:49:02.8062276Z ##[endgroup]
+2026-11-27T14:49:02.8063275Z ##[group]GITHUB_TOKEN Permissions
+2026-11-27T14:49:02.8065147Z Contents: read
+2026-11-27T14:49:02.8065716Z Metadata: read
+2026-11-27T14:49:02.8066272Z ##[endgroup]
+2026-11-27T14:49:02.8068276Z Secret source: Actions
+2026-11-27T14:49:02.8069159Z Cache mode: write
+2026-11-27T14:49:02.8069898Z Prepare workflow directory
+2026-11-27T14:49:02.8396098Z Prepare all required actions
+2026-11-27T14:49:02.8461286Z Getting action download info
+2026-11-27T14:49:03.1557922Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-27T14:49:03.3315501Z Complete job name: storage-failures
+2026-11-27T14:49:03.4266789Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-27T14:49:03.4267732Z with:
+2026-11-27T14:49:03.4268179Z   persist-credentials: false
+2026-11-27T14:49:03.4268670Z   repository: EdwinJdevops/opsim
+2026-11-27T14:49:03.4272277Z   token: ***
+2026-11-27T14:49:03.4272700Z   ssh-strict: true
+2026-11-27T14:49:03.4273117Z   ssh-user: git
+2026-11-27T14:49:03.4273510Z   clean: true
+2026-11-27T14:49:03.4273924Z   sparse-checkout-cone-mode: true
+2026-11-27T14:49:03.4274405Z   fetch-depth: 1
+2026-11-27T14:49:03.4274800Z   fetch-tags: false
+2026-11-27T14:49:03.4275217Z   show-progress: true
+2026-11-27T14:49:03.4275626Z   lfs: false
+2026-11-27T14:49:03.4276007Z   submodules: false
+2026-11-27T14:49:03.4276419Z   set-safe-directory: true
+2026-11-27T14:49:03.4276888Z   allow-unsafe-pr-checkout: false
+2026-11-27T14:49:03.4277546Z ##[endgroup]
+2026-11-27T14:49:03.7758991Z Syncing repository: EdwinJdevops/opsim
+2026-11-27T14:49:03.7762391Z ##[group]Getting Git version info
+2026-11-27T14:49:03.7763608Z Working directory is '/home/runner/work/opsim/opsim'
+2026-11-27T14:49:03.7764863Z [command]/usr/bin/git version
+2026-11-27T14:49:03.7792680Z git version 2.56.1
+2026-11-27T14:49:03.7816173Z ##[endgroup]
+2026-11-27T14:49:03.7827564Z Temporarily overriding HOME='/home/runner/work/_temp/59886fab-853c-4f4a-a4d3-ee5fea822772' before making global git config changes
+2026-11-27T14:49:03.7830314Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-27T14:49:03.7833445Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/opsim/opsim
+2026-11-27T14:49:03.7927145Z Deleting the contents of '/home/runner/work/opsim/opsim'
+2026-11-27T14:49:03.7930442Z ##[group]Determining repository object format
+2026-11-27T14:49:03.7932245Z ##[endgroup]
+2026-11-27T14:49:03.7933402Z ##[group]Initializing the repository
+2026-11-27T14:49:03.7936684Z [command]/usr/bin/git init /home/runner/work/opsim/opsim
+2026-11-27T14:49:03.8059941Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-27T14:49:03.8062211Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-27T14:49:03.8064451Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-27T14:49:03.8065820Z hint: call:
+2026-11-27T14:49:03.8066625Z hint:
+2026-11-27T14:49:03.8067624Z hint: 	git config --global init.defaultBranch <name>
+2026-11-27T14:49:03.8068807Z hint:
+2026-11-27T14:49:03.8069939Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-27T14:49:03.8071645Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-27T14:49:03.8073224Z hint:
+2026-11-27T14:49:03.8074043Z hint: 	git branch -m <name>
+2026-11-27T14:49:03.8075057Z hint:
+2026-11-27T14:49:03.8076244Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-27T14:49:03.8078278Z Initialized empty Git repository in /home/runner/work/opsim/opsim/.git/
+2026-11-27T14:49:03.8084833Z [command]/usr/bin/git remote add origin https://github.com/EdwinJdevops/opsim
+2026-11-27T14:49:03.8148749Z ##[endgroup]
+2026-11-27T14:49:03.8150272Z ##[group]Disabling automatic garbage collection
+2026-11-27T14:49:03.8151596Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-27T14:49:03.8192695Z ##[endgroup]
+2026-11-27T14:49:03.8193950Z ##[group]Setting up auth
+2026-11-27T14:49:03.8194906Z Removing SSH command configuration
+2026-11-27T14:49:03.8199201Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-27T14:49:03.8242915Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-27T14:49:03.8754793Z Removing HTTP extra header
+2026-11-27T14:49:03.8763157Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-27T14:49:03.8799046Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-27T14:49:03.9094735Z Removing includeIf entries pointing to credentials config files
+2026-11-27T14:49:03.9098317Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-27T14:49:03.9138040Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-27T14:49:03.9445068Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-27T14:49:03.9487406Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/opsim/opsim/.git.path /home/runner/work/_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:03.9522323Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:03.9559849Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:03.9594538Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:03.9626440Z ##[endgroup]
+2026-11-27T14:49:03.9631728Z ##[group]Fetching the repository
+2026-11-27T14:49:03.9633320Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +699c20c096438228fb83aaeb493066ee343b9c8a:refs/remotes/origin/main
+2026-11-27T14:49:04.7497630Z From https://github.com/EdwinJdevops/opsim
+2026-11-27T14:49:04.7499945Z  * [new ref]         699c20c096438228fb83aaeb493066ee343b9c8a -> origin/main
+2026-11-27T14:49:04.7505899Z [command]/usr/bin/git branch --list --remote origin/main
+2026-11-27T14:49:04.7535858Z   origin/main
+2026-11-27T14:49:04.7544325Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-11-27T14:49:04.7569538Z 699c20c096438228fb83aaeb493066ee343b9c8a
+2026-11-27T14:49:04.7574538Z ##[endgroup]
+2026-11-27T14:49:04.7575712Z ##[group]Determining the checkout info
+2026-11-27T14:49:04.7577034Z ##[endgroup]
+2026-11-27T14:49:04.7577978Z [command]/usr/bin/git sparse-checkout disable
+2026-11-27T14:49:04.7829672Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-27T14:49:04.7867044Z ##[group]Checking out the ref
+2026-11-27T14:49:04.7870165Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-27T14:49:04.8142541Z Switched to a new branch 'main'
+2026-11-27T14:49:04.8180088Z branch 'main' set up to track 'origin/main'.
+2026-11-27T14:49:04.8190098Z ##[endgroup]
+2026-11-27T14:49:04.8435235Z [command]/usr/bin/git log -1 --format=%H
+2026-11-27T14:49:04.8467806Z 699c20c096438228fb83aaeb493066ee343b9c8a
+2026-11-27T14:49:04.8483083Z ##[group]Removing auth
+2026-11-27T14:49:04.8484598Z Removing SSH command configuration
+2026-11-27T14:49:04.8487980Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-27T14:49:04.8526556Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-27T14:49:04.8831557Z Removing HTTP extra header
+2026-11-27T14:49:04.8835544Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-27T14:49:04.8874709Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-27T14:49:04.9163490Z Removing includeIf entries pointing to credentials config files
+2026-11-27T14:49:04.9166721Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-27T14:49:04.9196552Z includeif.gitdir:/home/runner/work/opsim/opsim/.git.path
+2026-11-27T14:49:04.9199038Z includeif.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path
+2026-11-27T14:49:04.9201216Z includeif.gitdir:/github/workspace/.git.path
+2026-11-27T14:49:04.9203503Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-27T14:49:04.9208036Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/opsim/opsim/.git.path
+2026-11-27T14:49:04.9233023Z /home/runner/work/_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:04.9244936Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/opsim/opsim/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ff3cca12\-24df\-45ea\-90ef\-1e0d04bbed48\.config
+2026-11-27T14:49:04.9282828Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path
+2026-11-27T14:49:04.9308359Z /home/runner/work/_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:04.9327728Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ff3cca12\-24df\-45ea\-90ef\-1e0d04bbed48\.config
+2026-11-27T14:49:04.9368984Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-27T14:49:04.9397063Z /github/runner_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:04.9406740Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ff3cca12\-24df\-45ea\-90ef\-1e0d04bbed48\.config
+2026-11-27T14:49:04.9442386Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-27T14:49:04.9468221Z /github/runner_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config
+2026-11-27T14:49:04.9476884Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ff3cca12\-24df\-45ea\-90ef\-1e0d04bbed48\.config
+2026-11-27T14:49:04.9516498Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-27T14:49:04.9830269Z Removing credentials config '/home/runner/work/_temp/git-credentials-ff3cca12-24df-45ea-90ef-1e0d04bbed48.config'
+2026-11-27T14:49:04.9844508Z ##[endgroup]
+2026-11-27T14:49:05.0090486Z ##[group]Run python3 --version
+2026-11-27T14:49:05.0091636Z [36;1mpython3 --version[0m
+2026-11-27T14:49:05.0092832Z [36;1mcc --version[0m
+2026-11-27T14:49:05.0093743Z [36;1munshare --version[0m
+2026-11-27T14:49:05.0132439Z shell: /usr/bin/bash -e {0}
+2026-11-27T14:49:05.0133430Z ##[endgroup]
+2026-11-27T14:49:05.0232663Z Python 3.14.4
+2026-11-27T14:49:05.0302645Z cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+2026-11-27T14:49:05.0304268Z Copyright (C) 2025 Free Software Foundation, Inc.
+2026-11-27T14:49:05.0306657Z This is free software; see the source for copying conditions.  There is NO
+2026-11-27T14:49:05.0308681Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-11-27T14:49:05.0309877Z 
+2026-11-27T14:49:05.0321358Z unshare from util-linux 2.41.3
+2026-11-27T14:49:05.0405079Z ##[group]Run python3 filesystem_probe.py --output evidence/github-filesystem.json
+2026-11-27T14:49:05.0407307Z [36;1mpython3 filesystem_probe.py --output evidence/github-filesystem.json[0m
+2026-11-27T14:49:05.0445417Z shell: /usr/bin/bash -e {0}
+2026-11-27T14:49:05.0446412Z ##[endgroup]
+2026-11-27T14:49:05.1341462Z unshare: write failed /proc/self/uid_map: Operation not permitted
+2026-11-27T14:49:05.1467227Z ##[error]Process completed with exit code 1.
+2026-11-27T14:49:05.1805033Z Post job cleanup.
+2026-11-27T14:49:05.2652347Z [command]/usr/bin/git version
+2026-11-27T14:49:05.2745061Z git version 2.56.1
+2026-11-27T14:49:05.2783925Z Temporarily overriding HOME='/home/runner/work/_temp/2dcabd89-c522-4642-a1bc-85438dd97178' before making global git config changes
+2026-11-27T14:49:05.2787283Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-27T14:49:05.2789730Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/opsim/opsim
+2026-11-27T14:49:05.2846874Z Removing SSH command configuration
+2026-11-27T14:49:05.2857273Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-27T14:49:05.2926770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-27T14:49:05.3255922Z Removing HTTP extra header
+2026-11-27T14:49:05.3261668Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-27T14:49:05.3309264Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-27T14:49:05.3672087Z Removing includeIf entries pointing to credentials config files
+2026-11-27T14:49:05.3680189Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-27T14:49:05.3723267Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-27T14:49:05.4210140Z Cleaning up orphan processes
+

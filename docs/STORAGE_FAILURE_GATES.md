@@ -36,6 +36,16 @@ This requires Linux, util-linux `unshare`/`mount`/`umount`, and permitted unpriv
 user namespaces. Prerequisite failure is an invalid run, never a passed gate.
 Use a new report filename for every execution.
 
+The first hosted attempt could not create its unprivileged UID mapping:
+`unshare: write failed /proc/self/uid_map: Operation not permitted`.
+That failed [run](https://github.com/EdwinJdevops/opsim/actions/runs/46019297425)
+is not a passed filesystem test; its [job log is retained](../evidence/ci-fault-attempt-01.log).
+The hosted workflow instead uses privileged `unshare` only to establish a new
+user/mount namespace with inner root mapped to the non-root runner UID/GID. The
+experiment still enforces its single non-root outer UID mapping and private mount
+namespace. It does not run repository Python as initial-namespace root or disable
+the host's namespace policy. This setup is separate from the normal local command.
+
 ## File and directory synchronization errors
 
 The second harness compiles `faults/sync_eio.c` into a private temporary shared

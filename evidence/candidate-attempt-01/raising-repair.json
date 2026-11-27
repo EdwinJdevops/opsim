@@ -1,0 +1,4 @@
+{
+  "status": "invalid_run",
+  "error": "RuntimeError: intentional repair execution failure"
+}

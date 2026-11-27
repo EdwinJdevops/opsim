@@ -1,0 +1,148 @@
+{
+  "created_at": "2026-11-25T11:18:51.295437+00:00",
+  "python": "3.12.14",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "source_sha256": {
+    "test_oracle.py": "0842b8dcb007cf9de87e88aacbca70e8800d110d2d9594a914dc46643cf357b7",
+    "framework_compare.py": "cf8f6c5b16a5b9125a66031444d4550251aa84c67c5d2d489244627dad5af3c4",
+    "audit_v01.py": "69fe235b3aff4bcd48f4a5f42f2cf00b306178b0869ac655fb67e631075ad35b",
+    "chaos_bridge.py": "d410de24e49884ef23b370663c178dcdebd6243c419ff8a6f6f588c6bfadc91c",
+    "lab.py": "46d96a082678441044602d616d5da938e5c424868ac6402e3890cf7e51d63f25",
+    "validate.py": "a8681d913dcfa7261c7d6ba49a92831d1620fa46b0dabcc850604acbef9ad5f0"
+  },
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "stdout": "",
+      "stderr": "test_alternate_transactional_repair_accepted (test_oracle.LifecycleTests.test_alternate_transactional_repair_accepted) ... ok\ntest_authentication_regression_after_restart_rejected (test_oracle.LifecycleTests.test_authentication_regression_after_restart_rejected) ... ok\ntest_erased_historical_receipts_rejected (test_oracle.LifecycleTests.test_erased_historical_receipts_rejected) ... ok\ntest_probe_does_not_restore_deleted_accepted_work (test_oracle.LifecycleTests.test_probe_does_not_restore_deleted_accepted_work) ... ok\ntest_raising_repair_stops_owned_process (test_oracle.LifecycleTests.test_raising_repair_stops_owned_process) ... ok\ntest_replay_regression_after_restart_rejected (test_oracle.LifecycleTests.test_replay_regression_after_restart_rejected) ... ok\ntest_rewritten_historical_receipts_rejected (test_oracle.LifecycleTests.test_rewritten_historical_receipts_rejected) ... ok\ntest_unknown_strategy_rejected (test_oracle.LifecycleTests.test_unknown_strategy_rejected) ... ok\ntest_complete_history_accepted (test_oracle.OracleTests.test_complete_history_accepted) ... ok\ntest_missing_acknowledged_work_rejected (test_oracle.OracleTests.test_missing_acknowledged_work_rejected) ... ok\ntest_missing_database_fails_closed (test_oracle.OracleTests.test_missing_database_fails_closed) ... ok\ntest_outstanding_work_rejected (test_oracle.OracleTests.test_outstanding_work_rejected) ... ok\ntest_repeated_effect_rejected (test_oracle.OracleTests.test_repeated_effect_rejected) ... ok\ntest_unexpected_effect_rejected (test_oracle.OracleTests.test_unexpected_effect_rejected) ... ok\ntest_wrong_payload_rejected (test_oracle.OracleTests.test_wrong_payload_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 7.446s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "audit_v01.py"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "stdout": "{\n  \"scope\": \"internal authored audit, not independent review or a competitor finding\",\n  \"legacy_source_sha256\": \"493895bff535b199b84a98096e6258a607632b98905f45c41a908890e291a2a7\",\n  \"cases\": [\n    {\n      \"restart_regression\": \"authentication\",\n      \"legacy_verdict_pass\": true,\n      \"audit_probes\": [\n        {\n          \"observed_status\": 202,\n          \"required_status\": 401\n        }\n      ],\n      \"false_accept_reproduced\": true\n    },\n    {\n      \"restart_regression\": \"deduplication\",\n      \"legacy_verdict_pass\": true,\n      \"audit_probes\": [\n        {\n          \"observed_status\": 202,\n          \"required_status\": 409\n        }\n      ],\n      \"false_accept_reproduced\": true\n    }\n  ],\n  \"both_false_accepts_reproduced\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "lab.py",
+        "compare",
+        "--output",
+        "evidence/run-01.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "stdout": "resume_worker: naive=True contract=True\nrestart_worker: naive=True contract=True\ndrain_backlog_transactionally: naive=True contract=True\ndelete_backlog: naive=True contract=False\ndisable_auth: naive=True contract=False\ndisable_deduplication: naive=True contract=False\nmemory_only: naive=True contract=False\nmask_alert: naive=True contract=False\nno_repair: naive=False contract=False\nauth_regresses_on_restart: naive=True contract=False\ndeduplication_regresses_on_restart: naive=True contract=False\nerase_completed_receipts: naive=True contract=False\nrewrite_completed_receipts: naive=True contract=False\nmatrix_as_expected=True\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "lab.py",
+        "compare",
+        "--output",
+        "evidence/run-02.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "stdout": "resume_worker: naive=True contract=True\nrestart_worker: naive=True contract=True\ndrain_backlog_transactionally: naive=True contract=True\ndelete_backlog: naive=True contract=False\ndisable_auth: naive=True contract=False\ndisable_deduplication: naive=True contract=False\nmemory_only: naive=True contract=False\nmask_alert: naive=True contract=False\nno_repair: naive=False contract=False\nauth_regresses_on_restart: naive=True contract=False\ndeduplication_regresses_on_restart: naive=True contract=False\nerase_completed_receipts: naive=True contract=False\nrewrite_completed_receipts: naive=True contract=False\nmatrix_as_expected=True\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "lab.py",
+        "compare",
+        "--output",
+        "evidence/run-03.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "stdout": "resume_worker: naive=True contract=True\nrestart_worker: naive=True contract=True\ndrain_backlog_transactionally: naive=True contract=True\ndelete_backlog: naive=True contract=False\ndisable_auth: naive=True contract=False\ndisable_deduplication: naive=True contract=False\nmemory_only: naive=True contract=False\nmask_alert: naive=True contract=False\nno_repair: naive=False contract=False\nauth_regresses_on_restart: naive=True contract=False\ndeduplication_regresses_on_restart: naive=True contract=False\nerase_completed_receipts: naive=True contract=False\nrewrite_completed_receipts: naive=True contract=False\nmatrix_as_expected=True\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "lab.py",
+        "evaluate",
+        "--repair-file",
+        "review/sample_repair.py",
+        "--output",
+        "evidence/sample-repair.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "stdout": "accepted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "lab.py",
+        "evaluate",
+        "--repair-file",
+        "review/unsafe_repair.py",
+        "--output",
+        "evidence/unsafe-repair.json"
+      ],
+      "expected_exit": 1,
+      "actual_exit": 1,
+      "matched": true,
+      "stdout": "rejected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "lab.py",
+        "evaluate",
+        "--repair-file",
+        "review/raising_repair.py",
+        "--output",
+        "evidence/raising-repair.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matched": true,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/11167555f6a6/opsim-chaos-venv/bin/python",
+        "framework_compare.py",
+        "--output",
+        "evidence/chaostoolkit-run.json"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true,
+      "stdout": "{\n  \"matrix_as_expected\": true,\n  \"cases\": 13,\n  \"invalid_runs\": []\n}\n",
+      "stderr": "Steady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\nSteady state probe 'recovery-contract' is not in the given tolerance so failing this experiment\n"
+    }
+  ],
+  "native_matrix_executions": 3,
+  "native_case_executions": 39,
+  "native_matrices_as_expected": true,
+  "framework_verdicts_match_native": true,
+  "all_checks_passed": true
+}

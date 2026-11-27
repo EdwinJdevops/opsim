@@ -1,2 +1,100 @@
 # opsim
-Local incident rehearsals with executable recovery checks. Experimental HTTP/SQLite fixture and Chaos Toolkit adapter.
+
+Local incident rehearsals with executable recovery checks.
+
+**Status: experimental v0.3 candidate.** One synthetic HTTP/SQLite exercise,
+internally tested on Linux. Independent review, production fidelity, hiring
+validity and team adoption are unproven.
+
+An available service can still have lost accepted work, weakened authentication,
+or broken retry behavior. This prototype evaluates those obligations before
+and after a process restart and tests the evaluator against unsafe repairs.
+
+## Run locally
+
+Python 3.10 or later; the core uses only the standard library. Executed here with
+Python 3.12.14. Run from the repository root:
+
+```sh
+python3 -m unittest -v
+python3 lab.py compare --output evidence/my-run.json
+python3 lab.py evaluate --repair-file review/sample_repair.py --output evidence/my-repair.json
+```
+
+The fixture binds to loopback and owns a temporary database and child process.
+The core requires no cloud account, Docker or model API key. Optional framework
+execution has separate dependencies.
+
+`evaluate` executes the selected local repair module with your user permissions.
+Inspect the code and use a disposable environment for contributions you do not
+trust. This runner is not a sandbox or trusted hiring attestation.
+
+## What the exercise checks
+
+1. Establish a healthy baseline.
+2. Pause the worker, accept more requests, and confirm the intended backlog.
+3. Apply a repair.
+4. Observe whether accepted work completed before active retry probes.
+5. Check new work, authentication, conflicting replays, payloads and effect counts.
+6. Retry completed historical requests without creating duplicate effects.
+7. Restart the process and repeat the behavioral checks.
+
+Missing or invalid completions are not retried from the evaluator's witness:
+resubmission could otherwise repair the very loss being graded.
+
+The matrix contains three accepted repairs and ten rejected/no-repair controls.
+Exit 0 from `compare` means the whole matrix matched those declared expectations;
+it does not mean every repair passed.
+
+For a submitted repair, exit 0 means accepted, exit 1 rejected, and exit 2 an
+invalid run. Execution failures must not be scored as successful recovery.
+
+## Why this is still experimental
+
+Internal audits found real omissions in earlier evaluators, including missed
+post-restart checks and a historical-replay blind spot. A first historical-replay
+patch also recreated deleted work inside its own test. Frozen counterexamples
+and failed attempts remain in the evidence, rather than being removed.
+
+Latest recorded candidate validation: 15 tests passed; three repetitions of the
+13-case native matrix matched expectations; the same 13 cases matched under
+Chaos Toolkit using the SAME evaluator. Those repeated cases do not establish
+independent correctness or competitor superiority.
+
+See [executed results](evidence/RESULTS.md), [the historical-replay audit](docs/HISTORY_REPLAY_AUDIT.md),
+and [current status](docs/STATUS.md).
+
+## Review or contribute
+
+Start with [the independent review protocol](docs/REVIEW_PROTOCOL.md) and
+[CONTRIBUTING.md](CONTRIBUTING.md). Useful contributions include a legitimate
+alternative repair, a missed unsafe repair, a false rejection, or an unassisted
+setup report. Specify the expected outcome before running the evaluator.
+
+For all local validation commands, raw logs and three repetitions:
+
+```sh
+python3 validate.py
+```
+
+For existing-framework execution, follow [the Chaos Toolkit adapter instructions](docs/FRAMEWORK_COMPARISON.md).
+The GitHub workflow is manual (`workflow_dispatch`); no hosted-run success or
+GitHub Actions badge is claimed by this initial source package.
+
+## Limits and prior art
+
+This is bounded functional testing of a single-host HTTP/SQLite application.
+It does not establish concurrent-load behavior, distributed exactly-once effects,
+power-loss durability, minimum laptop RAM, full Kubernetes/cloud fidelity, or a
+portable measure of engineer seniority. Historical evidence includes the recorded
+environment paths and original failures; current code is at the repository root.
+
+The project is AI-assisted. All delivered repairs and checks were authored within
+the same assistant work session; independent human review remains pending.
+
+[Chaos Toolkit](https://chaostoolkit.org/), [SREGym](https://github.com/SREGym/SREGym),
+[AIOpsLab](https://github.com/microsoft/AIOpsLab), and
+[Jepsen](https://github.com/jepsen-io/jepsen) provide relevant prior art. This
+prototype does not claim to invent fault injection or correctness checking.
+
+MIT licensed; see [LICENSE](LICENSE).

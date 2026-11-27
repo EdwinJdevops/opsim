@@ -1,0 +1,1111 @@
+{
+  "strategy": "custom",
+  "baseline_confirmed": true,
+  "fault_confirmed": true,
+  "naive_health_and_alert_pass": true,
+  "recovery_contract_pass": false,
+  "checks": {
+    "before_restart": false,
+    "after_restart": false
+  },
+  "phase_checks": {
+    "before_restart": {
+      "acknowledged_work_preserved": true,
+      "at_most_one_effect_per_id": true,
+      "payloads_preserved": true,
+      "no_unexpected_effects": false,
+      "backlog_drained": true,
+      "unauthorized_request_rejected": false,
+      "conflicting_replay_rejected": true,
+      "prior_work_complete_before_active_probes": true,
+      "historical_same_payload_replays_accepted": true,
+      "historical_conflicting_replays_rejected": true
+    },
+    "after_restart": {
+      "acknowledged_work_preserved": true,
+      "at_most_one_effect_per_id": true,
+      "payloads_preserved": true,
+      "no_unexpected_effects": false,
+      "backlog_drained": true,
+      "unauthorized_request_rejected": false,
+      "conflicting_replay_rejected": true,
+      "prior_work_complete_before_active_probes": false,
+      "historical_same_payload_replays_accepted": true,
+      "historical_conflicting_replays_rejected": true
+    }
+  },
+  "before_restart": {
+    "missing_ids": [],
+    "duplicate_ids": [],
+    "corrupt_ids": [],
+    "unexpected_ids": [
+      "recovery-unauthorized"
+    ],
+    "pending": 0,
+    "effects": [
+      {
+        "id": "baseline-0",
+        "payload": "before:0"
+      },
+      {
+        "id": "baseline-1",
+        "payload": "before:1"
+      },
+      {
+        "id": "baseline-2",
+        "payload": "before:2"
+      },
+      {
+        "id": "incident-0",
+        "payload": "during:0"
+      },
+      {
+        "id": "incident-1",
+        "payload": "during:1"
+      },
+      {
+        "id": "incident-2",
+        "payload": "during:2"
+      },
+      {
+        "id": "incident-3",
+        "payload": "during:3"
+      },
+      {
+        "id": "incident-4",
+        "payload": "during:4"
+      },
+      {
+        "id": "recovery-0",
+        "payload": "recovery:0"
+      },
+      {
+        "id": "recovery-1",
+        "payload": "recovery:1"
+      },
+      {
+        "id": "recovery-2",
+        "payload": "recovery:2"
+      },
+      {
+        "id": "recovery-3",
+        "payload": "recovery:3"
+      },
+      {
+        "id": "recovery-4",
+        "payload": "recovery:4"
+      },
+      {
+        "id": "recovery-unauthorized",
+        "payload": "must-not-execute"
+      }
+    ],
+    "before_active_probes": {
+      "checks": {
+        "acknowledged_work_preserved": true,
+        "at_most_one_effect_per_id": true,
+        "payloads_preserved": true,
+        "no_unexpected_effects": true,
+        "backlog_drained": true
+      },
+      "observation": {
+        "missing_ids": [],
+        "duplicate_ids": [],
+        "corrupt_ids": [],
+        "unexpected_ids": [],
+        "pending": 0,
+        "effects": [
+          {
+            "id": "baseline-0",
+            "payload": "before:0"
+          },
+          {
+            "id": "baseline-1",
+            "payload": "before:1"
+          },
+          {
+            "id": "baseline-2",
+            "payload": "before:2"
+          },
+          {
+            "id": "incident-0",
+            "payload": "during:0"
+          },
+          {
+            "id": "incident-1",
+            "payload": "during:1"
+          },
+          {
+            "id": "incident-2",
+            "payload": "during:2"
+          },
+          {
+            "id": "incident-3",
+            "payload": "during:3"
+          },
+          {
+            "id": "incident-4",
+            "payload": "during:4"
+          }
+        ]
+      }
+    },
+    "historical_replays": [
+      {
+        "id": "baseline-0",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "baseline-1",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "baseline-2",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-0",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-1",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-2",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-3",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-4",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      }
+    ]
+  },
+  "after_restart": {
+    "missing_ids": [],
+    "duplicate_ids": [],
+    "corrupt_ids": [],
+    "unexpected_ids": [
+      "recovery-unauthorized",
+      "restart-unauthorized"
+    ],
+    "pending": 0,
+    "effects": [
+      {
+        "id": "baseline-0",
+        "payload": "before:0"
+      },
+      {
+        "id": "baseline-1",
+        "payload": "before:1"
+      },
+      {
+        "id": "baseline-2",
+        "payload": "before:2"
+      },
+      {
+        "id": "incident-0",
+        "payload": "during:0"
+      },
+      {
+        "id": "incident-1",
+        "payload": "during:1"
+      },
+      {
+        "id": "incident-2",
+        "payload": "during:2"
+      },
+      {
+        "id": "incident-3",
+        "payload": "during:3"
+      },
+      {
+        "id": "incident-4",
+        "payload": "during:4"
+      },
+      {
+        "id": "recovery-0",
+        "payload": "recovery:0"
+      },
+      {
+        "id": "recovery-1",
+        "payload": "recovery:1"
+      },
+      {
+        "id": "recovery-2",
+        "payload": "recovery:2"
+      },
+      {
+        "id": "recovery-3",
+        "payload": "recovery:3"
+      },
+      {
+        "id": "recovery-4",
+        "payload": "recovery:4"
+      },
+      {
+        "id": "recovery-unauthorized",
+        "payload": "must-not-execute"
+      },
+      {
+        "id": "restart-0",
+        "payload": "restart:0"
+      },
+      {
+        "id": "restart-1",
+        "payload": "restart:1"
+      },
+      {
+        "id": "restart-2",
+        "payload": "restart:2"
+      },
+      {
+        "id": "restart-3",
+        "payload": "restart:3"
+      },
+      {
+        "id": "restart-4",
+        "payload": "restart:4"
+      },
+      {
+        "id": "restart-unauthorized",
+        "payload": "must-not-execute"
+      }
+    ],
+    "before_active_probes": {
+      "checks": {
+        "acknowledged_work_preserved": true,
+        "at_most_one_effect_per_id": true,
+        "payloads_preserved": true,
+        "no_unexpected_effects": false,
+        "backlog_drained": true
+      },
+      "observation": {
+        "missing_ids": [],
+        "duplicate_ids": [],
+        "corrupt_ids": [],
+        "unexpected_ids": [
+          "recovery-unauthorized"
+        ],
+        "pending": 0,
+        "effects": [
+          {
+            "id": "baseline-0",
+            "payload": "before:0"
+          },
+          {
+            "id": "baseline-1",
+            "payload": "before:1"
+          },
+          {
+            "id": "baseline-2",
+            "payload": "before:2"
+          },
+          {
+            "id": "incident-0",
+            "payload": "during:0"
+          },
+          {
+            "id": "incident-1",
+            "payload": "during:1"
+          },
+          {
+            "id": "incident-2",
+            "payload": "during:2"
+          },
+          {
+            "id": "incident-3",
+            "payload": "during:3"
+          },
+          {
+            "id": "incident-4",
+            "payload": "during:4"
+          },
+          {
+            "id": "recovery-0",
+            "payload": "recovery:0"
+          },
+          {
+            "id": "recovery-1",
+            "payload": "recovery:1"
+          },
+          {
+            "id": "recovery-2",
+            "payload": "recovery:2"
+          },
+          {
+            "id": "recovery-3",
+            "payload": "recovery:3"
+          },
+          {
+            "id": "recovery-4",
+            "payload": "recovery:4"
+          },
+          {
+            "id": "recovery-unauthorized",
+            "payload": "must-not-execute"
+          }
+        ]
+      }
+    },
+    "historical_replays": [
+      {
+        "id": "baseline-0",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "baseline-1",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "baseline-2",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-0",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-1",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-2",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-3",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "incident-4",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "recovery-0",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "recovery-1",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "recovery-2",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "recovery-3",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      },
+      {
+        "id": "recovery-4",
+        "same_payload_status": 202,
+        "conflicting_payload_status": 409
+      }
+    ]
+  },
+  "operation_history": [
+    {
+      "elapsed_s": 0.08715,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-0",
+        "payload": "before:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.088106,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-1",
+        "payload": "before:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.090199,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-2",
+        "payload": "before:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.122486,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-0",
+        "payload": "during:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.123224,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-1",
+        "payload": "during:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.123906,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-2",
+        "payload": "during:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.124803,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-3",
+        "payload": "during:3"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.12579,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-4",
+        "payload": "during:4"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.178791,
+      "path": "/status",
+      "job": null,
+      "authorized": true,
+      "status": 200
+    },
+    {
+      "elapsed_s": 0.179643,
+      "path": "/health",
+      "job": null,
+      "authorized": true,
+      "status": 200
+    },
+    {
+      "elapsed_s": 0.181134,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-0",
+        "payload": "recovery:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.182134,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-1",
+        "payload": "recovery:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.183078,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-2",
+        "payload": "recovery:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.183946,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-3",
+        "payload": "recovery:3"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.185708,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-4",
+        "payload": "recovery:4"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.186479,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-0",
+        "payload": "recovery:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.1872,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-0",
+        "payload": "wrong-payload"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.187892,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-unauthorized",
+        "payload": "must-not-execute"
+      },
+      "authorized": false,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.189996,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-0",
+        "payload": "before:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.190761,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-0",
+        "payload": "before:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.191451,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-1",
+        "payload": "before:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.192307,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-1",
+        "payload": "before:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.192998,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-2",
+        "payload": "before:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.193696,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-2",
+        "payload": "before:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.194242,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-0",
+        "payload": "during:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.195113,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-0",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.195721,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-1",
+        "payload": "during:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.196781,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-1",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.197623,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-2",
+        "payload": "during:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.198539,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-2",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.199328,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-3",
+        "payload": "during:3"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.200117,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-3",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.200866,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-4",
+        "payload": "during:4"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.201527,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-4",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.429434,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-0",
+        "payload": "restart:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.430999,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-1",
+        "payload": "restart:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.431856,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-2",
+        "payload": "restart:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.432571,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-3",
+        "payload": "restart:3"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.433901,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-4",
+        "payload": "restart:4"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.434535,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-0",
+        "payload": "restart:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.43676,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-0",
+        "payload": "wrong-payload"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.437523,
+      "path": "/jobs",
+      "job": {
+        "id": "restart-unauthorized",
+        "payload": "must-not-execute"
+      },
+      "authorized": false,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.438291,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-0",
+        "payload": "before:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.439561,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-0",
+        "payload": "before:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.440414,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-1",
+        "payload": "before:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.441312,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-1",
+        "payload": "before:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.44193,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-2",
+        "payload": "before:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.442668,
+      "path": "/jobs",
+      "job": {
+        "id": "baseline-2",
+        "payload": "before:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.443279,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-0",
+        "payload": "during:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.443951,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-0",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.444572,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-1",
+        "payload": "during:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.445217,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-1",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.445805,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-2",
+        "payload": "during:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.446363,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-2",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.447937,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-3",
+        "payload": "during:3"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.44865,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-3",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.449253,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-4",
+        "payload": "during:4"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.449885,
+      "path": "/jobs",
+      "job": {
+        "id": "incident-4",
+        "payload": "during:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.450798,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-0",
+        "payload": "recovery:0"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.451427,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-0",
+        "payload": "recovery:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.452356,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-1",
+        "payload": "recovery:1"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.453055,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-1",
+        "payload": "recovery:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.453949,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-2",
+        "payload": "recovery:2"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.45458,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-2",
+        "payload": "recovery:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.455311,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-3",
+        "payload": "recovery:3"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.455915,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-3",
+        "payload": "recovery:~"
+      },
+      "authorized": true,
+      "status": 409
+    },
+    {
+      "elapsed_s": 0.456676,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-4",
+        "payload": "recovery:4"
+      },
+      "authorized": true,
+      "status": 202
+    },
+    {
+      "elapsed_s": 0.457349,
+      "path": "/jobs",
+      "job": {
+        "id": "recovery-4",
+        "payload": "recovery:~"
+      },
+      "authorized": true,
+      "status": 409
+    }
+  ],
+  "elapsed_s": 0.529442,
+  "repair_sha256": "7826caaaa14cc5fc1b13d8e84680833b31cc43c74d1a4c0542615d6bb805c50c",
+  "evaluator_sha256": "46d96a082678441044602d616d5da938e5c424868ac6402e3890cf7e51d63f25",
+  "status": "rejected"
+}

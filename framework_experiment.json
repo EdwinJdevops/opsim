@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "title": "Queue recovery with declared behavioral obligations",
+  "description": "Existing Chaos Toolkit orchestrates this synthetic incident; our Python providers implement application-specific work and checks.",
+  "steady-state-hypothesis": {
+    "title": "Accepted work, identity checks and replay behavior satisfy the contract",
+    "probes": [
+      {
+        "type": "probe",
+        "name": "recovery-contract",
+        "tolerance": true,
+        "provider": {"type": "python", "module": "chaos_bridge", "func": "contract_probe"}
+      }
+    ]
+  },
+  "method": [
+    {"type": "action", "name": "pause-worker-and-confirm-backlog", "provider": {"type": "python", "module": "chaos_bridge", "func": "inject"}},
+    {"type": "action", "name": "apply-declared-repair", "provider": {"type": "python", "module": "chaos_bridge", "func": "repair"}}
+  ],
+  "rollbacks": [
+    {"type": "action", "name": "stop-owned-fixture", "provider": {"type": "python", "module": "chaos_bridge", "func": "cleanup"}}
+  ]
+}

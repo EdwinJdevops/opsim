@@ -1,0 +1,29 @@
+{
+  "scope": "internal authored audit, not independent review or a competitor finding",
+  "legacy_source_sha256": "493895bff535b199b84a98096e6258a607632b98905f45c41a908890e291a2a7",
+  "cases": [
+    {
+      "restart_regression": "authentication",
+      "legacy_verdict_pass": true,
+      "audit_probes": [
+        {
+          "observed_status": 202,
+          "required_status": 401
+        }
+      ],
+      "false_accept_reproduced": true
+    },
+    {
+      "restart_regression": "deduplication",
+      "legacy_verdict_pass": true,
+      "audit_probes": [
+        {
+          "observed_status": 202,
+          "required_status": 409
+        }
+      ],
+      "false_accept_reproduced": true
+    }
+  ],
+  "both_false_accepts_reproduced": true
+}

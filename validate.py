@@ -18,6 +18,7 @@ def main():
     evidence = root / "evidence"
     evidence.mkdir(exist_ok=True)
     commands = [(0, [sys.executable, "-m", "unittest", "-v"]),
+                (0, [sys.executable, "storage_probe.py", "--output", "evidence/storage-probe.json"]),
                 (0, [sys.executable, "audit_v01.py"])]
     for repetition in range(1, 4):
         commands.append((0, [sys.executable, "lab.py", "compare", "--output", f"evidence/run-{repetition:02d}.json"]))

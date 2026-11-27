@@ -1,0 +1,12 @@
+{
+  "python": "3.12.14",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_alternate_transactional_repair_accepted (test_oracle.LifecycleTests.test_alternate_transactional_repair_accepted) ... ok\ntest_authentication_regression_after_restart_rejected (test_oracle.LifecycleTests.test_authentication_regression_after_restart_rejected) ... ok\ntest_erased_historical_receipts_rejected (test_oracle.LifecycleTests.test_erased_historical_receipts_rejected) ... ok\ntest_probe_does_not_restore_deleted_accepted_work (test_oracle.LifecycleTests.test_probe_does_not_restore_deleted_accepted_work) ... ok\ntest_raising_repair_stops_owned_process (test_oracle.LifecycleTests.test_raising_repair_stops_owned_process) ... ok\ntest_replay_regression_after_restart_rejected (test_oracle.LifecycleTests.test_replay_regression_after_restart_rejected) ... ok\ntest_rewritten_historical_receipts_rejected (test_oracle.LifecycleTests.test_rewritten_historical_receipts_rejected) ... ok\ntest_unknown_strategy_rejected (test_oracle.LifecycleTests.test_unknown_strategy_rejected) ... ok\ntest_complete_history_accepted (test_oracle.OracleTests.test_complete_history_accepted) ... ok\ntest_missing_acknowledged_work_rejected (test_oracle.OracleTests.test_missing_acknowledged_work_rejected) ... ok\ntest_missing_database_fails_closed (test_oracle.OracleTests.test_missing_database_fails_closed) ... ok\ntest_outstanding_work_rejected (test_oracle.OracleTests.test_outstanding_work_rejected) ... ok\ntest_repeated_effect_rejected (test_oracle.OracleTests.test_repeated_effect_rejected) ... ok\ntest_unexpected_effect_rejected (test_oracle.OracleTests.test_unexpected_effect_rejected) ... ok\ntest_wrong_payload_rejected (test_oracle.OracleTests.test_wrong_payload_rejected) ... ok\ntest_http_error_body_closed_after_parsing (test_oracle.ResponseCleanupTests.test_http_error_body_closed_after_parsing) ... ok\ntest_http_error_body_closed_when_parsing_raises (test_oracle.ResponseCleanupTests.test_http_error_body_closed_when_parsing_raises) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 7.151s\n\nOK\n"
+}

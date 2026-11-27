@@ -21,6 +21,16 @@ python3 lab.py compare --output evidence/my-run.json
 python3 lab.py evaluate --repair-file review/sample_repair.py --output evidence/my-repair.json
 ```
 
+For the bounded POSIX process-crash experiment:
+
+```sh
+python3 storage_probe.py --output evidence/my-storage.json
+```
+
+See [the SQLite storage decision and experiment](docs/SQLITE_STORAGE.md) and
+[the remaining engineering gates](docs/ENGINEERING_GATES.md). A process kill
+does not simulate loss of host power.
+
 The fixture binds to loopback and owns a temporary database and child process.
 The core requires no cloud account, Docker or model API key. Optional framework
 execution has separate dependencies.

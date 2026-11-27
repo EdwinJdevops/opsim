@@ -21,3 +21,5 @@ jobs:
           python3 -m unittest -v
       - name: Check declared repair matrix
         run: python3 lab.py compare --output evidence/github-run.json
+      - name: Check SQLite process-crash boundaries
+        run: python3 storage_probe.py --output evidence/github-storage.json

@@ -31,6 +31,13 @@ The earlier raw evidence describes the original candidate, not the patched sourc
 
 ## Outside validation
 
+The later [SQLite storage experiment](SQLITE_STORAGE.md) exercises actual POSIX
+process kills after HTTP acknowledgement, inside the worker transaction and after
+commit, plus an unsafe split-commit control. Three local repetitions matched all
+four expected outcomes. The evaluator source remains unchanged from the cleanup
+patch. Host/power failures, contention and explicit cross-runtime storage policy
+remain unvalidated; see [the remaining gates](ENGINEERING_GATES.md).
+
 Independent review, unassisted runs, repeat team use and hiring validity remain
 pending. A review request has been sent; no independent result or endorsement is
 claimed. Outreach correspondence is separate from this source repository.

@@ -1,0 +1,306 @@
+{
+  "schema": "opsim-storage-probe/v1",
+  "created_at": "2026-11-27T14:03:57.211526+00:00",
+  "scope": "single-host POSIX SIGKILL at controlled boundaries; no host crash, power loss or concurrent writers",
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "source_sha256": {
+    "lab.py": "ced0608f917ff4e7656d930b2d3b0ed61d4905fffee6c1991590913bf0e9351b",
+    "storage_probe.py": "37ffd2a43122ea6a574328bc308ea50fc91cd37d4f9394bdf2b3c457db162f0e"
+  },
+  "probe_as_expected": true,
+  "cases": [
+    {
+      "name": "after_http_ack",
+      "status": "executed",
+      "storage_settings": {
+        "journal_mode": "delete",
+        "synchronous": 2,
+        "busy_timeout_ms": 3000,
+        "foreign_keys": 0,
+        "isolation_level": "",
+        "autocommit": -1
+      },
+      "acknowledged_before_crash": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            0
+          ]
+        ],
+        "effects": [],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "boundary": {
+        "boundary": "HTTP 202 received with worker paused"
+      },
+      "process_exit_code": -9,
+      "after_kill": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            0
+          ]
+        ],
+        "effects": [],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "accepted-0",
+            "payload-0"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "transaction_boundary_preserved": true,
+        "same_payload_retry_accepted": true,
+        "one_effect_after_recovery_and_retry": true
+      },
+      "expected_contract_pass": true,
+      "observed_contract_pass": true
+    },
+    {
+      "name": "after_effect_insert",
+      "status": "executed",
+      "storage_settings": {
+        "journal_mode": "delete",
+        "synchronous": 2,
+        "busy_timeout_ms": 3000,
+        "foreign_keys": 0,
+        "isolation_level": "",
+        "autocommit": -1
+      },
+      "acknowledged_before_crash": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            0
+          ]
+        ],
+        "effects": [],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "boundary": {
+        "boundary": "after_effect_insert",
+        "in_transaction": true
+      },
+      "process_exit_code": -9,
+      "after_kill": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            0
+          ]
+        ],
+        "effects": [],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "accepted-0",
+            "payload-0"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "transaction_boundary_preserved": true,
+        "same_payload_retry_accepted": true,
+        "one_effect_after_recovery_and_retry": true,
+        "transaction_open_at_insert_only": true
+      },
+      "expected_contract_pass": true,
+      "observed_contract_pass": true
+    },
+    {
+      "name": "after_commit",
+      "status": "executed",
+      "storage_settings": {
+        "journal_mode": "delete",
+        "synchronous": 2,
+        "busy_timeout_ms": 3000,
+        "foreign_keys": 0,
+        "isolation_level": "",
+        "autocommit": -1
+      },
+      "acknowledged_before_crash": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            0
+          ]
+        ],
+        "effects": [],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "boundary": {
+        "boundary": "after_commit",
+        "in_transaction": false
+      },
+      "process_exit_code": -9,
+      "after_kill": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "accepted-0",
+            "payload-0"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "accepted-0",
+            "payload-0"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "transaction_boundary_preserved": true,
+        "same_payload_retry_accepted": true,
+        "one_effect_after_recovery_and_retry": true,
+        "transaction_open_at_insert_only": true
+      },
+      "expected_contract_pass": true,
+      "observed_contract_pass": true
+    },
+    {
+      "name": "split_commit_negative_control",
+      "status": "executed",
+      "storage_settings": {
+        "journal_mode": "delete",
+        "synchronous": 2,
+        "busy_timeout_ms": 3000,
+        "foreign_keys": 0,
+        "isolation_level": "",
+        "autocommit": -1
+      },
+      "acknowledged_before_crash": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            0
+          ]
+        ],
+        "effects": [],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "boundary": {
+        "boundary": "after_effect_insert",
+        "in_transaction": false
+      },
+      "process_exit_code": -9,
+      "after_kill": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "accepted-0",
+            "payload-0"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "accepted-0",
+            "payload-0",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "accepted-0",
+            "payload-0"
+          ],
+          [
+            "accepted-0",
+            "payload-0"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "transaction_boundary_preserved": false,
+        "same_payload_retry_accepted": true,
+        "one_effect_after_recovery_and_retry": false,
+        "transaction_open_at_insert_only": false
+      },
+      "expected_contract_pass": false,
+      "observed_contract_pass": false
+    }
+  ]
+}

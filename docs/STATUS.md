@@ -1,6 +1,6 @@
 # Status snapshot
 
-Date: 2026-11-25. Version: experimental v0.3 candidate.
+Updated: 2026-11-27. Version: experimental v0.3 candidate with a cleanup patch.
 
 ## Implemented
 
@@ -18,9 +18,16 @@ Date: 2026-11-25. Version: experimental v0.3 candidate.
 evaluator. These are recorded internal results, not independent coverage or an
 assertion that a GitHub workflow has run.
 
-The implementation `lab.py` is unchanged from the verified v0.3 candidate archive,
-whose SHA-256 is ad974f171f2ee23a9f8da896bc2def77ece36e435b22c1fb8211345cd9036a57.
-Repository-facing documentation and the manual workflow were added separately.
+The original candidate archive remains unchanged, with SHA-256
+ad974f171f2ee23a9f8da896bc2def77ece36e435b22c1fb8211345cd9036a57.
+Its evaluator is preserved at initial published commit
+`13ab7dce8d2813f8ae243cf63132779b9e130096`.
+
+The first GitHub run at that commit passed 15 tests and the 13-case matrix on
+Python 3.14.4. It also emitted HTTP error-response cleanup warnings. Current
+source closes those responses explicitly and includes two regression tests.
+See [the cleanup patch record](CLEANUP_PATCH.md) for the changed digest and results.
+The earlier raw evidence describes the original candidate, not the patched source.
 
 ## Outside validation
 

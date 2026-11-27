@@ -78,8 +78,12 @@ python3 validate.py
 ```
 
 For existing-framework execution, follow [the Chaos Toolkit adapter instructions](docs/FRAMEWORK_COMPARISON.md).
-The GitHub workflow is manual (`workflow_dispatch`); no hosted-run success or
-GitHub Actions badge is claimed by this initial source package.
+The GitHub workflow is manual (`workflow_dispatch`). The
+[first hosted run](https://github.com/EdwinJdevops/opsim/actions/runs/45960232639)
+passed 15 tests and the 13-case matrix at the initial published commit. It also
+exposed HTTP error-response cleanup warnings. A subsequent cleanup patch adds
+two regression tests; see [the patch record](docs/CLEANUP_PATCH.md). Hosted test
+success does not establish independent correctness or adoption.
 
 ## Limits and prior art
 

@@ -1,12 +1,40 @@
 """Independent mutations of the stored observations exercise the evaluator."""
 import contextlib
+import io
+import json
 from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
+import urllib.error
 
 from lab import Fixture, SCHEMA, apply_repair, run_case
 from unittest.mock import patch
+
+
+class ResponseCleanupTests(unittest.TestCase):
+    def test_http_error_body_closed_after_parsing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fixture = Fixture(Path(temp))
+            fixture.url = "http://127.0.0.1:1"
+            for status in (401, 409):
+                with self.subTest(status=status):
+                    body = io.BytesIO(b'{"error":"rejected"}')
+                    error = urllib.error.HTTPError(fixture.url, status, "rejected", {}, body)
+                    with patch("lab.urllib.request.urlopen", side_effect=error):
+                        self.assertEqual(fixture.request("/jobs"), (status, {"error": "rejected"}))
+                    self.assertTrue(body.closed)
+
+    def test_http_error_body_closed_when_parsing_raises(self):
+        with tempfile.TemporaryDirectory() as temp:
+            fixture = Fixture(Path(temp))
+            fixture.url = "http://127.0.0.1:1"
+            body = io.BytesIO(b'not-json')
+            error = urllib.error.HTTPError(fixture.url, 401, "rejected", {}, body)
+            with patch("lab.urllib.request.urlopen", side_effect=error):
+                with self.assertRaises(json.JSONDecodeError):
+                    fixture.request("/jobs")
+            self.assertTrue(body.closed)
 
 
 class OracleTests(unittest.TestCase):

@@ -219,7 +219,8 @@ class Fixture:
             with urllib.request.urlopen(request, timeout=3) as response:
                 status, body = response.status, json.load(response)
         except urllib.error.HTTPError as error:
-            status, body = error.code, json.load(error)
+            with error:
+                status, body = error.code, json.load(error)
         self.history.append({"elapsed_s": round(time.monotonic() - self.started, 6),
                              "path": path, "job": job, "authorized": authorized, "status": status})
         return status, body

@@ -1,6 +1,6 @@
 # Status snapshot
 
-Updated: 2026-11-27. Version: experimental development revision.
+Updated: 2026-11-28. Version: experimental development revision.
 
 ## Current implementation and validation
 
@@ -11,6 +11,15 @@ outcomes. Same-receipt retries attempt directory synchronization before acknowle
 the stored receipt. The exact current command outputs and source digests are in
 [the storage-failure validation record](../evidence/storage-failure-gates/validation.json).
 Power-loss behavior, physical-device faults and completed outside trials remain open.
+
+The hosted storage-failure job at commit
+`722350b4f61ee1281d7595d5656058f64a37c630` also passed the filesystem ENOSPC
+and scoped synchronization-error probes, including the expected frozen negative
+control. Both earlier failed namespace setup attempts remain recorded in
+[the storage gate notes](STORAGE_FAILURE_GATES.md).
+The other job in that same [hosted run](https://github.com/EdwinJdevops/opsim/actions/runs/46117078351)
+passed 31 tests, the 13-case repair matrix and the four-case process-crash probe.
+Its [job log is retained](../evidence/ci-validation-success-20261128.log).
 
 The storage/operator results below belong to the earlier implementation revision.
 
@@ -70,7 +79,8 @@ process kills after HTTP acknowledgement, inside the worker transaction and afte
 commit, plus an unsafe split-commit control. Three local repetitions matched all
 four expected outcomes. At that earlier revision, the evaluator source was unchanged
 from the cleanup patch. The current implementation above has its own source digests.
-Host/power and physical filesystem-full failures remain unvalidated;
+Host/power and physical-device failures remain unvalidated; the later bounded
+tmpfs ENOSPC experiment is recorded separately above;
 see [the remaining gates](ENGINEERING_GATES.md).
 
 Independent review, unassisted runs, repeat team use and hiring validity remain

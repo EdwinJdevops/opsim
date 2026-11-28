@@ -29,15 +29,18 @@ when valid repairs are accepted AND negative controls are rejected as declared.
 
 ## Freeze the evaluator
 
-Before editing, calculate a digest and retain the file outside the exercise directory:
+Record the exact Git commit before editing. Calculate both implementation digests
+and retain the output outside the exercise directory:
 
 ```sh
-python3 -c "import hashlib,pathlib; print(hashlib.sha256(pathlib.Path('lab.py').read_bytes()).hexdigest())"
+git rev-parse HEAD
+python3 -c "import hashlib,pathlib; [print(name, hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()) for name in ('lab.py', 'storage.py')]"
 ```
 
 Author a new local module containing `repair(fixture)` and pass its actual path
 to `--repair-file`. Copy the working sample as a starting point if useful.
-The reviewer must not edit `lab.py`, its expected operation history, or the report.
+The reviewer must not edit `lab.py`, `storage.py`, the expected operation history,
+or the report.
 Repeat the digest calculation afterwards and compare it with the retained value.
 This detects accidental changes relative to the retained copy; it is not trusted
 execution attestation against someone controlling the host.
@@ -71,8 +74,9 @@ history or grading functions is outside the agreed review protocol.
 
 ## Return record
 
-Record the following fields in a review note: package version/digest, evaluator
-digest before/after, OS/architecture/Python, total machine RAM and runtime limits,
+Record the following fields in a review note: Git commit, package version/digest,
+`lab.py` and `storage.py` digests before/after, OS/architecture/Python/SQLite,
+total machine RAM and runtime limits,
 commands, exit statuses, interventions, submitted repair source digests,
 expected verdict and reason for each, observed verdict, report filenames,
 and whether you would use the exercise again for a named purpose.

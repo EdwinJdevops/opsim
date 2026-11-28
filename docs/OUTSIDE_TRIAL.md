@@ -1,7 +1,7 @@
 # Outside review and unassisted operator trial
 
 Status: no completed outside result has been recorded in the review issue or the
-existing reviewer correspondence as of 2026-11-27. A sent request is not a review,
+existing reviewer correspondence as of 2026-11-28. A sent request is not a review,
 delivery confirmation, endorsement or adoption result.
 
 ## Two questions, two records

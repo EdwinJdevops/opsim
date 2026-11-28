@@ -1,6 +1,6 @@
 # Filesystem, synchronization and power-failure gates
 
-Date: 2026-11-27. These are application-level experiments, internally authored.
+Updated: 2026-11-28. These are application-level experiments, internally authored.
 They do not establish production readiness, absence of vulnerabilities, or general
 SQLite reliability. SQLite has its own extensive [anomaly/crash tests](https://www.sqlite.org/testing.html).
 
@@ -52,6 +52,17 @@ was denied while writing `/proc/self/setgroups`. Its
 mapping uses `--setgid` to set the inner group and drop supplementary groups,
 without separately asking `unshare` to write a setgroups-deny setting. The helper's
 single non-root outer UID and new mount-namespace checks remain required.
+
+The adjusted launcher passed both storage steps in
+[run 7](https://github.com/EdwinJdevops/opsim/actions/runs/46117078351), at commit
+`722350b4f61ee1281d7595d5656058f64a37c630`. The
+[retained job log](../evidence/ci-storage-success-20261128.log) records inner UID 0
+mapped only to outer UID 1001, kernel ENOSPC, zero available space, recovery after
+capacity release, both synchronization-error cases and the expected rejection of
+the frozen directory-retry control. Runtime: Python 3.14.4, SQLite 3.46.1,
+util-linux 2.41.3 and GCC 15.2.0. These are hosted internal executions, not an
+outside review or a power-loss experiment. The log contains probe summaries;
+the full JSON report files from that ephemeral runner were not exported.
 
 ## File and directory synchronization errors
 

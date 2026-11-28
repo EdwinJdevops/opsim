@@ -99,6 +99,19 @@ It matched 42 expected workload outcomes: 40 EXTRA cases and two rejected policy
 controls, plus eight calibrations. Exact Python/SQLite/compiler/kernel versions
 and source digests belong to that report. Hosted execution is a separate result.
 
+The [hosted run](https://github.com/EdwinJdevops/opsim/actions/runs/46118400206)
+at `d64945545810fc18bd2107112b2c7ceed85a398a` also matched all 42 expected
+outcomes and eight calibrations on Python 3.14.4 / SQLite 3.46.1, Linux x86-64.
+The complete [hosted model report](../evidence/persistence-hosted-20261128.json)
+was extracted from the timestamp-prefixed JSON printed in
+[the retained raw job log](../evidence/ci-persistence-model-20261128.log).
+Production and harness source hashes match the local record. The same workflow's
+other two jobs passed 31 tests, the 13-case matrix, process-crash checks, filesystem
+ENOSPC and scoped sync faults. Raw
+[core](../evidence/ci-core-validation-20261128-run8.log) and
+[storage](../evidence/ci-storage-faults-20261128-run8.log) job logs are retained.
+Hosted CI is a second runtime execution, not independent authorship or review.
+
 The [first attempt](../evidence/persistence-model-attempt-01.json) and its
 [frozen source](../audit/persistence-model-attempt-01/persistence_probe.py) remain
 retained. Its worker job was inserted directly as an initial condition rather than

@@ -19,6 +19,10 @@ both OFF and FULL policy controls are rejected for losing acknowledged work unde
 the declared model. This covers a finite trace with atomic sync transitions, not
 physical power cuts, torn writes, arbitrary writeback schedules or operator-state
 durability. The independent model review gate remains open.
+The [hosted model run](https://github.com/EdwinJdevops/opsim/actions/runs/46118400206)
+at `d64945545810fc18bd2107112b2c7ceed85a398a` matched the same 42 outcomes and
+eight calibrations on Python 3.14.4 / SQLite 3.46.1. All three jobs passed;
+the complete model report and raw job logs are linked in the model protocol.
 
 The [operator capture tool](PILOT_CAPTURE.md) records participant-selected commands
 and distinguishes participant cleanup from fallback cleanup. Both recorded smoke

@@ -46,6 +46,13 @@ experiment still enforces its single non-root outer UID mapping and private moun
 namespace. It does not run repository Python as initial-namespace root or disable
 the host's namespace policy. This setup is separate from the normal local command.
 
+A second [hosted attempt](https://github.com/EdwinJdevops/opsim/actions/runs/46116718827)
+was denied while writing `/proc/self/setgroups`. Its
+[failed job log](../evidence/ci-fault-attempt-02.log) is retained too. The privileged
+mapping uses `--setgid` to set the inner group and drop supplementary groups,
+without separately asking `unshare` to write a setgroups-deny setting. The helper's
+single non-root outer UID and new mount-namespace checks remain required.
+
 ## File and directory synchronization errors
 
 The second harness compiles `faults/sync_eio.c` into a private temporary shared

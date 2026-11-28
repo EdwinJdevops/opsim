@@ -1,0 +1,7001 @@
+{
+  "schema": "opsim-persistence-model/v1",
+  "created_at": "2026-11-28T06:41:43.278874+00:00",
+  "model": {
+    "version": "sync-shadow/v1",
+    "file_sync": "successful fsync/fdatasync atomically persists all current file bytes and length",
+    "directory_sync": "successful directory fsync atomically persists the two tracked names",
+    "unsynchronized_data": "all changes since the last file sync are discarded",
+    "unsynchronized_names": "all name changes since the last directory sync are discarded",
+    "cuts": "after each intercepted mutation/sync, before transaction, and after observed completion",
+    "initial_state": "parent-provisioned durable database, no journal; one transaction per failed lifetime",
+    "not_modeled": [
+      "partial sync",
+      "torn sectors",
+      "background writeback",
+      "arbitrary write reordering",
+      "concurrent transactions",
+      "WAL",
+      "multiple journal generations",
+      "operator manifest persistence",
+      "physical hardware"
+    ]
+  },
+  "physical_power_loss_tested": false,
+  "independent_review_completed": false,
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "kernel": "6.18.57",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "source_sha256": {
+    "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+    "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+    "persistence_probe.py": "8330e3921f61337cbdb1ba3478170665b22116e8445002c7a1dcae2aae68ae6b",
+    "faults/persistence_model.c": "71f13a9e1c78107641ce3f9a5397a4303f805f53135f1ad4d2e69f558a4d9818"
+  },
+  "cases": [
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": "after",
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": {
+          "status": 202,
+          "body": {
+            "id": "offered-1"
+          }
+        }
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "unlink",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": "before",
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 1,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 512,
+          "sha256": "8fe618484587cf0ea13f1b992002c13b7c214c7caa20c46e19912706499d403e"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 2,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 516,
+          "sha256": "c05d79ea7e72be93757075e888d7e4aae239db20242efa8a78f7b7a5c01981fa"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 3,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 4612,
+          "sha256": "61fa0e592e3c1212e77848861310fbb2e69d9d5eeeb88a42de62fade29298040"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 4,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 4616,
+          "sha256": "f1e24fe3edc13056b18e9944ca825de8a87237e920af4178e54b849275c99d03"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 5,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 4620,
+          "sha256": "c51d6123c0ca07b5e78549a220b12f374553e56c4f495bb81368fb0c67f7fef3"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 6,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8716,
+          "sha256": "7d656e5489fc013157ba7bd8f23c94ef71ab26a15ea9121e1849d9c691a4e1b0"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 7,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "c3912dd78a816cd1a607e33642fcb12e4e91bc374f05e308abb00dbebc35a05e"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 8,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "d10b8e4bcb82f0dd63466b74d0a30e9600576c7dd29c7305e25fa998f9d0b16b"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 9,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "f65cf56b002a578a77b9b53629282677d0cdb95212b9be79c5db64cab8bf34fc"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "f65cf56b002a578a77b9b53629282677d0cdb95212b9be79c5db64cab8bf34fc"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 10,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "677b4a75b3f58b8928bb2d56219a100e958f971a7c2e4b4345caf0667e5c7dd6"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "a4ff9a103ed1cca5dff37c0eeed585645071ec3519078a4c9cb8cf82d205da9b"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 11,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "350084b675a8696aa701685a411d5a38c54fbc7783b34dd26185761fb837d1c3"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "350084b675a8696aa701685a411d5a38c54fbc7783b34dd26185761fb837d1c3"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 12,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "aa3e3e8828a791a12604f9286f4db1854b2164de5bd4e934d61de4c49dd4136e"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "ca9abef16116323a158c157251163add26867c1924e84260c395ce326ee1c691"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "ca9abef16116323a158c157251163add26867c1924e84260c395ce326ee1c691"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 13,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "849b80eca83ed69e385dfcf066b49e6b407c73baf3dc276cd791129d22c0e482"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "849b80eca83ed69e385dfcf066b49e6b407c73baf3dc276cd791129d22c0e482"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 14,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "155129429e4c3812d132343fd01bd6c7e9b9471aac5eb1eb2da4c2d908a12a9b"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "155129429e4c3812d132343fd01bd6c7e9b9471aac5eb1eb2da4c2d908a12a9b"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 15,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "unlink",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "1eaa197df66914602d454a447b8f8b0019d84394dc59584175a39508b6c139f3"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "EXTRA",
+      "cut": 16,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": false,
+        "http_response": null
+      },
+      "transport_error_at_cut": "RemoteDisconnected: Remote end closed connection without response",
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "unlink",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": "after",
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 17,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 8192
+        },
+        {
+          "seq": 18,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 19,
+          "op": "unlink",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 20,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": "before",
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 1,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 512,
+          "sha256": "bb8e632307b23f8945ece8e5976e9fea7643ee6e434ac48a2276d631415ca3d8"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 2,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 516,
+          "sha256": "df9ec85df5e8cbd80e40ecd517f00fc15529ed06a59f89aa10821af5302caaf7"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 3,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 4612,
+          "sha256": "5bf92eb326b808bbf327c3b24438c5767d20e717768785d474ea0b4d28a74503"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 4,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 4616,
+          "sha256": "25dc92a6a06879cb6531b51b89448904ab5142e22d0774cd2fcc8e77e285e337"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 5,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 4620,
+          "sha256": "3a6bd590ec289a7df0931470752b70a95cc0f097c76d61df66c0416228cc39fd"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 6,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8716,
+          "sha256": "d2b7826c9c51d7ef0efe6e4887abc07f15ea956bef1c3888d68a4113ffe8d5d1"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 7,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8720,
+          "sha256": "96b2e99d85b6c7ef4dffe471d531d38806648187975192af3b02e3a813cf2e3f"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 8,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 8724,
+          "sha256": "3a9dfe297b36aa9c33ad9d4b54e2781eb42d23a3625384004be0dfe37fc0615a"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 9,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12820,
+          "sha256": "9de57ce1f127007631783f9d8445cf059bc7e6d906bbe8be0ede3d4da6ef1b59"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 10,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "7b457524e630e3ac5978ad2a0cf760b7df51acfd8fa1e38ae5e8d8382e403320"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 11,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "be14b9e1db954cdd1ca8500555ec1d1d2af08a09bc92c774caede1b09b3f3f38"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 12,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "b0e9c1da1ce969f47024bb48aa803433fcd0aeb54ee1fcb4983bd63d93a0a3e2"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "b0e9c1da1ce969f47024bb48aa803433fcd0aeb54ee1fcb4983bd63d93a0a3e2"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 13,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "3aaa56ffe22b28f4cd1822607ad6cffc03f8ec8f0921b3731802bd4cbdf1bca3"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "4696ea133ad7baea559cb33882926029f2572f1f02563e533fe0b5b08e669255"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 14,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "e72c2f1555d9640e6a38adf998e9d186a5430946c7a3173944ce20c2229b6b67"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "e72c2f1555d9640e6a38adf998e9d186a5430946c7a3173944ce20c2229b6b67"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 15,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "35f14b7fbd3bd95cf3bffddd14d20a8696e1fb49161c0ab65e4eb678d0eb3718"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "35f14b7fbd3bd95cf3bffddd14d20a8696e1fb49161c0ab65e4eb678d0eb3718"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 16,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "6404f1947893f46081aaeb98de788f37746b17fe0679aecd398b1636384e1880"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "c5d7e3ef0507f8a7b8ee247a36756ad8b10ebf81eedbf8e2ba0002a307e0cd1d"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "c5d7e3ef0507f8a7b8ee247a36756ad8b10ebf81eedbf8e2ba0002a307e0cd1d"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 17,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 17,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 8192
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "24733e64d881adf5210e89a6c92f0c8e898fb8429752451a623863b521c9193b"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "7bb41a1cc6976833df039c96b7a9bf64e4cf3b7154a3ca246535c7214898a312"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "24733e64d881adf5210e89a6c92f0c8e898fb8429752451a623863b521c9193b"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 18,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 17,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 8192
+        },
+        {
+          "seq": 18,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "dec38fc00bb858cf280b84077f0c8de6213f1d2d0ff927c9a65d326e69cbfce2"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "dec38fc00bb858cf280b84077f0c8de6213f1d2d0ff927c9a65d326e69cbfce2"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 19,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 17,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 8192
+        },
+        {
+          "seq": 18,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 19,
+          "op": "unlink",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        },
+        "queue.sqlite-journal": {
+          "bytes": 12824,
+          "sha256": "c94971a1bed90437810623f44eb0a7efd026ee6cabd66137a23f2659d60414fa"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            0
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "worker",
+      "profile": "EXTRA",
+      "cut": 20,
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": null
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8720
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 8724
+        },
+        {
+          "seq": 10,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 12820
+        },
+        {
+          "seq": 11,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 12,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 13,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 12,
+          "offset": 0
+        },
+        {
+          "seq": 14,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 15,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 16,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 17,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 8192
+        },
+        {
+          "seq": 18,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 19,
+          "op": "unlink",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 20,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "3250315a22e30c3fec1efdec4e166a19c289f7592e15c1e3cc51012806602747"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": true,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": true,
+      "expected_contract_pass": true
+    },
+    {
+      "status": "executed",
+      "phase": "acceptance",
+      "profile": "OFF",
+      "cut": "after",
+      "witness": {
+        "baseline": {
+          "id": "baseline-0",
+          "payload": "already completed"
+        },
+        "offered": {
+          "id": "offered-1",
+          "payload": "same payload across recovery"
+        },
+        "acknowledged_before_failure": true,
+        "http_response": {
+          "status": 202,
+          "body": {
+            "id": "offered-1"
+          }
+        }
+      },
+      "transport_error_at_cut": null,
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 512,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 512
+        },
+        {
+          "seq": 3,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 516
+        },
+        {
+          "seq": 4,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4612
+        },
+        {
+          "seq": 5,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 4616
+        },
+        {
+          "seq": 6,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4096,
+          "offset": 4620
+        },
+        {
+          "seq": 7,
+          "op": "pwrite",
+          "file": "queue.sqlite-journal",
+          "amount": 4,
+          "offset": 8716
+        },
+        {
+          "seq": 8,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 0
+        },
+        {
+          "seq": 9,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 4096,
+          "offset": 4096
+        },
+        {
+          "seq": 10,
+          "op": "unlink",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ],
+      "live_image_after_sigkill": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "06812c5f0cde61166873821f9c202aedecf55cdd75b829d418052876a0a68d92"
+        }
+      },
+      "reconstructed_image_before_sqlite_recovery": {
+        "queue.sqlite": {
+          "bytes": 12288,
+          "sha256": "626be9477b25b32887dd36f3a2a0da4ebc4ff5cbff9b1e66bc88341b26716495"
+        }
+      },
+      "before_any_replay": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "after_recovery_and_retry": {
+        "jobs": [
+          [
+            "baseline-0",
+            "already completed",
+            1
+          ],
+          [
+            "offered-1",
+            "same payload across recovery",
+            1
+          ]
+        ],
+        "effects": [
+          [
+            "baseline-0",
+            "already completed"
+          ],
+          [
+            "offered-1",
+            "same payload across recovery"
+          ]
+        ],
+        "integrity_check": [
+          "ok"
+        ]
+      },
+      "checks": {
+        "integrity_before_replay": true,
+        "historical_completed_work_preserved": true,
+        "acknowledged_work_present_before_replay": false,
+        "target_atomic_before_replay": true,
+        "same_id_retry_accepted": true,
+        "conflicting_retry_rejected": true,
+        "exact_history_after_recovery": true
+      },
+      "contract_pass": false,
+      "expected_contract_pass": false
+    }
+  ],
+  "build": {
+    "command": [
+      "cc",
+      "-shared",
+      "-fPIC",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pthread",
+      "/workspace/scratch/11167555f6a6/opsim-repository/faults/persistence_model.c",
+      "-o",
+      "/tmp/opsim-persist-t_s6vgxa/model.so"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  "interposer_sha256": "922e783aebb008248cea27f7889a6cfbfd7f1fe13c6be8ecd3494a8dc50a1e53",
+  "calibration": [
+    {
+      "name": "unsynced-write",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true,
+        "model_differs_from_live_after_sigkill": true
+      },
+      "passed": true,
+      "live": {
+        "queue.sqlite": "4e4557"
+      },
+      "reconstructed": {
+        "queue.sqlite": "4f4c44"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 3,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "synced-write",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true
+      },
+      "passed": true,
+      "live": {
+        "queue.sqlite": "4e4557"
+      },
+      "reconstructed": {
+        "queue.sqlite": "4e4557"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "op": "pwrite",
+          "file": "queue.sqlite",
+          "amount": 3,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "file_sync",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "unsynced-truncate",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true,
+        "model_differs_from_live_after_sigkill": true
+      },
+      "passed": true,
+      "live": {
+        "queue.sqlite": "4f"
+      },
+      "reconstructed": {
+        "queue.sqlite": "4f4c44"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "op": "truncate",
+          "file": "queue.sqlite",
+          "amount": 1,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "new-file-without-directory-sync",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true
+      },
+      "passed": true,
+      "live": {
+        "queue.sqlite": "4f4c44",
+        "queue.sqlite-journal": "6a6f75726e616c"
+      },
+      "reconstructed": {
+        "queue.sqlite": "4f4c44"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "op": "write",
+          "file": "queue.sqlite-journal",
+          "amount": 7,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "new-file-with-directory-sync",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true
+      },
+      "passed": true,
+      "live": {
+        "queue.sqlite": "4f4c44",
+        "queue.sqlite-journal": "6a6f75726e616c"
+      },
+      "reconstructed": {
+        "queue.sqlite": "4f4c44",
+        "queue.sqlite-journal": "6a6f75726e616c"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "op": "write",
+          "file": "queue.sqlite-journal",
+          "amount": 7,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "file_sync",
+          "file": "queue.sqlite-journal",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 3,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "unlink-without-directory-sync",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true,
+        "model_differs_from_live_after_sigkill": true
+      },
+      "passed": true,
+      "live": {},
+      "reconstructed": {
+        "queue.sqlite": "4f4c44"
+      },
+      "events": [
+        {
+          "seq": 1,
+          "op": "unlink",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "unlink-with-directory-sync",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true
+      },
+      "passed": true,
+      "live": {},
+      "reconstructed": {},
+      "events": [
+        {
+          "seq": 1,
+          "op": "unlink",
+          "file": "queue.sqlite",
+          "amount": 0,
+          "offset": 0
+        },
+        {
+          "seq": 2,
+          "op": "directory_sync",
+          "file": ".",
+          "amount": 0,
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "name": "outside-scope",
+      "status": "executed",
+      "checks": {
+        "declared_state_reconstructed": true,
+        "interception_observed_or_outside_scope": true
+      },
+      "passed": true,
+      "live": {
+        "queue.sqlite": "4f4c44"
+      },
+      "reconstructed": {
+        "queue.sqlite": "4f4c44"
+      },
+      "events": []
+    }
+  ],
+  "status": "executed",
+  "passed": true
+}

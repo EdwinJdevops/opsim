@@ -1,0 +1,48 @@
+{
+  "schema": "opsim-operator-capture/v1",
+  "started_at": "2026-11-28T06:46:27.334347+00:00",
+  "participant_alias_self_reported": "INTERNAL AUTOMATED SMOKE - NOT OUTSIDE HUMAN",
+  "input_is_terminal": false,
+  "independence": "unverified",
+  "outside_gate_closed": false,
+  "source_sha256": {
+    "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+    "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+    "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+    "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+  },
+  "source_git_commit": null,
+  "commands": [
+    {
+      "arguments": [
+        "deploy",
+        "queue-backlog"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.2585745979999956,
+      "stdout": "{\n  \"session\": \"1efa51efac7d4277\",\n  \"directory\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-03/state/1efa51efac7d4277\",\n  \"url\": \"http://127.0.0.1:42433\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-03/state/1efa51efac7d4277/config.json\",\n  \"database\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-03/state/1efa51efac7d4277/queue.sqlite\",\n  \"log\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-03/state/1efa51efac7d4277/service.log\",\n  \"status\": \"deployed\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:27.596327+00:00"
+    }
+  ],
+  "notes": [
+    {
+      "at": "2026-11-28T06:46:27.599389+00:00",
+      "text": "Internal scripted capture. No human participant or independent review."
+    }
+  ],
+  "finished": true,
+  "ended_at": "2026-11-28T06:46:27.601047+00:00",
+  "source_unchanged_at_end": true,
+  "sessions_not_destroyed_by_participant": [
+    "1efa51efac7d4277"
+  ],
+  "recorder_cleanup": [
+    {
+      "session": "1efa51efac7d4277",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"destroyed\",\n  \"evidence_retained\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-03/state/1efa51efac7d4277\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

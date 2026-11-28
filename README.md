@@ -104,6 +104,18 @@ the fix and frozen counterexample are described in
 mean the write outcome is unknown. Reuse the same ID/payload instead of generating
 a new operation ID. These experiments do not establish power-loss safety.
 
+The separate [declared persistence model](docs/PERSISTENCE_MODEL.md) reconstructs
+recovery from synchronized byte/name snapshots, discarding unsynchronized changes
+instead of recovering from the live kernel cache. Its local record matches 42
+expected workload outcomes and eight calibration controls. Both deliberately
+weakened policy controls are rejected before replay can hide lost acknowledged
+work. This bounded, internally authored model does not validate physical devices
+or every persistence schedule.
+
+```sh
+python3 persistence_probe.py --output evidence/my-persistence.json
+```
+
 See [executed results](evidence/RESULTS.md), [the historical-replay audit](docs/HISTORY_REPLAY_AUDIT.md),
 and [current status](docs/STATUS.md).
 
@@ -129,6 +141,9 @@ python3 validate.py --storage-faults
 
 An outside reviewer can use [the trial handoff](docs/OUTSIDE_TRIAL.md). No outside
 completion, independent endorsement, or validated hiring score is claimed.
+The optional [pilot recorder](docs/PILOT_CAPTURE.md) captures an operator's selected
+commands, statuses, source hashes and cleanup. Its internal scripted checks are
+not outside-human trials and its output cannot certify independence.
 
 For existing-framework execution, follow [the Chaos Toolkit adapter instructions](docs/FRAMEWORK_COMPARISON.md).
 The GitHub workflow is manual (`workflow_dispatch`). The

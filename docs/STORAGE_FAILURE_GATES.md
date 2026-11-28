@@ -106,9 +106,16 @@ stack honors synchronization. [Linux documents](https://man7.org/linux/man-pages
 that file and directory synchronization are distinct operations. The precise
 rollback-mode durability assumptions also matter; see [SQLite's documentation](https://www.sqlite.org/pragma.html#pragma_synchronous).
 
-## Power-failure gate remains open
+## Bounded persistence model and remaining physical gate
 
-A credible next harness needs a disposable VM or explicit storage-fault model
+The [sync-shadow model](PERSISTENCE_MODEL.md) now reconstructs a fresh recovery
+directory from synchronized file/name snapshots. Calibration demonstrates actual
+discard of unsynchronized state, beyond killing the process. Its finite local
+trace matched 42 expected outcomes and eight controls. That model still needs
+independent review and broader schedule coverage. Physical-device power-loss
+testing remains open; this model does not validate it.
+
+A broader harness needs a disposable VM or explicit storage-fault model
 whose write-persistence behavior is demonstrated, not assumed. Keep the client
 witness outside the failed storage domain. Target journal creation/writes/sync,
 database writes/sync, journal deletion and directory sync, then recover before

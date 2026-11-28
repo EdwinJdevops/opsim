@@ -12,6 +12,19 @@ the stored receipt. The exact current command outputs and source digests are in
 [the storage-failure validation record](../evidence/storage-failure-gates/validation.json).
 Power-loss behavior, physical-device faults and completed outside trials remain open.
 
+A bounded [persistence model](PERSISTENCE_MODEL.md) now has calibrated internal
+execution evidence: 42 expected workload outcomes and eight primitive controls.
+It drops unsynchronized bytes/names and checks reconstructed state before replay;
+both OFF and FULL policy controls are rejected for losing acknowledged work under
+the declared model. This covers a finite trace with atomic sync transitions, not
+physical power cuts, torn writes, arbitrary writeback schedules or operator-state
+durability. The independent model review gate remains open.
+
+The [operator capture tool](PILOT_CAPTURE.md) records participant-selected commands
+and distinguishes participant cleanup from fallback cleanup. Both recorded smoke
+checks are explicitly internal automation, not outside participants. No outside
+pilot or independent validator result is recorded as of 2026-11-28.
+
 The hosted storage-failure job at commit
 `722350b4f61ee1281d7595d5656058f64a37c630` also passed the filesystem ENOSPC
 and scoped synchronization-error probes, including the expected frozen negative

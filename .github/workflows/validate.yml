@@ -50,3 +50,22 @@ jobs:
             --output "$GITHUB_WORKSPACE/evidence/github-filesystem.json"
       - name: Scoped synchronization errors and frozen counterexample
         run: python3 sync_fault_probe.py --output evidence/github-sync.json
+
+  persistence-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Calibrate and exercise the declared persistence model
+        run: python3 persistence_probe.py --output evidence/github-persistence-model.json
+      - name: Retain the complete model report in the job log
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          report = Path('evidence/github-persistence-model.json')
+          print(report.read_text() if report.exists() else 'Model report absent; no model result can be claimed.')
+          PY

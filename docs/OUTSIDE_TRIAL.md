@@ -35,6 +35,9 @@ python3 -m unittest -v
 
 Retain the commit SHA; do not pull changes while a session is running. Follow the
 operator workflow through deploy, inspect, repair, verify, debrief and destroy.
+The optional [pilot capture tool](PILOT_CAPTURE.md) records chosen commands and
+interventions while keeping the human gate open for reviewer assessment. It does
+not apply a repair or establish independent authorship.
 Fault-injection compiler/mount privileges are not prerequisites for this core
 operator usability trial. Run optional probes separately only if reviewing them.
 
@@ -46,6 +49,9 @@ was read, every intervention and why, unclear instructions, stale state, leftove
 resources and whether a second session would help a named engineering task.
 For evaluator review, include submitted repair source and its expected/observed
 verdicts. Do not discard failed or invalid runs.
+For the storage model, review its stated persistence rules, interposer scope,
+calibrations and pre-replay oracle separately. A passing finite model run is not
+physical-device testing. See [the exact model contract](PERSISTENCE_MODEL.md).
 
 Return the usability record on issue #4, or the evaluator challenge on issue #1
 with the exact revision reviewed. A disagreement is useful evidence, not a reason

@@ -1,0 +1,129 @@
+{
+  "schema": "opsim-operator-capture/v1",
+  "started_at": "2026-11-28T06:46:21.464618+00:00",
+  "participant_alias_self_reported": "INTERNAL AUTOMATED SMOKE - NOT OUTSIDE HUMAN",
+  "input_is_terminal": false,
+  "independence": "unverified",
+  "outside_gate_closed": false,
+  "source_sha256": {
+    "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+    "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+    "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+    "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+  },
+  "source_git_commit": null,
+  "commands": [
+    {
+      "arguments": [
+        "deploy",
+        "queue-backlog"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.2896280739998929,
+      "stdout": "{\n  \"session\": \"134395219377e01b\",\n  \"directory\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b\",\n  \"url\": \"http://127.0.0.1:45539\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/config.json\",\n  \"database\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/queue.sqlite\",\n  \"log\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/service.log\",\n  \"status\": \"deployed\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:21.756571+00:00"
+    },
+    {
+      "arguments": [
+        "inspect",
+        "134395219377e01b"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.06924449500002083,
+      "stdout": "{\n  \"session\": \"134395219377e01b\",\n  \"state\": \"deployed\",\n  \"directory\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b\",\n  \"process_running\": true,\n  \"config\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/config.json\",\n  \"database\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/queue.sqlite\",\n  \"log\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/service.log\",\n  \"attempts\": [],\n  \"url\": \"http://127.0.0.1:45539\",\n  \"health\": {\n    \"http_status\": 200,\n    \"body\": {\n      \"process_alive\": true,\n      \"worker\": {\n        \"state\": \"paused\",\n        \"last_error\": null\n      }\n    }\n  },\n  \"status\": {\n    \"http_status\": 200,\n    \"body\": {\n      \"pending\": 5,\n      \"worker\": {\n        \"state\": \"paused\",\n        \"last_error\": null\n      },\n      \"alert_firing\": true\n    }\n  }\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:21.828255+00:00"
+    },
+    {
+      "arguments": [
+        "verify",
+        "134395219377e01b"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 4.191367467999953,
+      "stdout": "{\n  \"status\": \"rejected\",\n  \"report\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/verify-001.json\",\n  \"attempt\": \"001\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:26.022225+00:00"
+    },
+    {
+      "arguments": [
+        "configure",
+        "134395219377e01b",
+        "--paused",
+        "false"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.07623052500002814,
+      "stdout": "{\n  \"status\": \"configured\",\n  \"paused\": false\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:26.102875+00:00"
+    },
+    {
+      "arguments": [
+        "restart",
+        "134395219377e01b"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.22527494099995238,
+      "stdout": "{\n  \"status\": \"restarted\",\n  \"url\": \"http://127.0.0.1:43613\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:26.331876+00:00"
+    },
+    {
+      "arguments": [
+        "verify",
+        "134395219377e01b"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.579953370000112,
+      "stdout": "{\n  \"status\": \"accepted\",\n  \"report\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/verify-002.json\",\n  \"attempt\": \"002\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:26.914292+00:00"
+    },
+    {
+      "arguments": [
+        "debrief",
+        "134395219377e01b"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.0651098840000941,
+      "stdout": "{\n  \"session\": \"134395219377e01b\",\n  \"status\": \"accepted\",\n  \"report\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b/verify-002.json\",\n  \"verified_at\": \"2026-11-28T06:46:26.857963+00:00\",\n  \"violations\": [],\n  \"error\": null,\n  \"scenario_cause\": \"The queue worker was paused while the API continued accepting committed work.\",\n  \"repair_tradeoff\": \"Resume processing or perform transactionally safe maintenance; deleting pending work or weakening auth/retry rules violates the contract.\",\n  \"architectural_decision\": \"Accepted work and effect identity are obligations. Process liveness and a cleared alert alone do not establish recovery.\",\n  \"limits\": \"One synthetic local exercise; no seniority score, host-power-loss guarantee or trusted attestation.\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:27.001175+00:00"
+    },
+    {
+      "arguments": [
+        "destroy",
+        "134395219377e01b"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.12677809899992099,
+      "stdout": "{\n  \"status\": \"destroyed\",\n  \"evidence_retained\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:27.133963+00:00"
+    },
+    {
+      "arguments": [
+        "destroy",
+        "134395219377e01b"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.09240977000013118,
+      "stdout": "{\n  \"status\": \"destroyed\",\n  \"evidence_retained\": \"/workspace/scratch/11167555f6a6/opsim-repository/evidence/operator-capture-internal-02/state/134395219377e01b\"\n}\n",
+      "stderr": "",
+      "at": "2026-11-28T06:46:27.229218+00:00"
+    }
+  ],
+  "notes": [
+    {
+      "at": "2026-11-28T06:46:27.231564+00:00",
+      "text": "Internal scripted capture. No human participant or independent review."
+    }
+  ],
+  "finished": true,
+  "ended_at": "2026-11-28T06:46:27.233530+00:00",
+  "source_unchanged_at_end": true,
+  "sessions_not_destroyed_by_participant": [],
+  "recorder_cleanup": []
+}

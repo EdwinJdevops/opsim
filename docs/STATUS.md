@@ -11,8 +11,11 @@ The current recorder uses startup-loaded ownership checks for cleanup, retains
 unreadable-source/partial command output evidence and marks cleanup refusal invalid.
 The frozen recorder, raw counterexamples, four-case paired audit and 37-test local
 suite result are retained. Production service/storage/model sources are unchanged.
-Hosted results for this recorder patch must be tracked separately from the earlier
-31-test workflow below.
+The [hosted recorder-patch run](https://github.com/EdwinJdevops/opsim/actions/runs/46263612129)
+at `eca7634ea57a7b5f189ec57e478f3b01347cc7a4` passed all three jobs, including
+37 tests and the four paired recorder outcomes. Its complete validation log and
+extracted audit report are linked in the recorder audit. These belong to this
+revision, separately from the earlier 31-test workflow below.
 
 The later [storage-failure gates](STORAGE_FAILURE_GATES.md) add actual kernel
 ENOSPC on a private bounded tmpfs, scoped sync-error injection, and a frozen

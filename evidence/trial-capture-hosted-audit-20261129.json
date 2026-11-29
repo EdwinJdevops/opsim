@@ -1,0 +1,385 @@
+{
+  "schema": "opsim-recorder-cleanup-audit/v1",
+  "created_at": "2026-11-29T12:42:40.291453+00:00",
+  "scope": "trusted-local source mutation during an internally scripted pilot; no independent human result",
+  "cases": [
+    {
+      "revision": "frozen",
+      "mutation": "remove-storage-source",
+      "status": "executed",
+      "source_sha256": {
+        "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+        "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+        "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+        "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/tmp/opsim-recorder-compare-3ayt8sbe/code/trial_capture.py",
+        "--output",
+        "/tmp/opsim-recorder-compare-3ayt8sbe/capture",
+        "--participant",
+        "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+      ],
+      "initial_output": {
+        "record": "/tmp/opsim-recorder-compare-3ayt8sbe/capture/trial.json",
+        "state": "/tmp/opsim-recorder-compare-3ayt8sbe/capture/state",
+        "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+        "outside_gate_closed": false
+      },
+      "deployment": {
+        "arguments": [
+          "deploy",
+          "queue-backlog"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.224559940000006,
+        "stdout": "{\n  \"session\": \"6f6b71afd8437916\",\n  \"directory\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916\",\n  \"url\": \"http://127.0.0.1:33819\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916/service.log\",\n  \"status\": \"deployed\"\n}\n",
+        "stderr": "",
+        "at": "2026-11-29T12:42:38.925634+00:00"
+      },
+      "recorder_exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/opsim-recorder-compare-3ayt8sbe/code/trial_capture.py\", line 131, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/opsim-recorder-compare-3ayt8sbe/code/trial_capture.py\", line 97, in main\n    record['source_unchanged_at_end'] = digests() == record['source_sha256']\n                                        ~~~~~~~^^\n  File \"/tmp/opsim-recorder-compare-3ayt8sbe/code/trial_capture.py\", line 22, in digests\n    return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in SOURCES}\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 778, in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/opsim-recorder-compare-3ayt8sbe/code/storage.py'\n",
+      "trial_report": {
+        "schema": "opsim-operator-capture/v1",
+        "started_at": "2026-11-29T12:42:38.699556+00:00",
+        "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+        "input_is_terminal": false,
+        "independence": "unverified",
+        "outside_gate_closed": false,
+        "source_sha256": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+          "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+          "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+        },
+        "source_git_commit": null,
+        "commands": [
+          {
+            "arguments": [
+              "deploy",
+              "queue-backlog"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.224559940000006,
+            "stdout": "{\n  \"session\": \"6f6b71afd8437916\",\n  \"directory\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916\",\n  \"url\": \"http://127.0.0.1:33819\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-3ayt8sbe/capture/state/6f6b71afd8437916/service.log\",\n  \"status\": \"deployed\"\n}\n",
+            "stderr": "",
+            "at": "2026-11-29T12:42:38.925634+00:00"
+          }
+        ],
+        "notes": [],
+        "finished": false
+      },
+      "owned_service_alive_after_recorder_exit": true,
+      "expected_cleanup_contract_pass": false,
+      "observed_cleanup_contract_pass": false,
+      "expectation_matched": true,
+      "audit_driver_final_cleanup": "stop_owned with original captured identity"
+    },
+    {
+      "revision": "frozen",
+      "mutation": "changed-cli-source",
+      "status": "executed",
+      "source_sha256": {
+        "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+        "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+        "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+        "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/tmp/opsim-recorder-compare-l_4jyfly/code/trial_capture.py",
+        "--output",
+        "/tmp/opsim-recorder-compare-l_4jyfly/capture",
+        "--participant",
+        "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+      ],
+      "initial_output": {
+        "record": "/tmp/opsim-recorder-compare-l_4jyfly/capture/trial.json",
+        "state": "/tmp/opsim-recorder-compare-l_4jyfly/capture/state",
+        "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+        "outside_gate_closed": false
+      },
+      "deployment": {
+        "arguments": [
+          "deploy",
+          "queue-backlog"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.23030982699998503,
+        "stdout": "{\n  \"session\": \"7d76c0a06f78ce97\",\n  \"directory\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97\",\n  \"url\": \"http://127.0.0.1:35307\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97/service.log\",\n  \"status\": \"deployed\"\n}\n",
+        "stderr": "",
+        "at": "2026-11-29T12:42:39.323357+00:00"
+      },
+      "recorder_exit_code": 2,
+      "stdout": "{\"finished\": true, \"record\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/trial.json\", \"outside_gate_closed\": false, \"sessions_not_destroyed_by_participant\": [\"7d76c0a06f78ce97\"]}\n",
+      "stderr": "",
+      "trial_report": {
+        "schema": "opsim-operator-capture/v1",
+        "started_at": "2026-11-29T12:42:39.091617+00:00",
+        "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+        "input_is_terminal": false,
+        "independence": "unverified",
+        "outside_gate_closed": false,
+        "source_sha256": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+          "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+          "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+        },
+        "source_git_commit": null,
+        "commands": [
+          {
+            "arguments": [
+              "deploy",
+              "queue-backlog"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.23030982699998503,
+            "stdout": "{\n  \"session\": \"7d76c0a06f78ce97\",\n  \"directory\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97\",\n  \"url\": \"http://127.0.0.1:35307\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-l_4jyfly/capture/state/7d76c0a06f78ce97/service.log\",\n  \"status\": \"deployed\"\n}\n",
+            "stderr": "",
+            "at": "2026-11-29T12:42:39.323357+00:00"
+          }
+        ],
+        "notes": [],
+        "finished": true,
+        "ended_at": "2026-11-29T12:42:39.324729+00:00",
+        "source_unchanged_at_end": false,
+        "sessions_not_destroyed_by_participant": [
+          "7d76c0a06f78ce97"
+        ],
+        "recorder_cleanup": [
+          {
+            "session": "7d76c0a06f78ce97",
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp/opsim-recorder-compare-l_4jyfly/code/opsim.py\", line 1, in <module>\n    raise RuntimeError('controlled changed-source test')\nRuntimeError: controlled changed-source test\n"
+          }
+        ]
+      },
+      "owned_service_alive_after_recorder_exit": true,
+      "expected_cleanup_contract_pass": false,
+      "observed_cleanup_contract_pass": false,
+      "expectation_matched": true,
+      "audit_driver_final_cleanup": "stop_owned with original captured identity"
+    },
+    {
+      "revision": "current",
+      "mutation": "remove-storage-source",
+      "status": "executed",
+      "source_sha256": {
+        "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+        "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+        "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+        "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/tmp/opsim-recorder-compare-ckvjryq2/code/trial_capture.py",
+        "--output",
+        "/tmp/opsim-recorder-compare-ckvjryq2/capture",
+        "--participant",
+        "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+      ],
+      "initial_output": {
+        "record": "/tmp/opsim-recorder-compare-ckvjryq2/capture/trial.json",
+        "state": "/tmp/opsim-recorder-compare-ckvjryq2/capture/state",
+        "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+        "outside_gate_closed": false
+      },
+      "deployment": {
+        "arguments": [
+          "deploy",
+          "queue-backlog"
+        ],
+        "exit_code": 0,
+        "status": "executed",
+        "at": "2026-11-29T12:42:39.547991+00:00",
+        "stdout": "{\n  \"session\": \"ce8b5af595b9a562\",\n  \"directory\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562\",\n  \"url\": \"http://127.0.0.1:42713\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562/service.log\",\n  \"status\": \"deployed\"\n}\n",
+        "stdout_sha256": "d6064fc143806972682fafd62e29f3585d92486e9eca6b90d614ecd52d3388c2",
+        "stdout_bytes": 565,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "elapsed_seconds": 0.2645027389999939
+      },
+      "recorder_exit_code": 2,
+      "stdout": "{\"finished\": true, \"record\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/trial.json\", \"outside_gate_closed\": false, \"sessions_not_destroyed_by_participant\": [\"ce8b5af595b9a562\"]}\n",
+      "stderr": "",
+      "trial_report": {
+        "schema": "opsim-operator-capture/v2",
+        "started_at": "2026-11-29T12:42:39.546558+00:00",
+        "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+        "input_is_terminal": false,
+        "independence": "unverified",
+        "outside_gate_closed": false,
+        "source_sha256": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+          "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+          "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+        },
+        "source_git_commit": null,
+        "commands": [
+          {
+            "arguments": [
+              "deploy",
+              "queue-backlog"
+            ],
+            "exit_code": 0,
+            "status": "executed",
+            "at": "2026-11-29T12:42:39.547991+00:00",
+            "stdout": "{\n  \"session\": \"ce8b5af595b9a562\",\n  \"directory\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562\",\n  \"url\": \"http://127.0.0.1:42713\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562/service.log\",\n  \"status\": \"deployed\"\n}\n",
+            "stdout_sha256": "d6064fc143806972682fafd62e29f3585d92486e9eca6b90d614ecd52d3388c2",
+            "stdout_bytes": 565,
+            "stderr": "",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "elapsed_seconds": 0.2645027389999939
+          }
+        ],
+        "notes": [],
+        "finished": true,
+        "ended_at": "2026-11-29T12:42:39.816290+00:00",
+        "source_sha256_at_end": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+          "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+        },
+        "source_read_errors": {
+          "storage.py": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opsim-recorder-compare-ckvjryq2/code/storage.py'"
+        },
+        "source_unchanged_at_end": false,
+        "error": "source changed or became unreadable; captured trial is invalid",
+        "sessions_not_destroyed_by_participant": [
+          "ce8b5af595b9a562"
+        ],
+        "recorder_cleanup": [
+          {
+            "session": "ce8b5af595b9a562",
+            "exit_code": 0,
+            "method": "startup-loaded pidfd ownership checks",
+            "status": "destroyed",
+            "evidence_retained": "/tmp/opsim-recorder-compare-ckvjryq2/capture/state/ce8b5af595b9a562"
+          }
+        ],
+        "status": "invalid_run"
+      },
+      "owned_service_alive_after_recorder_exit": false,
+      "expected_cleanup_contract_pass": true,
+      "observed_cleanup_contract_pass": true,
+      "expectation_matched": true,
+      "audit_driver_final_cleanup": "stop_owned with original captured identity"
+    },
+    {
+      "revision": "current",
+      "mutation": "changed-cli-source",
+      "status": "executed",
+      "source_sha256": {
+        "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+        "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+        "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+        "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+      },
+      "command": [
+        "/usr/bin/python3",
+        "/tmp/opsim-recorder-compare-dgzp6wmv/code/trial_capture.py",
+        "--output",
+        "/tmp/opsim-recorder-compare-dgzp6wmv/capture",
+        "--participant",
+        "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+      ],
+      "initial_output": {
+        "record": "/tmp/opsim-recorder-compare-dgzp6wmv/capture/trial.json",
+        "state": "/tmp/opsim-recorder-compare-dgzp6wmv/capture/state",
+        "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+        "outside_gate_closed": false
+      },
+      "deployment": {
+        "arguments": [
+          "deploy",
+          "queue-backlog"
+        ],
+        "exit_code": 0,
+        "status": "executed",
+        "at": "2026-11-29T12:42:39.952213+00:00",
+        "stdout": "{\n  \"session\": \"420d18cd3d6550b6\",\n  \"directory\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6\",\n  \"url\": \"http://127.0.0.1:44067\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6/service.log\",\n  \"status\": \"deployed\"\n}\n",
+        "stdout_sha256": "060c273789bfaede132c34dfae77216ebc16f526648f278b13138a615988bc81",
+        "stdout_bytes": 565,
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_bytes": 0,
+        "elapsed_seconds": 0.2645323560000179
+      },
+      "recorder_exit_code": 2,
+      "stdout": "{\"finished\": true, \"record\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/trial.json\", \"outside_gate_closed\": false, \"sessions_not_destroyed_by_participant\": [\"420d18cd3d6550b6\"]}\n",
+      "stderr": "",
+      "trial_report": {
+        "schema": "opsim-operator-capture/v2",
+        "started_at": "2026-11-29T12:42:39.950827+00:00",
+        "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+        "input_is_terminal": false,
+        "independence": "unverified",
+        "outside_gate_closed": false,
+        "source_sha256": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+          "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+          "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+        },
+        "source_git_commit": null,
+        "commands": [
+          {
+            "arguments": [
+              "deploy",
+              "queue-backlog"
+            ],
+            "exit_code": 0,
+            "status": "executed",
+            "at": "2026-11-29T12:42:39.952213+00:00",
+            "stdout": "{\n  \"session\": \"420d18cd3d6550b6\",\n  \"directory\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6\",\n  \"url\": \"http://127.0.0.1:44067\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6/service.log\",\n  \"status\": \"deployed\"\n}\n",
+            "stdout_sha256": "060c273789bfaede132c34dfae77216ebc16f526648f278b13138a615988bc81",
+            "stdout_bytes": 565,
+            "stderr": "",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "elapsed_seconds": 0.2645323560000179
+          }
+        ],
+        "notes": [],
+        "finished": true,
+        "ended_at": "2026-11-29T12:42:40.218980+00:00",
+        "source_sha256_at_end": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+          "opsim.py": "384c1be3a5e78c2e0e7f26756706676a9ace08c8f2a630df0a1e4128b313193a",
+          "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+        },
+        "source_read_errors": {},
+        "source_unchanged_at_end": false,
+        "error": "source changed or became unreadable; captured trial is invalid",
+        "sessions_not_destroyed_by_participant": [
+          "420d18cd3d6550b6"
+        ],
+        "recorder_cleanup": [
+          {
+            "session": "420d18cd3d6550b6",
+            "exit_code": 0,
+            "method": "startup-loaded pidfd ownership checks",
+            "status": "destroyed",
+            "evidence_retained": "/tmp/opsim-recorder-compare-dgzp6wmv/capture/state/420d18cd3d6550b6"
+          }
+        ],
+        "status": "invalid_run"
+      },
+      "owned_service_alive_after_recorder_exit": false,
+      "expected_cleanup_contract_pass": true,
+      "observed_cleanup_contract_pass": true,
+      "expectation_matched": true,
+      "audit_driver_final_cleanup": "stop_owned with original captured identity"
+    }
+  ],
+  "passed": true,
+  "outside_gate_closed": false
+}

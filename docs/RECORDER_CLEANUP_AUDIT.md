@@ -71,6 +71,14 @@ has not exercised every possible interruption, OOM, forced recorder kill, disk-f
 or filesystem failure. Those limits must remain separate from observed passes.
 The manual CI workflow additionally runs the paired audit and prints its report.
 
+The [hosted run](https://github.com/EdwinJdevops/opsim/actions/runs/46263612129)
+at `eca7634ea57a7b5f189ec57e478f3b01347cc7a4` passed all three jobs. Its
+validation job passed 37 tests, the repair matrix, process-crash checks and all
+four paired recorder outcomes. The full
+[validation log](../evidence/ci-recorder-validation-20261129.log) is retained;
+the complete [hosted paired audit](../evidence/trial-capture-hosted-audit-20261129.json)
+is extracted from its timestamp-prefixed JSON. This remains internal validation.
+
 ## Remaining boundaries
 
 Same-user source hashes and a local transcript are not trusted attestation. The

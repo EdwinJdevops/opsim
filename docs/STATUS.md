@@ -1,8 +1,18 @@
 # Status snapshot
 
-Updated: 2026-11-28. Version: experimental development revision.
+Updated: 2026-11-29. Version: experimental development revision.
 
 ## Current implementation and validation
+
+The [pilot recorder cleanup audit](RECORDER_CLEANUP_AUDIT.md) reproduced two source-
+change failures in the previous recorder: missing source aborted final reporting,
+and changed CLI source broke fallback cleanup. Both left owned services alive.
+The current recorder uses startup-loaded ownership checks for cleanup, retains
+unreadable-source/partial command output evidence and marks cleanup refusal invalid.
+The frozen recorder, raw counterexamples, four-case paired audit and 37-test local
+suite result are retained. Production service/storage/model sources are unchanged.
+Hosted results for this recorder patch must be tracked separately from the earlier
+31-test workflow below.
 
 The later [storage-failure gates](STORAGE_FAILURE_GATES.md) add actual kernel
 ENOSPC on a private bounded tmpfs, scoped sync-error injection, and a frozen
@@ -27,7 +37,7 @@ the complete model report and raw job logs are linked in the model protocol.
 The [operator capture tool](PILOT_CAPTURE.md) records participant-selected commands
 and distinguishes participant cleanup from fallback cleanup. Both recorded smoke
 checks are explicitly internal automation, not outside participants. No outside
-pilot or independent validator result is recorded as of 2026-11-28.
+pilot or independent validator result is recorded as of 2026-11-29.
 
 The hosted storage-failure job at commit
 `722350b4f61ee1281d7595d5656058f64a37c630` also passed the filesystem ENOSPC

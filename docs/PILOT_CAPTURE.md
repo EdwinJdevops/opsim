@@ -42,11 +42,19 @@ human authorship. `outside_gate_closed` always stays false in machine output.
 ## Cleanup and return
 
 The participant must explicitly destroy their session. The recorder separately
-records sessions left running by the participant, then attempts cleanup through
-the existing process-identity/pidfd-checked destroy command. Fallback cleanup does
+records sessions left running by the participant, then attempts cleanup using
+the process-identity/pidfd checks loaded at recorder startup, under the session
+lock. It does not execute a changed copy of the CLI. Fallback cleanup does
 not count as successful participant cleanup. A forced recorder/host kill can
 prevent fallback cleanup; retained state and the normal operator recovery rules
 still apply. No evidence directories are recursively deleted.
+
+The current `opsim-operator-capture/v2` report retains source read errors, final
+source hashes, command execution status and partial timeout output with original
+byte counts/hashes. Source changes and cleanup refusal invalidate a capture.
+Capture exit 0 describes recorder completion, not repair acceptance or an outside
+human result. See the [source-change cleanup audit](RECORDER_CLEANUP_AUDIT.md) for
+two preserved failures in the earlier recorder and the regression evidence.
 
 Review `trial.json` and retained session verification reports before sharing.
 Publish the transcript, exact commit/source hashes and a short statement of

@@ -144,6 +144,9 @@ completion, independent endorsement, or validated hiring score is claimed.
 The optional [pilot recorder](docs/PILOT_CAPTURE.md) captures an operator's selected
 commands, statuses, source hashes and cleanup. Its internal scripted checks are
 not outside-human trials and its output cannot certify independence.
+The [recorder cleanup audit](docs/RECORDER_CLEANUP_AUDIT.md) retains two earlier
+source-change resource leaks and their fixes. The current capture format is v2;
+source changes and cleanup failures are invalid executions.
 
 For existing-framework execution, follow [the Chaos Toolkit adapter instructions](docs/FRAMEWORK_COMPARISON.md).
 The GitHub workflow is manual (`workflow_dispatch`). The

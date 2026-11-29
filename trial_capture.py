@@ -10,9 +10,11 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
 
 from lab import write_json
+from opsim import private_directory, session_lock, stop_owned
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = ('lab.py', 'storage.py', 'opsim.py', 'trial_capture.py')
@@ -20,6 +22,59 @@ SOURCES = ('lab.py', 'storage.py', 'opsim.py', 'trial_capture.py')
 
 def digests():
     return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in SOURCES}
+
+
+def source_state():
+    hashes, errors = {}, {}
+    for name in SOURCES:
+        try:
+            hashes[name] = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        except OSError as error:
+            errors[name] = type(error).__name__ + ': ' + str(error)
+    return hashes, errors
+
+
+def run_command(command, *, timeout=120):
+    """Retain partial output even if a command times out or is interrupted."""
+    start = time.monotonic()
+    result = {'exit_code': None, 'status': 'invalid_run'}
+    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        try:
+            completed = subprocess.run(command, cwd=ROOT, stdout=stdout, stderr=stderr, timeout=timeout)
+            result.update(exit_code=completed.returncode, status='executed')
+        except subprocess.TimeoutExpired:
+            result['error'] = 'command deadline exceeded; invalid execution, not an engineer failure'
+        except KeyboardInterrupt:
+            result.update(error='command interrupted; invalid execution', interrupted=True)
+        except OSError as error:
+            result['error'] = type(error).__name__ + ': ' + str(error)
+        stdout.seek(0)
+        stderr.seek(0)
+        for key, stream in (('stdout', stdout), ('stderr', stderr)):
+            data = stream.read()
+            result[key] = data.decode('utf-8', errors='replace')
+            result[key + '_sha256'] = hashlib.sha256(data).hexdigest()
+            result[key + '_bytes'] = len(data)
+    result['elapsed_seconds'] = time.monotonic() - start
+    return result
+
+
+def cleanup_session(state, session):
+    """Use startup-loaded ownership checks; never execute changed CLI source."""
+    private_directory(state)
+    root = state / session
+    private_directory(root)
+    with session_lock(root):
+        path = root / 'session.json'
+        manifest = json.loads(path.read_text())
+        if manifest.get('schema') != 'opsim-session/v1' or manifest.get('id') != session:
+            raise ValueError('cleanup manifest identity or schema mismatch')
+        stop_owned(manifest.get('process'))
+        manifest['process'] = None
+        manifest['state'] = 'destroyed'
+        write_json(path, manifest)
+    return {'session': session, 'exit_code': 0, 'method': 'startup-loaded pidfd ownership checks',
+            'status': 'destroyed', 'evidence_retained': str(root)}
 
 
 def main():
@@ -30,7 +85,7 @@ def main():
     output = args.output.absolute()
     output.mkdir(mode=0o700, parents=False, exist_ok=False)
     state = output / 'state'
-    record = {'schema': 'opsim-operator-capture/v1',
+    record = {'schema': 'opsim-operator-capture/v2',
               'started_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'participant_alias_self_reported': args.participant,
               'input_is_terminal': sys.stdin.isatty(), 'independence': 'unverified',
@@ -59,8 +114,10 @@ def main():
                 write_json(report, record)
                 print(json.dumps({'note_recorded': True}), flush=True)
                 continue
-            if digests() != record['source_sha256']:
-                record['error'] = 'source changed during trial; captured trial is invalid'
+            current, errors = source_state()
+            if errors or current != record['source_sha256']:
+                record['error'] = 'source changed or became unreadable during trial; captured trial is invalid'
+                record['source_read_errors'] = errors
                 break
             try:
                 arguments = shlex.split(line)
@@ -74,27 +131,32 @@ def main():
                 print(json.dumps({'input_error': str(error)}), flush=True)
                 continue
             command = [sys.executable, str(ROOT / 'opsim.py'), '--state-dir', str(state), *arguments]
-            start = time.monotonic()
-            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)
-            entry = {'arguments': arguments, 'exit_code': result.returncode,
-                     'elapsed_seconds': time.monotonic() - start,
-                     'stdout': result.stdout, 'stderr': result.stderr,
+            entry = {'arguments': arguments, 'exit_code': None, 'status': 'running',
                      'at': datetime.datetime.now(datetime.timezone.utc).isoformat()}
             record['commands'].append(entry)
-            if arguments[0] == 'deploy' and result.returncode == 0:
-                owned_sessions.add(json.loads(result.stdout)['session'])
-            if arguments[0] == 'destroy' and result.returncode == 0 and len(arguments) > 1:
-                owned_sessions.discard(arguments[1])
+            write_json(report, record)
+            entry.update(run_command(command))
             write_json(report, record)
             print(json.dumps(entry), flush=True)
+            if entry['status'] == 'invalid_run':
+                record['error'] = entry['error']
+                break
+            if arguments[0] == 'deploy' and entry['exit_code'] == 0:
+                owned_sessions.add(json.loads(entry['stdout'])['session'])
+            if arguments[0] == 'destroy' and entry['exit_code'] == 0 and len(arguments) > 1:
+                owned_sessions.discard(arguments[1])
     except KeyboardInterrupt:
         record['interrupted'] = True
-    except subprocess.TimeoutExpired as error:
-        record['error'] = 'command deadline exceeded; invalid execution, not an engineer failure'
-        record['timed_out_command'] = error.cmd
+    except Exception as error:
+        record['error'] = type(error).__name__ + ': ' + str(error)
     finally:
         record['ended_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-        record['source_unchanged_at_end'] = digests() == record['source_sha256']
+        final, errors = source_state()
+        record['source_sha256_at_end'] = final
+        record['source_read_errors'] = errors
+        record['source_unchanged_at_end'] = not errors and final == record['source_sha256']
+        if not record['source_unchanged_at_end']:
+            record.setdefault('error', 'source changed or became unreadable; captured trial is invalid')
         # A deploy can finish just as the recorder is interrupted, before its
         # stdout is parsed. Discover only this fresh private root's sessions.
         if state.exists():
@@ -113,18 +175,20 @@ def main():
         # Participant cleanup remains assessable: this fallback does not count
         # as a participant completing destroy. Never signal by bare PID.
         for session in sorted(owned_sessions):
-            command = [sys.executable, str(ROOT / 'opsim.py'), '--state-dir', str(state), 'destroy', session]
             try:
-                result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=15)
-                record['recorder_cleanup'].append({'session': session, 'exit_code': result.returncode,
-                                                   'stdout': result.stdout, 'stderr': result.stderr})
-            except subprocess.TimeoutExpired:
-                record['recorder_cleanup'].append({'session': session, 'exit_code': None, 'error': 'cleanup deadline exceeded'})
+                record['recorder_cleanup'].append(cleanup_session(state, session))
+            except Exception as error:
+                record['recorder_cleanup'].append({'session': session, 'exit_code': 2,
+                                                   'error': type(error).__name__ + ': ' + str(error)})
+        if any(item['exit_code'] != 0 for item in record['recorder_cleanup']):
+            record.setdefault('error', 'owned cleanup could not be completed; captured trial is invalid')
+        record['status'] = ('captured' if record['finished'] and record['source_unchanged_at_end']
+                            and not record.get('error') else 'invalid_run')
         write_json(report, record)
         print(json.dumps({'finished': record['finished'], 'record': str(report),
                           'outside_gate_closed': False,
                           'sessions_not_destroyed_by_participant': sorted(owned_sessions)}), flush=True)
-    return 0 if record['finished'] and record['source_unchanged_at_end'] and not record.get('error') else 2
+    return 0 if record['status'] == 'captured' else 2
 
 
 if __name__ == '__main__':

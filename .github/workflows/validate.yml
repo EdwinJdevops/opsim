@@ -23,6 +23,16 @@ jobs:
         run: python3 lab.py compare --output evidence/github-run.json
       - name: Check SQLite process-crash boundaries
         run: python3 storage_probe.py --output evidence/github-storage.json
+      - name: Check pilot recorder against frozen cleanup failures
+        run: python3 audit_trial_capture.py --output evidence/github-recorder-audit.json
+      - name: Retain the recorder audit report in the job log
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          report = Path('evidence/github-recorder-audit.json')
+          print(report.read_text() if report.exists() else 'Recorder audit absent; no audit result can be claimed.')
+          PY
 
   storage-failures:
     runs-on: ubuntu-latest

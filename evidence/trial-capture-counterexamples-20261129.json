@@ -1,0 +1,101 @@
+{
+  "schema": "opsim-recorder-counterexample/v1",
+  "created_at": "2026-11-29T12:35:41.172856+00:00",
+  "frozen_recorder_sha256": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71",
+  "scope": "isolated trusted-local source-change cleanup failure; not an independent review or an arbitrary-code sandbox claim",
+  "cases": [
+    {
+      "case": "remove-storage-source",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/opsim-recorder-audit-bhz9dezu/code/trial_capture.py\", line 131, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/opsim-recorder-audit-bhz9dezu/code/trial_capture.py\", line 97, in main\n    record['source_unchanged_at_end'] = digests() == record['source_sha256']\n                                        ^^^^^^^^^\n  File \"/tmp/opsim-recorder-audit-bhz9dezu/code/trial_capture.py\", line 22, in digests\n    return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in SOURCES}\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/opsim-recorder-audit-bhz9dezu/code/storage.py'\n",
+      "report": {
+        "schema": "opsim-operator-capture/v1",
+        "started_at": "2026-11-29T12:35:40.694172+00:00",
+        "participant_alias_self_reported": "INTERNAL COUNTEREXAMPLE - NOT OUTSIDE HUMAN",
+        "input_is_terminal": false,
+        "independence": "unverified",
+        "outside_gate_closed": false,
+        "source_sha256": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+          "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+          "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+        },
+        "source_git_commit": null,
+        "commands": [
+          {
+            "arguments": [
+              "deploy",
+              "queue-backlog"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.16610472799993659,
+            "stdout": "{\n  \"session\": \"0b954014ebee5638\",\n  \"directory\": \"/tmp/opsim-recorder-audit-bhz9dezu/capture/state/0b954014ebee5638\",\n  \"url\": \"http://127.0.0.1:37407\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-audit-bhz9dezu/capture/state/0b954014ebee5638/config.json\",\n  \"database\": \"/tmp/opsim-recorder-audit-bhz9dezu/capture/state/0b954014ebee5638/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-audit-bhz9dezu/capture/state/0b954014ebee5638/service.log\",\n  \"status\": \"deployed\"\n}\n",
+            "stderr": "",
+            "at": "2026-11-29T12:35:40.861067+00:00"
+          }
+        ],
+        "notes": [],
+        "finished": false
+      },
+      "owned_service_still_alive_after_recorder_exit": true,
+      "expected": "invalid trial with retained final evidence and owned service stopped",
+      "observed": "owned service left running",
+      "cleanup_by_audit_driver": "stop_owned with original captured identity"
+    },
+    {
+      "case": "changed-cli-source",
+      "exit_code": 2,
+      "stdout": "{\"finished\": true, \"record\": \"/tmp/opsim-recorder-audit-l8yh__yr/capture/trial.json\", \"outside_gate_closed\": false, \"sessions_not_destroyed_by_participant\": [\"b1170eb83b1b5829\"]}\n",
+      "stderr": "",
+      "report": {
+        "schema": "opsim-operator-capture/v1",
+        "started_at": "2026-11-29T12:35:40.962231+00:00",
+        "participant_alias_self_reported": "INTERNAL COUNTEREXAMPLE - NOT OUTSIDE HUMAN",
+        "input_is_terminal": false,
+        "independence": "unverified",
+        "outside_gate_closed": false,
+        "source_sha256": {
+          "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+          "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+          "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+          "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+        },
+        "source_git_commit": null,
+        "commands": [
+          {
+            "arguments": [
+              "deploy",
+              "queue-backlog"
+            ],
+            "exit_code": 0,
+            "elapsed_seconds": 0.1611190069999111,
+            "stdout": "{\n  \"session\": \"b1170eb83b1b5829\",\n  \"directory\": \"/tmp/opsim-recorder-audit-l8yh__yr/capture/state/b1170eb83b1b5829\",\n  \"url\": \"http://127.0.0.1:34899\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-audit-l8yh__yr/capture/state/b1170eb83b1b5829/config.json\",\n  \"database\": \"/tmp/opsim-recorder-audit-l8yh__yr/capture/state/b1170eb83b1b5829/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-audit-l8yh__yr/capture/state/b1170eb83b1b5829/service.log\",\n  \"status\": \"deployed\"\n}\n",
+            "stderr": "",
+            "at": "2026-11-29T12:35:41.124095+00:00"
+          }
+        ],
+        "notes": [],
+        "finished": true,
+        "ended_at": "2026-11-29T12:35:41.124881+00:00",
+        "source_unchanged_at_end": false,
+        "sessions_not_destroyed_by_participant": [
+          "b1170eb83b1b5829"
+        ],
+        "recorder_cleanup": [
+          {
+            "session": "b1170eb83b1b5829",
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp/opsim-recorder-audit-l8yh__yr/code/opsim.py\", line 1, in <module>\n    raise RuntimeError('controlled changed-source test')\nRuntimeError: controlled changed-source test\n"
+          }
+        ]
+      },
+      "owned_service_still_alive_after_recorder_exit": true,
+      "expected": "invalid trial with retained final evidence and owned service stopped",
+      "observed": "owned service left running",
+      "cleanup_by_audit_driver": "stop_owned with original captured identity"
+    }
+  ]
+}

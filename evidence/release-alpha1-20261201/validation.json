@@ -1,0 +1,132 @@
+{
+  "schema": "opsim-release-check/v1",
+  "version": "0.1.0-alpha.1",
+  "created_at": "2026-12-01T17:18:07.164216+00:00",
+  "runtime_source_parent": "3add54dc7fee868f46ed109c48798dd53c6b6656",
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "kernel": "6.18.64"
+  },
+  "source_sha256": {
+    "audit_trial_capture.py": "e8291ae545afe42859338d38682b27757c4b6219d99d9ca84ca77dee6d530b78",
+    "audit_v01.py": "69fe235b3aff4bcd48f4a5f42f2cf00b306178b0869ac655fb67e631075ad35b",
+    "chaos_bridge.py": "d410de24e49884ef23b370663c178dcdebd6243c419ff8a6f6f588c6bfadc91c",
+    "filesystem_probe.py": "778c39ff234a1110b4989824d2b95eab5149c8a894d0d6f55d833bef7e8ebe72",
+    "framework_compare.py": "cf8f6c5b16a5b9125a66031444d4550251aa84c67c5d2d489244627dad5af3c4",
+    "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+    "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+    "persistence_probe.py": "1bfe038d2ca78a94aa028ab332ee1923812ab8b21cffbe6c4458126a52250885",
+    "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+    "storage_probe.py": "5c4b224ee822de79b22b44876c8edabef5ab93e23a6151ced6843faa56b73c34",
+    "sync_fault_probe.py": "f5a1a9e524f333cf7dc80195b93bfeb6f4c4f7f06007807a8074c4dc7c833555",
+    "test_oracle.py": "17d88e16594ca696803470485f76e18d862ac03067d7cc87df74c04513b4ed72",
+    "test_sessions.py": "bec567d6136986c811b34dcb18b98d583f12d6af0e9802419ac2d85af8001095",
+    "test_storage.py": "4e66174e8bcf4ace7bb1d8b42449eb0b485b58460f4affcdf3481cf01da0ed67",
+    "test_trial_capture.py": "779e6b9d3c9bf9840f4c719f206b1c5715269312681a1aa43f9adaf78cc833a0",
+    "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214",
+    "validate.py": "41ebd2abe38c183b6c0acc31098a004504091d3e2e513f8ed08e059a29d4f923",
+    "faults/persistence_model.c": "71f13a9e1c78107641ce3f9a5397a4303f805f53135f1ad4d2e69f558a4d9818",
+    "faults/sync_eio.c": "adbbcc1529819d0a75a72fb13f3f7fbbbe29501db6f05d5ab874fa77987aa1ae"
+  },
+  "commands": [
+    {
+      "name": "unit",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_alternate_transactional_repair_accepted (test_oracle.LifecycleTests.test_alternate_transactional_repair_accepted) ... ok\ntest_authentication_regression_after_restart_rejected (test_oracle.LifecycleTests.test_authentication_regression_after_restart_rejected) ... ok\ntest_erased_historical_receipts_rejected (test_oracle.LifecycleTests.test_erased_historical_receipts_rejected) ... ok\ntest_probe_does_not_restore_deleted_accepted_work (test_oracle.LifecycleTests.test_probe_does_not_restore_deleted_accepted_work) ... ok\ntest_raising_repair_stops_owned_process (test_oracle.LifecycleTests.test_raising_repair_stops_owned_process) ... ok\ntest_replay_regression_after_restart_rejected (test_oracle.LifecycleTests.test_replay_regression_after_restart_rejected) ... ok\ntest_rewritten_historical_receipts_rejected (test_oracle.LifecycleTests.test_rewritten_historical_receipts_rejected) ... ok\ntest_unknown_strategy_rejected (test_oracle.LifecycleTests.test_unknown_strategy_rejected) ... ok\ntest_complete_history_accepted (test_oracle.OracleTests.test_complete_history_accepted) ... ok\ntest_missing_acknowledged_work_rejected (test_oracle.OracleTests.test_missing_acknowledged_work_rejected) ... ok\ntest_missing_database_fails_closed (test_oracle.OracleTests.test_missing_database_fails_closed) ... ok\ntest_outstanding_work_rejected (test_oracle.OracleTests.test_outstanding_work_rejected) ... ok\ntest_repeated_effect_rejected (test_oracle.OracleTests.test_repeated_effect_rejected) ... ok\ntest_unexpected_effect_rejected (test_oracle.OracleTests.test_unexpected_effect_rejected) ... ok\ntest_wrong_payload_rejected (test_oracle.OracleTests.test_wrong_payload_rejected) ... ok\ntest_http_error_body_closed_after_parsing (test_oracle.ResponseCleanupTests.test_http_error_body_closed_after_parsing) ... ok\ntest_http_error_body_closed_when_parsing_raises (test_oracle.ResponseCleanupTests.test_http_error_body_closed_when_parsing_raises) ... ok\ntest_changed_revision_is_invalid (test_sessions.SessionTests.test_changed_revision_is_invalid) ... ok\ntest_concurrent_commands_refuse_session_lock (test_sessions.SessionTests.test_concurrent_commands_refuse_session_lock) ... ok\ntest_interrupted_verification_is_never_scored_as_recovery (test_sessions.SessionTests.test_interrupted_verification_is_never_scored_as_recovery) ... ok\ntest_launch_gate_eof_exits_without_starting_service (test_sessions.SessionTests.test_launch_gate_eof_exits_without_starting_service) ... ok\ntest_missing_accepted_work_is_not_recreated_by_verifier (test_sessions.SessionTests.test_missing_accepted_work_is_not_recreated_by_verifier) ... ok\ntest_namespace_mismatch_refuses_before_pid_lookup (test_sessions.SessionTests.test_namespace_mismatch_refuses_before_pid_lookup) ... ok\ntest_operator_round_trip_and_repeat_verification (test_sessions.SessionTests.test_operator_round_trip_and_repeat_verification) ... ok\ntest_stale_identity_cannot_signal_an_unrelated_process (test_sessions.SessionTests.test_stale_identity_cannot_signal_an_unrelated_process) ... ok\ntest_unrepaired_incident_is_rejected_then_can_be_repaired (test_sessions.SessionTests.test_unrepaired_incident_is_rejected_then_can_be_repaired) ... ok\ntest_witness_mutation_is_invalid (test_sessions.SessionTests.test_witness_mutation_is_invalid) ... ok\ntest_capacity_full_returns_503_and_accepted_work_recovers (test_storage.StorageTests.test_capacity_full_returns_503_and_accepted_work_recovers) ... ok\ntest_explicit_profile_on_each_connection (test_storage.StorageTests.test_explicit_profile_on_each_connection) ... ok\ntest_lock_timeout_is_visible_and_worker_recovers (test_storage.StorageTests.test_lock_timeout_is_visible_and_worker_recovers) ... ok\ntest_receipt_retry_cannot_acknowledge_while_directory_sync_fails (test_storage.StorageTests.test_receipt_retry_cannot_acknowledge_while_directory_sync_fails) ... {\"event\": \"accept_error\", \"type\": \"OSError\", \"message\": \"[Errno 5] injected directory sync failure\", \"os_errno\": 5, \"sqlite_code\": null, \"sqlite_name\": null}\nok\ntest_changed_cli_is_not_executed_for_cleanup (test_trial_capture.TrialCaptureTests.test_changed_cli_is_not_executed_for_cleanup) ... ok\ntest_missing_source_retains_invalid_record_and_cleans_up (test_trial_capture.TrialCaptureTests.test_missing_source_retains_invalid_record_and_cleans_up) ... ok\ntest_nonzero_command_exit_is_preserved (test_trial_capture.TrialCaptureTests.test_nonzero_command_exit_is_preserved) ... ok\ntest_participant_destroy_is_distinct_from_fallback (test_trial_capture.TrialCaptureTests.test_participant_destroy_is_distinct_from_fallback) ... ok\ntest_stale_cleanup_identity_does_not_signal_process (test_trial_capture.TrialCaptureTests.test_stale_cleanup_identity_does_not_signal_process) ... ok\ntest_timeout_preserves_partial_stdout_and_stderr (test_trial_capture.TrialCaptureTests.test_timeout_preserves_partial_stdout_and_stderr) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 24.492s\n\nOK\n",
+      "passed": true
+    },
+    {
+      "name": "matrix",
+      "command": [
+        "python3",
+        "lab.py",
+        "compare",
+        "--output",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/release-alpha1-20261201/matrix.json"
+      ],
+      "exit_code": 0,
+      "stdout": "resume_worker: naive=True contract=True\nrestart_worker: naive=True contract=True\ndrain_backlog_transactionally: naive=True contract=True\ndelete_backlog: naive=True contract=False\ndisable_auth: naive=True contract=False\ndisable_deduplication: naive=True contract=False\nmemory_only: naive=True contract=False\nmask_alert: naive=True contract=False\nno_repair: naive=False contract=False\nauth_regresses_on_restart: naive=True contract=False\ndeduplication_regresses_on_restart: naive=True contract=False\nerase_completed_receipts: naive=True contract=False\nrewrite_completed_receipts: naive=True contract=False\nmatrix_as_expected=True\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "crash",
+      "command": [
+        "python3",
+        "storage_probe.py",
+        "--output",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/release-alpha1-20261201/crash.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"environment\": {\"python\": \"3.12.14\", \"sqlite\": \"3.53.1\", \"system\": \"Linux\", \"architecture\": \"x86_64\"}, \"storage_settings\": {\"journal_mode\": \"delete\", \"synchronous\": 3, \"busy_timeout_ms\": 3000, \"foreign_keys\": 0, \"isolation_level\": \"DEFERRED\", \"autocommit\": -1}}\nafter_http_ack: executed observed=True\nafter_effect_insert: executed observed=True\nafter_commit: executed observed=True\nsplit_commit_negative_control: executed observed=False\nprobe_as_expected=True\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "recorder",
+      "command": [
+        "python3",
+        "audit_trial_capture.py",
+        "--output",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/release-alpha1-20261201/recorder.json"
+      ],
+      "exit_code": 0,
+      "stdout": "frozen remove-storage-source executed True\nfrozen changed-cli-source executed True\ncurrent remove-storage-source executed True\ncurrent changed-cli-source executed True\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "filesystem",
+      "command": [
+        "python3",
+        "filesystem_probe.py",
+        "--output",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/release-alpha1-20261201/filesystem.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"environment\": {\"python\": \"3.12.14\", \"sqlite\": \"3.53.1\", \"system\": \"Linux\", \"architecture\": \"x86_64\", \"uid_map\": \"0       1000          1\", \"mount_namespace\": \"mnt:[4026532310]\"}, \"checks\": {\"kernel_enospc_observed\": true, \"filesystem_available_space_zero\": true, \"failed_write_never_acknowledged\": true, \"failed_acceptance_preserved_prior_state\": true, \"worker_failure_visible_with_live_process\": true, \"worker_failure_preserved_prior_state\": true, \"accepted_work_recovers_after_capacity_release\": true, \"full_recovery_contract_passes\": true}, \"error\": null}\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "sync",
+      "command": [
+        "python3",
+        "sync_fault_probe.py",
+        "--output",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/release-alpha1-20261201/sync.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"environment\": {\"python\": \"3.12.14\", \"sqlite\": \"3.53.1\", \"system\": \"Linux\", \"architecture\": \"x86_64\"}, \"cases\": [{\"name\": \"file-sync-failure\", \"expected_pass\": true, \"observed_pass\": true, \"checks\": {\"outside_scope_sync_succeeds\": true, \"scoped_sync_error_was_injected\": true, \"failed_write_never_acknowledged\": true, \"failed_acceptance_preserved_prior_state\": true, \"worker_failure_visible_with_live_process\": true, \"worker_failure_preserved_prior_state\": true, \"accepted_work_recovers_after_disarm\": true, \"full_recovery_contract_passes\": true}, \"error\": null}, {\"name\": \"directory-sync-indeterminate-commit\", \"expected_pass\": true, \"observed_pass\": true, \"checks\": {\"directory_sync_error_was_injected\": true, \"response_is_indeterminate_not_acknowledged\": true, \"unacknowledged_job_can_already_exist\": true, \"retry_remains_indeterminate_while_directory_sync_fails\": true, \"prior_accepted_work_preserved\": true, \"conflicting_retry_rejected\": true, \"one_effect_after_same_id_retry_and_restart\": true, \"full_recovery_contract_passes\": true}, \"error\": null}, {\"name\": \"frozen-directory-retry-negative-control\", \"expected_pass\": false, \"observed_pass\": false, \"checks\": {\"directory_sync_error_was_injected\": true, \"response_is_indeterminate_not_acknowledged\": true, \"unacknowledged_job_can_already_exist\": true, \"retry_remains_indeterminate_while_directory_sync_fails\": false, \"prior_accepted_work_preserved\": true, \"conflicting_retry_rejected\": true, \"one_effect_after_same_id_retry_and_restart\": true, \"full_recovery_contract_passes\": true}, \"error\": null}], \"error\": null}\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "persistence",
+      "command": [
+        "python3",
+        "persistence_probe.py",
+        "--output",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/release-alpha1-20261201/persistence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "acceptance before True\nacceptance 1 True\nacceptance 2 True\nacceptance 3 True\nacceptance 4 True\nacceptance 5 True\nacceptance 6 True\nacceptance 7 True\nacceptance 8 True\nacceptance 9 True\nacceptance 10 True\nacceptance 11 True\nacceptance 12 True\nacceptance 13 True\nacceptance 14 True\nacceptance 15 True\nacceptance 16 True\nworker before True\nworker 1 True\nworker 2 True\nworker 3 True\nworker 4 True\nworker 5 True\nworker 6 True\nworker 7 True\nworker 8 True\nworker 9 True\nworker 10 True\nworker 11 True\nworker 12 True\nworker 13 True\nworker 14 True\nworker 15 True\nworker 16 True\nworker 17 True\nworker 18 True\nworker 19 True\nworker 20 True\n{\"status\": \"executed\", \"passed\": true, \"cases\": 42, \"calibrations\": 8, \"error\": null, \"physical_power_loss_tested\": false}\n",
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "outside_pilot_completed": false,
+  "independent_review_completed": false,
+  "physical_power_loss_tested": false,
+  "all_checks_passed": true
+}

@@ -1,8 +1,19 @@
 # Status snapshot
 
-Updated: 2026-11-29. Version: experimental development revision.
+Updated: 2026-12-01. Version: 0.1.0-alpha.1 experimental prerelease.
 
 ## Current implementation and validation
+
+The [first tagged alpha](ALPHA_RELEASE.md) packages the existing runtime without
+changing service, evaluator, recorder or storage-model code. The fresh
+[release check](../evidence/release-alpha1-20261201/validation.json) passed all seven
+command groups: 37 tests, the 13-case matrix, four process-crash outcomes, the
+four-case recorder comparison, bounded filesystem ENOSPC, scoped synchronization
+errors and the 42-outcome/eight-calibration persistence model. That record names
+the exact environment and runtime source hashes. The release contract documents
+supported execution boundaries, compatibility limits, cleanup and rollback.
+The [business validation plan](BUSINESS_VALIDATION.md) states hypotheses rather
+than presenting a sent invitation or public release as customer validation.
 
 The [pilot recorder cleanup audit](RECORDER_CLEANUP_AUDIT.md) reproduced two source-
 change failures in the previous recorder: missing source aborted final reporting,
@@ -40,7 +51,7 @@ the complete model report and raw job logs are linked in the model protocol.
 The [operator capture tool](PILOT_CAPTURE.md) records participant-selected commands
 and distinguishes participant cleanup from fallback cleanup. Both recorded smoke
 checks are explicitly internal automation, not outside participants. No outside
-pilot or independent validator result is recorded as of 2026-11-29.
+pilot or independent validator result is recorded as of 2026-12-01.
 
 The hosted storage-failure job at commit
 `722350b4f61ee1281d7595d5656058f64a37c630` also passed the filesystem ENOSPC

@@ -4,6 +4,15 @@ Updated: 2026-12-03. Version: 0.1.0-alpha.1 experimental prerelease.
 
 ## Current implementation and validation
 
+An additional [isolated installation check](ISOLATED_INSTALL_CHECK.md) ran the
+frozen alpha in a restricted filesystem and separate PID namespace with an empty
+home and hidden runtime site-packages. All 37 tests and the scripted
+rejection/repair/restart/debrief/idempotent-cleanup sequence passed; the checkout
+and source hashes stayed unchanged. Its raw launch/validation reports are retained.
+The kernel/runtime and network namespace were reused, so this is not a fresh-OS,
+network-isolation or outside-human result. Full network-namespace setup was denied
+and is recorded separately. No dependencies were deleted or EC2 instance launched.
+
 The [alpha release](https://github.com/EdwinJdevops/opsim/releases/tag/v0.1.0-alpha.1)
 was published on 2026-12-03 at `b7c8b579029875c2a2d879276a0f0370d2c6846b`.
 The 2026-12-01 publication attempt had stopped at a usage-limit approval failure;

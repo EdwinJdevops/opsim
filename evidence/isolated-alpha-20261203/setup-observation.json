@@ -1,0 +1,8 @@
+{
+  "schema": "opsim-isolation-setup-observation/v1",
+  "stage": "pre-harness capability probe",
+  "attempted_full_namespace_isolation": true,
+  "exit_code": 1,
+  "stderr": "bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted\n",
+  "followup": "Used explicit user/PID/IPC/UTS namespaces with the host network namespace shared. No host protections changed; no network-isolation claim."
+}

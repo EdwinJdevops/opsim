@@ -126,8 +126,12 @@ the full evaluator even though the separate data checker satisfied its narrower
 contract. The [review record](../evidence/portable-checker-20261203/review.json)
 retains source hashes and confirms that the four alpha runtime sources did not
 change. A standalone-copy test ran the checker without lab sources and with
-Python site initialization disabled. The updated manual hosted workflow has not
-been executed for this revision. No new physical storage claim is made.
+Python site initialization disabled. The original review record is local-only.
+The subsequent [hosted run](HOSTED_VALIDATION_20261203.md) passed the same 54 tests,
+eight export outcomes and full 13-case matrix with matching checker/exporter
+source digests. Its workflow revision adds scoped main-branch push validation and
+retains complete portable evidence in the job log. No new physical storage claim
+is made.
 
 ## Next adoption gate
 

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "uid_map": "0       1001          1",
+    "mount_namespace": "mnt:[4026532308]"
+  },
+  "checks": {
+    "kernel_enospc_observed": true,
+    "filesystem_available_space_zero": true,
+    "failed_write_never_acknowledged": true,
+    "failed_acceptance_preserved_prior_state": true,
+    "worker_failure_visible_with_live_process": true,
+    "worker_failure_preserved_prior_state": true,
+    "accepted_work_recovers_after_capacity_release": true,
+    "full_recovery_contract_passes": true
+  },
+  "error": null
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "opsim-hosted-validation/v1",
+  "created_at": "2026-12-03T08:43:46.425804+00:00",
+  "run_id": 47068509048,
+  "run_url": "https://github.com/EdwinJdevops/opsim/actions/runs/47068509048",
+  "tested_commit": "3bdf5f97fb1b95f2c9d0d31b3e809892551f17e9",
+  "event": "push",
+  "jobs": [
+    {
+      "id": 144121619042,
+      "name": "persistence-model",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144121619299,
+      "name": "storage-failures",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144121619392,
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "sqlite": "3.46.1",
+    "kernel": "7.0.0-1020-azure",
+    "architecture": "x86_64"
+  },
+  "source_sha256": {
+    "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+    "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+    "recovery_check.py": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e",
+    "export_recovery.py": "d3818f140e4896df8ebe16c4976ac484c81658d9e45a2fc1a919f8ac5d5fe19b"
+  },
+  "unit_tests": 54,
+  "full_repair_matrix_cases": 13,
+  "portable_export_outcomes": 8,
+  "process_crash_outcomes": [
+    {
+      "case": "after_http_ack",
+      "observed": true
+    },
+    {
+      "case": "after_effect_insert",
+      "observed": true
+    },
+    {
+      "case": "after_commit",
+      "observed": true
+    },
+    {
+      "case": "split_commit_negative_control",
+      "observed": false
+    }
+  ],
+  "recorder_comparison_outcomes": 4,
+  "storage_enospc_passed": true,
+  "synchronization_fault_cases": 3,
+  "persistence_model_outcomes": 42,
+  "persistence_model_calibrations": 8,
+  "model_expectations_matched": true,
+  "alpha_runtime_unchanged": {
+    "lab.py": true,
+    "storage.py": true,
+    "opsim.py": true,
+    "trial_capture.py": true
+  },
+  "raw_log_sha256": {
+    "validate.log": "054e468126d5abdce4e2b170c095161dbe7857a857cafd51268dd15f7151aeb6",
+    "storage-failures.log": "85432122307d7390d32bb22fe65b6844fd6e27bb00c423f068af670fe82bf2b4",
+    "persistence-model.log": "ad8a2aabb58cc6b3dc8c63fed5d5299110fb210ac3432f33408e24abf0ffc3d1"
+  },
+  "portable_input_hashes_reconstructed_and_matched": true,
+  "internal_automation": true,
+  "independent_review_completed": false,
+  "outside_pilot_completed": false,
+  "external_application_validated": false,
+  "adoption_demonstrated": false,
+  "physical_power_loss_tested": false,
+  "passed": true
+}

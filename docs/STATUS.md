@@ -4,6 +4,17 @@ Updated: 2026-12-03. Version: 0.1.0-alpha.1 experimental prerelease.
 
 ## Current implementation and validation
 
+The latest [hosted validation](HOSTED_VALIDATION_20261203.md) passed all three
+jobs at `3bdf5f97fb1b95f2c9d0d31b3e809892551f17e9`: 54 tests, the 13-case full
+matrix, eight portable-checker outcomes, four process-crash outcomes, four paired
+recorder outcomes, real bounded-filesystem ENOSPC, three scoped synchronization
+cases and the 42-outcome/eight-calibration persistence model. The complete logs,
+portable witnesses/snapshots/verdicts, extracted reports and checked source hashes
+are retained. The runner used Python 3.14.4 / SQLite 3.46.1 on Linux x86-64.
+This closes hosted execution for those sources, not an independent human gate.
+The maintainer reports no returned WhatsApp trial yet; checked GitHub issues and
+review email also contain no completed outside result as of 2026-12-03.
+
 Main adds an experimental [portable data checker](PORTABLE_CHECKER.md) after the
 frozen alpha. It reads client-operation witnesses and post-repair/post-restart
 effect snapshots without importing the application or replaying requests.
@@ -15,8 +26,9 @@ The [new internal validation record](../evidence/portable-checker-20261203/revie
 records 54 passing tests, eight matching live-export outcomes and all 13 expected
 full-lab matrix outcomes. The authentication boundary control satisfies the
 data-only contract and is rejected by the original full evaluator. Source hashes,
-initial/final unit logs, exported witnesses and raw reports are retained. The
-new hosted-workflow step has not been executed for this revision.
+initial/final unit logs, exported witnesses and raw reports are retained. That
+earlier local-only record is unchanged; the hosted run above checks the same
+runtime/checker source digests at the later workflow revision.
 
 An additional [isolated installation check](ISOLATED_INSTALL_CHECK.md) ran the
 frozen alpha in a restricted filesystem and separate PID namespace with an empty

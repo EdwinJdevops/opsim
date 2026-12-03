@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "cases": [
+    {
+      "name": "file-sync-failure",
+      "expected_pass": true,
+      "observed_pass": true,
+      "checks": {
+        "outside_scope_sync_succeeds": true,
+        "scoped_sync_error_was_injected": true,
+        "failed_write_never_acknowledged": true,
+        "failed_acceptance_preserved_prior_state": true,
+        "worker_failure_visible_with_live_process": true,
+        "worker_failure_preserved_prior_state": true,
+        "accepted_work_recovers_after_disarm": true,
+        "full_recovery_contract_passes": true
+      },
+      "error": null
+    },
+    {
+      "name": "directory-sync-indeterminate-commit",
+      "expected_pass": true,
+      "observed_pass": true,
+      "checks": {
+        "directory_sync_error_was_injected": true,
+        "response_is_indeterminate_not_acknowledged": true,
+        "unacknowledged_job_can_already_exist": true,
+        "retry_remains_indeterminate_while_directory_sync_fails": true,
+        "prior_accepted_work_preserved": true,
+        "conflicting_retry_rejected": true,
+        "one_effect_after_same_id_retry_and_restart": true,
+        "full_recovery_contract_passes": true
+      },
+      "error": null
+    },
+    {
+      "name": "frozen-directory-retry-negative-control",
+      "expected_pass": false,
+      "observed_pass": false,
+      "checks": {
+        "directory_sync_error_was_injected": true,
+        "response_is_indeterminate_not_acknowledged": true,
+        "unacknowledged_job_can_already_exist": true,
+        "retry_remains_indeterminate_while_directory_sync_fails": false,
+        "prior_accepted_work_preserved": true,
+        "conflicting_retry_rejected": true,
+        "one_effect_after_same_id_retry_and_restart": true,
+        "full_recovery_contract_passes": true
+      },
+      "error": null
+    }
+  ],
+  "error": null
+}

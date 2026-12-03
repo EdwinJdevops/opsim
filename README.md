@@ -179,6 +179,9 @@ The GitHub workflow runs on relevant Python/fault/repair/audit/workflow changes
 on `main` and also supports manual dispatch. Documentation/evidence-only changes
 do not trigger the push workflow. Portable-checker evidence is retained in its
 job log. A hosted execution is internal CI, not an outside human review. The
+[latest hosted validation](docs/HOSTED_VALIDATION_20261203.md) passed all three
+jobs, including 54 tests, the portable checker and the original repair matrix;
+its complete evidence is retained. The historical
 [first hosted run](https://github.com/EdwinJdevops/opsim/actions/runs/45960232639)
 passed 15 tests and the 13-case matrix at the initial published commit. It also
 exposed HTTP error-response cleanup warnings. A subsequent cleanup patch adds

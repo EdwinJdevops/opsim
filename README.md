@@ -2,7 +2,7 @@
 
 Local incident rehearsals with executable recovery checks.
 
-**Release: 0.1.0-alpha.1 — experimental prerelease.** One synthetic HTTP/SQLite exercise,
+**[Release: 0.1.0-alpha.1](https://github.com/EdwinJdevops/opsim/releases/tag/v0.1.0-alpha.1) — experimental prerelease.** One synthetic HTTP/SQLite exercise,
 internally tested on Linux. Independent review, production fidelity, hiring
 validity and team adoption are unproven.
 
@@ -10,6 +10,8 @@ Start with the [alpha release contract](docs/ALPHA_RELEASE.md),
 [security boundary](SECURITY.md) and [business validation plan](docs/BUSINESS_VALIDATION.md).
 The alpha ships one recovery exercise and inspectable evidence. Outside pilots
 and independent review remain required before stronger claims or scope expansion.
+The [post-alpha decision](docs/POST_ALPHA_PLAN.md) distinguishes competitive
+overlap, broader infrastructure coverage and the separate hiring-validity question.
 
 An available service can still have lost accepted work, weakened authentication,
 or broken retry behavior. This prototype evaluates those obligations before

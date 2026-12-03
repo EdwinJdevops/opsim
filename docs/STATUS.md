@@ -1,8 +1,19 @@
 # Status snapshot
 
-Updated: 2026-12-01. Version: 0.1.0-alpha.1 experimental prerelease.
+Updated: 2026-12-03. Version: 0.1.0-alpha.1 experimental prerelease.
 
 ## Current implementation and validation
+
+The [alpha release](https://github.com/EdwinJdevops/opsim/releases/tag/v0.1.0-alpha.1)
+was published on 2026-12-03 at `b7c8b579029875c2a2d879276a0f0370d2c6846b`.
+The 2026-12-01 publication attempt had stopped at a usage-limit approval failure;
+it had not created a release or tag. The tag now resolves to the prepared source.
+A [clean tagged-checkout check](../evidence/published-alpha1-check-20261203.json)
+passed 37 tests and the persistent operator workflow, including rejection before
+repair, acceptance after repair/restart and two idempotent destroys. Runtime source
+hashes match the release's recorded validation inputs. These are internal results.
+The tag remains frozen; this follow-up record and the
+[post-alpha plan](POST_ALPHA_PLAN.md) are later repository documentation/evidence.
 
 The [first tagged alpha](ALPHA_RELEASE.md) packages the existing runtime without
 changing service, evaluator, recorder or storage-model code. The fresh
@@ -51,7 +62,7 @@ the complete model report and raw job logs are linked in the model protocol.
 The [operator capture tool](PILOT_CAPTURE.md) records participant-selected commands
 and distinguishes participant cleanup from fallback cleanup. Both recorded smoke
 checks are explicitly internal automation, not outside participants. No outside
-pilot or independent validator result is recorded as of 2026-12-01.
+pilot or independent validator result is recorded as of 2026-12-03.
 
 The hosted storage-failure job at commit
 `722350b4f61ee1281d7595d5656058f64a37c630` also passed the filesystem ENOSPC

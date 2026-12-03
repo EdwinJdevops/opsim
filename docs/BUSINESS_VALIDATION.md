@@ -4,6 +4,13 @@ Date: 2026-12-01. These are hypotheses and decision rules, not customer findings
 No completed outside pilot, repeat team use, willingness to pay, hiring validity,
 market share or platform-replacement result is claimed in the checked records.
 
+Post-alpha experiment, 2026-12-03: a [standalone data checker](PORTABLE_CHECKER.md)
+accepts application-independent recovery evidence. This is a bounded interface
+experiment using the existing fixture as its first exporter, not a new scenario
+catalog or a validated product pivot. Its next gate is an outside team exporting
+its own application's evidence and choosing to retain the check for a named task.
+The alpha pilot and independent review gates remain open.
+
 ## Proposed initial users
 
 | User | Proposed job | Current evidence | Missing evidence |

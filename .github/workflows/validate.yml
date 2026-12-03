@@ -21,6 +21,8 @@ jobs:
           python3 -m unittest -v
       - name: Check declared repair matrix
         run: python3 lab.py compare --output evidence/github-run.json
+      - name: Check portable evidence exports and data-contract boundaries
+        run: python3 export_recovery.py --output evidence/github-portable-checker
       - name: Check SQLite process-crash boundaries
         run: python3 storage_probe.py --output evidence/github-storage.json
       - name: Check pilot recorder against frozen cleanup failures

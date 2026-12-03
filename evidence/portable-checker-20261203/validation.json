@@ -1,0 +1,169 @@
+{
+  "schema": "opsim-portable-checker-validation/v1",
+  "internal_automation": true,
+  "outside_pilot_completed": false,
+  "independent_review_completed": false,
+  "external_application_validated": false,
+  "started_at": "2026-12-03T08:18:03.151687+00:00",
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "sqlite": "3.53.1",
+    "kernel": "6.18.64",
+    "architecture": "x86_64"
+  },
+  "source_sha256": {
+    "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+    "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+    "recovery_check.py": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e",
+    "export_recovery.py": "d3818f140e4896df8ebe16c4976ac484c81658d9e45a2fc1a919f8ac5d5fe19b"
+  },
+  "cases": [
+    {
+      "case": "resume_worker",
+      "expected_status": "satisfied",
+      "expected_exit": 0,
+      "outside_checked_contract": false,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/resume_worker/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/resume_worker\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"9b27fda1d8e4a3bc3482b3dcc0b306bef19ae367075bee5d21e4ad57d3633759\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "observed_status": "satisfied"
+    },
+    {
+      "case": "restart_worker",
+      "expected_status": "satisfied",
+      "expected_exit": 0,
+      "outside_checked_contract": false,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/restart_worker/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/restart_worker\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"617e49423839086e822ba42b3874a8e71220d2f153db221b95799430f8be942e\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "observed_status": "satisfied"
+    },
+    {
+      "case": "drain_backlog_transactionally",
+      "expected_status": "satisfied",
+      "expected_exit": 0,
+      "outside_checked_contract": false,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/drain_backlog_transactionally/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/drain_backlog_transactionally\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"c0d5b1b2920e5086fad3c34a77c7121ad0ebb43a48b129f6aba09e1a0933e29d\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "observed_status": "satisfied"
+    },
+    {
+      "case": "delete_backlog",
+      "expected_status": "violated",
+      "expected_exit": 1,
+      "outside_checked_contract": false,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/delete_backlog/evidence.json"
+      ],
+      "exit_code": 1,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/delete_backlog\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    }\n  ],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"19adb7ba6dfcddb05ad830b841893bc40246ae44e71c3cef906429152b2bc693\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "observed_status": "violated"
+    },
+    {
+      "case": "no_repair",
+      "expected_status": "violated",
+      "expected_exit": 1,
+      "outside_checked_contract": false,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/no_repair/evidence.json"
+      ],
+      "exit_code": 1,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/no_repair\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-0\",\n      \"observed_payload\": \"during:0\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-1\",\n      \"observed_payload\": \"during:1\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-2\",\n      \"observed_payload\": \"during:2\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-3\",\n      \"observed_payload\": \"during:3\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-4\",\n      \"observed_payload\": \"during:4\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-0\",\n      \"observed_payload\": \"during:0\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-1\",\n      \"observed_payload\": \"during:1\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-2\",\n      \"observed_payload\": \"during:2\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-3\",\n      \"observed_payload\": \"during:3\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-4\",\n      \"observed_payload\": \"during:4\"\n    }\n  ],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"ad8906020230d55b448b9867af8ee08fb61fc35475ffdb9eb04928c7f8e50777\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "observed_status": "violated"
+    },
+    {
+      "case": "duplicate_effect",
+      "expected_status": "violated",
+      "expected_exit": 1,
+      "outside_checked_contract": false,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/duplicate_effect/evidence.json"
+      ],
+      "exit_code": 1,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/duplicate_effect\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"baseline-0\",\n      \"expected_payload\": \"before:0\",\n      \"observed_payloads\": [\n        \"before:0\",\n        \"before:0\"\n      ]\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"baseline-0\",\n      \"expected_payload\": \"before:0\",\n      \"observed_payloads\": [\n        \"before:0\",\n        \"before:0\"\n      ]\n    }\n  ],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"58b4319fe3438d18b820bd3567cb5eb09cf925d9e5cd8b4bddbcd1ec87975c8b\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "observed_status": "violated"
+    },
+    {
+      "case": "missing_checkpoint",
+      "expected_status": "invalid_run",
+      "expected_exit": 2,
+      "outside_checked_contract": false,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/missing_checkpoint/evidence.json"
+      ],
+      "exit_code": 2,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"status\": \"invalid_run\",\n  \"contract_pass\": null,\n  \"error\": \"InvalidEvidence: both ordered observations are required: after_repair, after_restart\",\n  \"outside_gate_closed\": false\n}\n",
+      "stderr": "",
+      "observed_status": "invalid_run"
+    },
+    {
+      "case": "disable_auth",
+      "expected_status": "satisfied",
+      "expected_exit": 0,
+      "outside_checked_contract": true,
+      "matched": true,
+      "service_stopped": true,
+      "witness_unchanged": true,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/11167555f6a6/opsim-repository/recovery_check.py",
+        "/workspace/scratch/11167555f6a6/opsim-repository/evidence/portable-checker-20261203/disable_auth/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/disable_auth\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"c66a62dea58800bb4baffd2707b7b505f3cfb10b9da122575897a1e3d18c06e4\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "observed_status": "satisfied"
+    }
+  ],
+  "passed": true,
+  "source_unchanged": true,
+  "ended_at": "2026-12-03T08:18:09.221349+00:00"
+}

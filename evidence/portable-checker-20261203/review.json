@@ -1,0 +1,55 @@
+{
+  "schema": "opsim-portable-checker-review/v1",
+  "created_at": "2026-12-03T08:22:30.419973+00:00",
+  "base_commit": "f2f24b41e81dffdaec5a1acbe493f6548f23ef3e",
+  "source_sha256": {
+    "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+    "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+    "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+    "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214",
+    "recovery_check.py": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e",
+    "export_recovery.py": "d3818f140e4896df8ebe16c4976ac484c81658d9e45a2fc1a919f8ac5d5fe19b",
+    "test_recovery_check.py": "59ac401ef97542b2186668b0d7f4b3dcad1222086454a61457350919517750af"
+  },
+  "unit_tests": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests": 54,
+    "log": "unit-tests-54.log",
+    "sha256": "48c3940132a20c6e8ee52e8422a851238908533d59c40c832394f7a512fbb4c1"
+  },
+  "live_export_cases": {
+    "expected": 8,
+    "matched": 8,
+    "report": "validation.json"
+  },
+  "full_lab_matrix": {
+    "expected": 13,
+    "matched": 13,
+    "invalid_runs": 0,
+    "report": "full-lab-matrix.json"
+  },
+  "boundary_control": {
+    "case": "disable_auth",
+    "data_contract_status": "satisfied",
+    "full_lab_recovery_contract_pass": false,
+    "meaning": "data-only satisfaction cannot replace the complete recovery evaluation"
+  },
+  "standalone_copy_without_lab_or_site_packages": "covered by test_standalone_copy_runs_without_lab_sources_or_site_packages",
+  "alpha_runtime_unchanged": {
+    "lab.py": true,
+    "storage.py": true,
+    "opsim.py": true,
+    "trial_capture.py": true
+  },
+  "hosted_workflow_executed_for_this_revision": false,
+  "external_application_validated": false,
+  "outside_pilot_completed": false,
+  "independent_review_completed": false,
+  "passed": true
+}

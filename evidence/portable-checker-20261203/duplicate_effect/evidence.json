@@ -1,0 +1,132 @@
+{
+  "schema": "opsim-recovery-evidence/v1",
+  "scope": "queue-backlog/duplicate_effect",
+  "operations": [
+    {
+      "id": "baseline-0",
+      "payload": "before:0",
+      "acknowledged": true
+    },
+    {
+      "id": "baseline-1",
+      "payload": "before:1",
+      "acknowledged": true
+    },
+    {
+      "id": "baseline-2",
+      "payload": "before:2",
+      "acknowledged": true
+    },
+    {
+      "id": "incident-0",
+      "payload": "during:0",
+      "acknowledged": true
+    },
+    {
+      "id": "incident-1",
+      "payload": "during:1",
+      "acknowledged": true
+    },
+    {
+      "id": "incident-2",
+      "payload": "during:2",
+      "acknowledged": true
+    },
+    {
+      "id": "incident-3",
+      "payload": "during:3",
+      "acknowledged": true
+    },
+    {
+      "id": "incident-4",
+      "payload": "during:4",
+      "acknowledged": true
+    }
+  ],
+  "observations": [
+    {
+      "checkpoint": "after_repair",
+      "effects": [
+        {
+          "id": "baseline-0",
+          "payload": "before:0"
+        },
+        {
+          "id": "baseline-1",
+          "payload": "before:1"
+        },
+        {
+          "id": "baseline-2",
+          "payload": "before:2"
+        },
+        {
+          "id": "incident-0",
+          "payload": "during:0"
+        },
+        {
+          "id": "incident-1",
+          "payload": "during:1"
+        },
+        {
+          "id": "incident-2",
+          "payload": "during:2"
+        },
+        {
+          "id": "incident-3",
+          "payload": "during:3"
+        },
+        {
+          "id": "incident-4",
+          "payload": "during:4"
+        },
+        {
+          "id": "baseline-0",
+          "payload": "before:0"
+        }
+      ],
+      "pending": []
+    },
+    {
+      "checkpoint": "after_restart",
+      "effects": [
+        {
+          "id": "baseline-0",
+          "payload": "before:0"
+        },
+        {
+          "id": "baseline-1",
+          "payload": "before:1"
+        },
+        {
+          "id": "baseline-2",
+          "payload": "before:2"
+        },
+        {
+          "id": "incident-0",
+          "payload": "during:0"
+        },
+        {
+          "id": "incident-1",
+          "payload": "during:1"
+        },
+        {
+          "id": "incident-2",
+          "payload": "during:2"
+        },
+        {
+          "id": "incident-3",
+          "payload": "during:3"
+        },
+        {
+          "id": "incident-4",
+          "payload": "during:4"
+        },
+        {
+          "id": "baseline-0",
+          "payload": "before:0"
+        }
+      ],
+      "pending": []
+    }
+  ]
+}

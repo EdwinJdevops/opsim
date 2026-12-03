@@ -67,6 +67,25 @@ execution has separate dependencies.
 Inspect the code and use a disposable environment for contributions you do not
 trust. This runner is not a sandbox or trusted hiring attestation.
 
+## Check another application's recovery evidence — main only
+
+The development branch adds a standalone, read-only data checker. It accepts a
+client-operation witness and two complete effect snapshots, without importing
+the fixture or connecting to the application. This is a bounded interface
+experiment after the alpha; it is not included in `v0.1.0-alpha.1`.
+
+Try a retained live-fixture export:
+
+```sh
+python3 recovery_check.py evidence/portable-checker-20261203/resume_worker/evidence.json
+```
+
+The report distinguishes satisfied data obligations, concrete violations and
+invalid evidence (exits 0, 1 and 2). A satisfied data contract does not establish
+authentication, retry HTTP behavior, complete recovery or a trusted source for
+the supplied evidence. No external application integration or demand is proven.
+See the [schema, adapter obligations and limits](docs/PORTABLE_CHECKER.md).
+
 ## What the exercise checks
 
 1. Establish a healthy baseline.

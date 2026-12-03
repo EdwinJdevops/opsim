@@ -4,6 +4,20 @@ Updated: 2026-12-03. Version: 0.1.0-alpha.1 experimental prerelease.
 
 ## Current implementation and validation
 
+Main adds an experimental [portable data checker](PORTABLE_CHECKER.md) after the
+frozen alpha. It reads client-operation witnesses and post-repair/post-restart
+effect snapshots without importing the application or replaying requests.
+It separates satisfied/violated data obligations from invalid evidence and
+returns concrete per-operation counterexamples. It does not establish full
+recovery, authenticity/completeness of supplied evidence or an outside result.
+The original runtime files and the alpha pilot remain unchanged.
+The [new internal validation record](../evidence/portable-checker-20261203/review.json)
+records 54 passing tests, eight matching live-export outcomes and all 13 expected
+full-lab matrix outcomes. The authentication boundary control satisfies the
+data-only contract and is rejected by the original full evaluator. Source hashes,
+initial/final unit logs, exported witnesses and raw reports are retained. The
+new hosted-workflow step has not been executed for this revision.
+
 An additional [isolated installation check](ISOLATED_INSTALL_CHECK.md) ran the
 frozen alpha in a restricted filesystem and separate PID namespace with an empty
 home and hidden runtime site-packages. All 37 tests and the scripted

@@ -1,7 +1,10 @@
 # Post-alpha decision: validate the recovery checks before expanding infrastructure
 
 Date: 2026-12-03. The alpha release is public. This document separates evidence,
-product hypotheses and future requirements. It does not announce a new runtime.
+product hypotheses and future requirements. The frozen alpha runtime is unchanged.
+Main now contains a bounded [portable data-checker experiment](PORTABLE_CHECKER.md)
+with the current fixture as its first exporter. It does not establish another
+application's integration, user demand or a unique capability absent elsewhere.
 
 ## What the current artifact proves and does not prove
 

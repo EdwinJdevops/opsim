@@ -1,0 +1,7 @@
+{
+  "schema": "opsim-recovery-check/v1",
+  "status": "invalid_run",
+  "contract_pass": null,
+  "error": "InvalidEvidence: both ordered observations are required: after_repair, after_restart",
+  "outside_gate_closed": false
+}

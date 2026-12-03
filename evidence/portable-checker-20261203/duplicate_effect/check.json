@@ -1,0 +1,43 @@
+{
+  "schema": "opsim-recovery-check/v1",
+  "scope": "queue-backlog/duplicate_effect",
+  "status": "violated",
+  "contract_pass": false,
+  "violations": [
+    {
+      "checkpoint": "after_repair",
+      "code": "duplicate_effect",
+      "id": "baseline-0",
+      "expected_payload": "before:0",
+      "observed_payloads": [
+        "before:0",
+        "before:0"
+      ]
+    },
+    {
+      "checkpoint": "after_restart",
+      "code": "duplicate_effect",
+      "id": "baseline-0",
+      "expected_payload": "before:0",
+      "observed_payloads": [
+        "before:0",
+        "before:0"
+      ]
+    }
+  ],
+  "acknowledged_operations": 8,
+  "indeterminate_operations": 0,
+  "checkpoints": [
+    "after_repair",
+    "after_restart"
+  ],
+  "independence": "unverified",
+  "outside_gate_closed": false,
+  "limits": [
+    "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+    "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+    "does not check authentication, retry HTTP behavior or operational readiness"
+  ],
+  "input_sha256": "58b4319fe3438d18b820bd3567cb5eb09cf925d9e5cd8b4bddbcd1ec87975c8b",
+  "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+}

@@ -2,6 +2,14 @@ name: Validate recovery fixture
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'faults/**'
+      - 'review/**'
+      - 'audit/**'
+      - '.github/workflows/validate.yml'
 
 permissions:
   contents: read
@@ -23,6 +31,21 @@ jobs:
         run: python3 lab.py compare --output evidence/github-run.json
       - name: Check portable evidence exports and data-contract boundaries
         run: python3 export_recovery.py --output evidence/github-portable-checker
+      - name: Retain complete portable checker evidence in the job log
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('evidence/github-portable-checker')
+          files = {str(path.relative_to(root)): json.loads(path.read_text())
+                   for path in sorted(root.rglob('*.json'))} if root.exists() else {}
+          print('OPSIM_PORTABLE_EVIDENCE_BEGIN')
+          print(json.dumps({'schema': 'opsim-ci-portable-evidence/v1', 'files': files}, indent=2))
+          print('OPSIM_PORTABLE_EVIDENCE_END')
+          if not files:
+              raise SystemExit('Portable checker evidence absent; no result can be claimed.')
+          PY
       - name: Check SQLite process-crash boundaries
         run: python3 storage_probe.py --output evidence/github-storage.json
       - name: Check pilot recorder against frozen cleanup failures

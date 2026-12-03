@@ -175,7 +175,10 @@ source-change resource leaks and their fixes. The current capture format is v2;
 source changes and cleanup failures are invalid executions.
 
 For existing-framework execution, follow [the Chaos Toolkit adapter instructions](docs/FRAMEWORK_COMPARISON.md).
-The GitHub workflow is manual (`workflow_dispatch`). The
+The GitHub workflow runs on relevant Python/fault/repair/audit/workflow changes
+on `main` and also supports manual dispatch. Documentation/evidence-only changes
+do not trigger the push workflow. Portable-checker evidence is retained in its
+job log. A hosted execution is internal CI, not an outside human review. The
 [first hosted run](https://github.com/EdwinJdevops/opsim/actions/runs/45960232639)
 passed 15 tests and the 13-case matrix at the initial published commit. It also
 exposed HTTP error-response cleanup warnings. A subsequent cleanup patch adds

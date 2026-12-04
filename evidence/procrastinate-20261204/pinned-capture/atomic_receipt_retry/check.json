@@ -1,0 +1,22 @@
+{
+  "schema": "opsim-recovery-check/v1",
+  "scope": "opsim_it_242bed126592485d",
+  "status": "satisfied",
+  "contract_pass": true,
+  "violations": [],
+  "acknowledged_operations": 1,
+  "indeterminate_operations": 0,
+  "checkpoints": [
+    "after_repair",
+    "after_restart"
+  ],
+  "independence": "unverified",
+  "outside_gate_closed": false,
+  "limits": [
+    "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+    "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+    "does not check authentication, retry HTTP behavior or operational readiness"
+  ],
+  "input_sha256": "ce664f47164f780887855ba92e14dbb974f434a804d243e97e383021649d0463",
+  "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+}

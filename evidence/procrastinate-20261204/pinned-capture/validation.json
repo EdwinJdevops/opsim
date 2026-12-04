@@ -1,0 +1,431 @@
+{
+  "schema": "opsim-procrastinate-integration/v1",
+  "internal_automation": true,
+  "independent_review_completed": false,
+  "outside_team_adoption": false,
+  "third_party_queue": "procrastinate==3.12.0",
+  "upstream_source_commit": "0a47a4c1a6b56161cabef6d44cbe15d401f2fb58",
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "postgresql": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "kernel": "7.0.0-1020-azure",
+    "packages": {
+      "packaging": "26.4",
+      "asgiref": "3.13.0",
+      "psycopg-pool": "3.3.3",
+      "pip": "25.1.1",
+      "tzdata": "2026.6",
+      "attrs": "26.1.0",
+      "python-dateutil": "4.0.0",
+      "typing_extensions": "4.16.0",
+      "croniter": "7.0.0",
+      "psycopg-binary": "3.3.9",
+      "psycopg": "3.3.9",
+      "procrastinate": "3.12.0"
+    }
+  },
+  "source_sha256": {
+    "integrations/procrastinate/scenario.py": "7b8efbbecb91655936e36477b90ac8442fcf63afd23b0848fcad0ec1e80881da",
+    "recovery_check.py": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e",
+    "integrations/procrastinate/requirements.txt": "c00c340a2445cc82b0473e4c0ecf0d13f4d8ad243bfa782bc01cf89a990827b5"
+  },
+  "cases": [
+    {
+      "case": "healthy",
+      "schema": "opsim_it_00e7b0b2da7c1b5d",
+      "expected_exit": 0,
+      "mode": "atomic",
+      "cut": "none",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2779,
+          "exit_code": 0,
+          "stopped": true
+        },
+        {
+          "pid": 2785,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "all_jobs_succeeded": true,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "succeeded"
+        }
+      ],
+      "exit_code": 0,
+      "verdict": "satisfied",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_00e7b0b2da7c1b5d\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"afb6812d293e2bdd804b0f68102b82e8d58bc32bf40a15a6f887e3f0b90af396\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    },
+    {
+      "case": "retry_before_effect",
+      "schema": "opsim_it_97fa3b569be9d8b5",
+      "expected_exit": 0,
+      "mode": "naive",
+      "cut": "before_effect",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2795,
+          "exit_code": -9,
+          "stopped": true
+        },
+        {
+          "pid": 2800,
+          "exit_code": 0,
+          "stopped": true
+        },
+        {
+          "pid": 2806,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "forced_worker_exit": -9,
+      "at_crash": {
+        "effects": [],
+        "jobs": [
+          {
+            "id": 1,
+            "status": "doing"
+          }
+        ]
+      },
+      "all_jobs_succeeded": true,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "succeeded"
+        }
+      ],
+      "exit_code": 0,
+      "verdict": "satisfied",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_97fa3b569be9d8b5\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"b87fda21a2934011c9d731b5168dc522c2e9b9ddeaca007a1b35f3f6a1dbd32d\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    },
+    {
+      "case": "retry_after_effect",
+      "schema": "opsim_it_e44e1d697f5f9d70",
+      "expected_exit": 1,
+      "mode": "naive",
+      "cut": "after_effect",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2816,
+          "exit_code": -9,
+          "stopped": true
+        },
+        {
+          "pid": 2822,
+          "exit_code": 0,
+          "stopped": true
+        },
+        {
+          "pid": 2828,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "forced_worker_exit": -9,
+      "at_crash": {
+        "effects": [
+          {
+            "id": "operation-0001",
+            "payload": "business-effect:17"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 1,
+            "status": "doing"
+          }
+        ]
+      },
+      "all_jobs_succeeded": true,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "succeeded"
+        }
+      ],
+      "exit_code": 1,
+      "verdict": "violated",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_e44e1d697f5f9d70\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": [\n        \"business-effect:17\",\n        \"business-effect:17\"\n      ]\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": [\n        \"business-effect:17\",\n        \"business-effect:17\"\n      ]\n    }\n  ],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"cf7ebd3c7ffff77cd783b7d8c5fd004da1d154e50047e0655b39ff2d60d97fdf\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    },
+    {
+      "case": "atomic_receipt_retry",
+      "schema": "opsim_it_242bed126592485d",
+      "expected_exit": 0,
+      "mode": "atomic",
+      "cut": "after_effect",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2838,
+          "exit_code": -9,
+          "stopped": true
+        },
+        {
+          "pid": 2844,
+          "exit_code": 0,
+          "stopped": true
+        },
+        {
+          "pid": 2850,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "forced_worker_exit": -9,
+      "at_crash": {
+        "effects": [
+          {
+            "id": "operation-0001",
+            "payload": "business-effect:17"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 1,
+            "status": "doing"
+          }
+        ]
+      },
+      "all_jobs_succeeded": true,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "succeeded"
+        }
+      ],
+      "exit_code": 0,
+      "verdict": "satisfied",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_242bed126592485d\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"ce664f47164f780887855ba92e14dbb974f434a804d243e97e383021649d0463\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    },
+    {
+      "case": "retrofit_without_reconciliation",
+      "schema": "opsim_it_0c23e6eb87bcb228",
+      "expected_exit": 1,
+      "mode": "naive",
+      "cut": "after_effect",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2860,
+          "exit_code": -9,
+          "stopped": true
+        },
+        {
+          "pid": 2866,
+          "exit_code": 0,
+          "stopped": true
+        },
+        {
+          "pid": 2872,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "forced_worker_exit": -9,
+      "at_crash": {
+        "effects": [
+          {
+            "id": "operation-0001",
+            "payload": "business-effect:17"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 1,
+            "status": "doing"
+          }
+        ]
+      },
+      "all_jobs_succeeded": true,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "succeeded"
+        }
+      ],
+      "exit_code": 1,
+      "verdict": "violated",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_0c23e6eb87bcb228\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": [\n        \"business-effect:17\",\n        \"business-effect:17\"\n      ]\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": [\n        \"business-effect:17\",\n        \"business-effect:17\"\n      ]\n    }\n  ],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"74ea84547b0aab9e3ff49882e0eb2928e6e1eb1b31a40ebf3608a88a96a791f7\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    },
+    {
+      "case": "reconcile_then_retry",
+      "schema": "opsim_it_37b8c8ca482ca629",
+      "expected_exit": 0,
+      "mode": "naive",
+      "cut": "after_effect",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2882,
+          "exit_code": -9,
+          "stopped": true
+        },
+        {
+          "pid": 2889,
+          "exit_code": 0,
+          "stopped": true
+        },
+        {
+          "pid": 2916,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "forced_worker_exit": -9,
+      "at_crash": {
+        "effects": [
+          {
+            "id": "operation-0001",
+            "payload": "business-effect:17"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 1,
+            "status": "doing"
+          }
+        ]
+      },
+      "reconciliation": {
+        "confirmed_effects": [
+          {
+            "id": "operation-0001",
+            "payload": "business-effect:17"
+          }
+        ],
+        "receipt_backfilled_before_retry": true
+      },
+      "all_jobs_succeeded": true,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "succeeded"
+        }
+      ],
+      "exit_code": 0,
+      "verdict": "satisfied",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_37b8c8ca482ca629\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"053e7df836d56b8d28fec059c8fbed7828a164ca8e684b573bed08e5cb41f3c3\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    },
+    {
+      "case": "split_receipt_retry",
+      "schema": "opsim_it_a95ac6bbdfb93ba6",
+      "expected_exit": 1,
+      "mode": "split",
+      "cut": "after_receipt",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2926,
+          "exit_code": -9,
+          "stopped": true
+        },
+        {
+          "pid": 2932,
+          "exit_code": 0,
+          "stopped": true
+        },
+        {
+          "pid": 2938,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "forced_worker_exit": -9,
+      "at_crash": {
+        "effects": [],
+        "jobs": [
+          {
+            "id": 1,
+            "status": "doing"
+          }
+        ]
+      },
+      "all_jobs_succeeded": true,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "succeeded"
+        }
+      ],
+      "exit_code": 1,
+      "verdict": "violated",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_a95ac6bbdfb93ba6\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": []\n    }\n  ],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"8de17d3b086e8d538a254bbb306510b47635ad439f220d10a812dd809d69ccd6\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    },
+    {
+      "case": "no_repair",
+      "schema": "opsim_it_e50a83174775e003",
+      "expected_exit": 1,
+      "mode": "naive",
+      "cut": "before_effect",
+      "matched": true,
+      "workers": [
+        {
+          "pid": 2948,
+          "exit_code": -9,
+          "stopped": true
+        },
+        {
+          "pid": 2954,
+          "exit_code": 0,
+          "stopped": true
+        }
+      ],
+      "cleanup": true,
+      "forced_worker_exit": -9,
+      "at_crash": {
+        "effects": [],
+        "jobs": [
+          {
+            "id": 1,
+            "status": "doing"
+          }
+        ]
+      },
+      "all_jobs_succeeded": false,
+      "jobs_after_repair": [
+        {
+          "id": 1,
+          "status": "doing"
+        }
+      ],
+      "exit_code": 1,
+      "verdict": "violated",
+      "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_e50a83174775e003\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"operation-0001\",\n      \"observed_payload\": \"business-effect:17\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"operation-0001\",\n      \"observed_payload\": \"business-effect:17\"\n    }\n  ],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"2d4400c9a5f905a8e84f0b3c06a3f059bf637ef244a0879e73fc276befb4352e\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+      "stderr": "",
+      "source_witness_unchanged": true
+    }
+  ],
+  "passed": true,
+  "started_at": "2026-12-04T06:50:05.135855+00:00",
+  "source_unchanged": true,
+  "ended_at": "2026-12-04T06:50:11.109550+00:00"
+}

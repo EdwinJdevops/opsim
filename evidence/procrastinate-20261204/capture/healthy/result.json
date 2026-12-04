@@ -1,0 +1,33 @@
+{
+  "case": "healthy",
+  "schema": "opsim_it_7988e7608e60676a",
+  "expected_exit": 0,
+  "mode": "atomic",
+  "cut": "none",
+  "matched": true,
+  "workers": [
+    {
+      "pid": 2988,
+      "exit_code": 0,
+      "stopped": true
+    },
+    {
+      "pid": 2994,
+      "exit_code": 0,
+      "stopped": true
+    }
+  ],
+  "cleanup": true,
+  "all_jobs_succeeded": true,
+  "jobs_after_repair": [
+    {
+      "id": 1,
+      "status": "succeeded"
+    }
+  ],
+  "exit_code": 0,
+  "verdict": "satisfied",
+  "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_7988e7608e60676a\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"9c552e7a53095022fea5a37e9d9ecacd780f6e0cbe7f7c62309191ce24f49c01\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+  "stderr": "",
+  "source_witness_unchanged": true
+}

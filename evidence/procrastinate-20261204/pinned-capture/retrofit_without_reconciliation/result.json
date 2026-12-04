@@ -1,0 +1,53 @@
+{
+  "case": "retrofit_without_reconciliation",
+  "schema": "opsim_it_0c23e6eb87bcb228",
+  "expected_exit": 1,
+  "mode": "naive",
+  "cut": "after_effect",
+  "matched": true,
+  "workers": [
+    {
+      "pid": 2860,
+      "exit_code": -9,
+      "stopped": true
+    },
+    {
+      "pid": 2866,
+      "exit_code": 0,
+      "stopped": true
+    },
+    {
+      "pid": 2872,
+      "exit_code": 0,
+      "stopped": true
+    }
+  ],
+  "cleanup": true,
+  "forced_worker_exit": -9,
+  "at_crash": {
+    "effects": [
+      {
+        "id": "operation-0001",
+        "payload": "business-effect:17"
+      }
+    ],
+    "jobs": [
+      {
+        "id": 1,
+        "status": "doing"
+      }
+    ]
+  },
+  "all_jobs_succeeded": true,
+  "jobs_after_repair": [
+    {
+      "id": 1,
+      "status": "succeeded"
+    }
+  ],
+  "exit_code": 1,
+  "verdict": "violated",
+  "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_0c23e6eb87bcb228\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": [\n        \"business-effect:17\",\n        \"business-effect:17\"\n      ]\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": [\n        \"business-effect:17\",\n        \"business-effect:17\"\n      ]\n    }\n  ],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"74ea84547b0aab9e3ff49882e0eb2928e6e1eb1b31a40ebf3608a88a96a791f7\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+  "stderr": "",
+  "source_witness_unchanged": true
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "opsim-third-party-recovery-review/v1",
+  "created_at": "2026-12-04T06:53:12.795292+00:00",
+  "tested_commit": "e7036df77416c96835b83e33b315e1a12e0334d7",
+  "initial_run_url": "https://github.com/EdwinJdevops/opsim/actions/runs/47283841719",
+  "pinned_run_url": "https://github.com/EdwinJdevops/opsim/actions/runs/47284361221",
+  "all_four_pinned_jobs_passed": true,
+  "core_suite_tests": 54,
+  "original_repair_matrix_cases": 13,
+  "integration_cases": [
+    {
+      "case": "healthy",
+      "queue_succeeded": true,
+      "effects_after_repair": 1,
+      "effects_after_restart": 1,
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "data_verdict": "satisfied",
+      "cleanup": true
+    },
+    {
+      "case": "retry_before_effect",
+      "queue_succeeded": true,
+      "effects_after_repair": 1,
+      "effects_after_restart": 1,
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "data_verdict": "satisfied",
+      "cleanup": true
+    },
+    {
+      "case": "retry_after_effect",
+      "queue_succeeded": true,
+      "effects_after_repair": 2,
+      "effects_after_restart": 2,
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "data_verdict": "violated",
+      "cleanup": true
+    },
+    {
+      "case": "atomic_receipt_retry",
+      "queue_succeeded": true,
+      "effects_after_repair": 1,
+      "effects_after_restart": 1,
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "data_verdict": "satisfied",
+      "cleanup": true
+    },
+    {
+      "case": "retrofit_without_reconciliation",
+      "queue_succeeded": true,
+      "effects_after_repair": 2,
+      "effects_after_restart": 2,
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "data_verdict": "violated",
+      "cleanup": true
+    },
+    {
+      "case": "reconcile_then_retry",
+      "queue_succeeded": true,
+      "effects_after_repair": 1,
+      "effects_after_restart": 1,
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "data_verdict": "satisfied",
+      "cleanup": true
+    },
+    {
+      "case": "split_receipt_retry",
+      "queue_succeeded": true,
+      "effects_after_repair": 0,
+      "effects_after_restart": 0,
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "data_verdict": "violated",
+      "cleanup": true
+    },
+    {
+      "case": "no_repair",
+      "queue_succeeded": false,
+      "effects_after_repair": 0,
+      "effects_after_restart": 0,
+      "expected_exit": 1,
+      "observed_exit": 1,
+      "data_verdict": "violated",
+      "cleanup": true
+    }
+  ],
+  "queue_success_with_violated_data_contract": [
+    "retry_after_effect",
+    "retrofit_without_reconciliation",
+    "split_receipt_retry"
+  ],
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "postgresql": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "kernel": "7.0.0-1020-azure",
+    "packages": {
+      "packaging": "26.4",
+      "asgiref": "3.13.0",
+      "psycopg-pool": "3.3.3",
+      "pip": "25.1.1",
+      "tzdata": "2026.6",
+      "attrs": "26.1.0",
+      "python-dateutil": "4.0.0",
+      "typing_extensions": "4.16.0",
+      "croniter": "7.0.0",
+      "psycopg-binary": "3.3.9",
+      "psycopg": "3.3.9",
+      "procrastinate": "3.12.0"
+    }
+  },
+  "postgres_image": "postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9",
+  "source_sha256": {
+    "integrations/procrastinate/scenario.py": "7b8efbbecb91655936e36477b90ac8442fcf63afd23b0848fcad0ec1e80881da",
+    "recovery_check.py": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e",
+    "integrations/procrastinate/requirements.txt": "c00c340a2445cc82b0473e4c0ecf0d13f4d8ad243bfa782bc01cf89a990827b5"
+  },
+  "raw_log_sha256": {
+    "ci.log": "4e1c7b11175136bb6fcfd296cc8a21a4f866b25bbfc083d3ce15cca58ed37c8d",
+    "pinned-ci.log": "c6b06c0d2d86ab62da7e0a0aacebbf18184e84f0de548980d9b554c37af5a7a6",
+    "pinned-main.log": "f177be7f71a7a54ec0414f97ed7635840874747d3f80d42a5444c6f4766e3e0a"
+  },
+  "local_read_only_recheck": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "site_initialization_disabled": true,
+    "no_postgresql_or_procrastinate_needed": true,
+    "cases": [
+      {
+        "case": "healthy",
+        "exit_code": 0,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "retry_before_effect",
+        "exit_code": 0,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "retry_after_effect",
+        "exit_code": 1,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "atomic_receipt_retry",
+        "exit_code": 0,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "retrofit_without_reconciliation",
+        "exit_code": 1,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "reconcile_then_retry",
+        "exit_code": 0,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "split_receipt_retry",
+        "exit_code": 1,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "no_repair",
+        "exit_code": 1,
+        "identical_to_hosted_verdict": true,
+        "input_unchanged": true
+      }
+    ]
+  },
+  "alpha_runtime_unchanged": {
+    "lab.py": true,
+    "storage.py": true,
+    "opsim.py": true,
+    "trial_capture.py": true
+  },
+  "internal_automation": true,
+  "third_party_queue_integration_executed": true,
+  "task_application_authored_here": true,
+  "outside_team_application_validated": false,
+  "independent_review_completed": false,
+  "outside_operator_trial_completed": false,
+  "adoption_demonstrated": false,
+  "database_restart_tested": false,
+  "physical_power_loss_tested": false,
+  "passed": true
+}

@@ -93,8 +93,10 @@ model judgement or cloud account participates in the checker.
 The separate `export_recovery.py` adapter creates a live local fixture per case,
 persists actual client acknowledgements outside it before repair, and reads
 effects/pending jobs in a read-only SQLite transaction at each checkpoint.
-The checker itself does not know SQLite or the fixture. These are internal cases;
-another application has not yet been integrated.
+The checker itself does not know SQLite or the fixture. These are the original
+internal cases. A later [Procrastinate/PostgreSQL integration](PROCRASTINATE_INTEGRATION.md)
+executes the same checker against a task application using a real third-party
+queue. Outside-team application integration remains unvalidated.
 
 | Export case | Expected status / exit | Reason |
 | --- | --- | --- |

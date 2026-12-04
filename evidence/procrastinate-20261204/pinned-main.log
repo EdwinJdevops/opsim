@@ -1,0 +1,2498 @@
+﻿2026-12-04T06:49:47.4505677Z Current runner version: '2.338.2'
+2026-12-04T06:49:47.4523296Z ##[group]Runner Image Provisioner
+2026-12-04T06:49:47.4523942Z Hosted Compute Agent
+2026-12-04T06:49:47.4524367Z Version: 20261111.635
+2026-12-04T06:49:47.4524861Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T06:49:47.4525375Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T06:49:47.4525860Z Worker ID: {bbb7f5e0-e60c-477a-b546-27dea252f868}
+2026-12-04T06:49:47.4526369Z Region: us-west-2
+2026-12-04T06:49:47.4526751Z Cloud: AWS
+2026-12-04T06:49:47.4527147Z ##[endgroup]
+2026-12-04T06:49:47.4528027Z ##[group]Operating System
+2026-12-04T06:49:47.4528438Z Ubuntu
+2026-12-04T06:49:47.4528825Z 26.04.1
+2026-12-04T06:49:47.4529189Z LTS
+2026-12-04T06:49:47.4529599Z ##[endgroup]
+2026-12-04T06:49:47.4529977Z ##[group]Runner Image
+2026-12-04T06:49:47.4530427Z Image: ubuntu-26.04
+2026-12-04T06:49:47.4531111Z Version: 20261129.15.1
+2026-12-04T06:49:47.4531993Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-04T06:49:47.4533096Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-04T06:49:47.4533745Z ##[endgroup]
+2026-12-04T06:49:47.4534745Z ##[group]GITHUB_TOKEN Permissions
+2026-12-04T06:49:47.4536320Z Contents: read
+2026-12-04T06:49:47.4536766Z Metadata: read
+2026-12-04T06:49:47.4537152Z ##[endgroup]
+2026-12-04T06:49:47.4538577Z Secret source: Actions
+2026-12-04T06:49:47.4539220Z Cache mode: write
+2026-12-04T06:49:47.4539713Z Prepare workflow directory
+2026-12-04T06:49:47.4763724Z Prepare all required actions
+2026-12-04T06:49:47.4799409Z Getting action download info
+2026-12-04T06:49:47.8359049Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-04T06:49:49.4575490Z Complete job name: validate
+2026-12-04T06:49:49.5313952Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T06:49:49.5315370Z with:
+2026-12-04T06:49:49.5316182Z   persist-credentials: false
+2026-12-04T06:49:49.5317157Z   repository: EdwinJdevops/opsim
+2026-12-04T06:49:49.5323941Z   token: ***
+2026-12-04T06:49:49.5324780Z   ssh-strict: true
+2026-12-04T06:49:49.5325565Z   ssh-user: git
+2026-12-04T06:49:49.5326343Z   clean: true
+2026-12-04T06:49:49.5327193Z   sparse-checkout-cone-mode: true
+2026-12-04T06:49:49.5328096Z   fetch-depth: 1
+2026-12-04T06:49:49.5328859Z   fetch-tags: false
+2026-12-04T06:49:49.5329633Z   show-progress: true
+2026-12-04T06:49:49.5330411Z   lfs: false
+2026-12-04T06:49:49.5331351Z   submodules: false
+2026-12-04T06:49:49.5332163Z   set-safe-directory: true
+2026-12-04T06:49:49.5333079Z   allow-unsafe-pr-checkout: false
+2026-12-04T06:49:49.5334187Z ##[endgroup]
+2026-12-04T06:49:53.9407914Z Syncing repository: EdwinJdevops/opsim
+2026-12-04T06:49:53.9410024Z ##[group]Getting Git version info
+2026-12-04T06:49:53.9411020Z Working directory is '/home/runner/work/opsim/opsim'
+2026-12-04T06:49:53.9411927Z [command]/usr/bin/git version
+2026-12-04T06:49:53.9414450Z git version 2.56.1
+2026-12-04T06:49:53.9427920Z ##[endgroup]
+2026-12-04T06:49:53.9436189Z Temporarily overriding HOME='/home/runner/work/_temp/49abbf3c-6ca6-437a-a4df-ba903d4fafe2' before making global git config changes
+2026-12-04T06:49:53.9436943Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T06:49:53.9437567Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/opsim/opsim
+2026-12-04T06:49:54.0124374Z Deleting the contents of '/home/runner/work/opsim/opsim'
+2026-12-04T06:49:54.0126348Z ##[group]Determining repository object format
+2026-12-04T06:49:54.0127309Z ##[endgroup]
+2026-12-04T06:49:54.0128036Z ##[group]Initializing the repository
+2026-12-04T06:49:54.0129770Z [command]/usr/bin/git init /home/runner/work/opsim/opsim
+2026-12-04T06:49:54.1713551Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-04T06:49:54.1714359Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-04T06:49:54.1715213Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-04T06:49:54.1715644Z hint: call:
+2026-12-04T06:49:54.1716039Z hint:
+2026-12-04T06:49:54.1716431Z hint: 	git config --global init.defaultBranch <name>
+2026-12-04T06:49:54.1716824Z hint:
+2026-12-04T06:49:54.1717283Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-04T06:49:54.1717774Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-04T06:49:54.1718268Z hint:
+2026-12-04T06:49:54.1718626Z hint: 	git branch -m <name>
+2026-12-04T06:49:54.1719006Z hint:
+2026-12-04T06:49:54.1719413Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-04T06:49:54.1745028Z Initialized empty Git repository in /home/runner/work/opsim/opsim/.git/
+2026-12-04T06:49:54.1751319Z [command]/usr/bin/git remote add origin https://github.com/EdwinJdevops/opsim
+2026-12-04T06:49:54.1815167Z ##[endgroup]
+2026-12-04T06:49:54.1815757Z ##[group]Disabling automatic garbage collection
+2026-12-04T06:49:54.1817253Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-04T06:49:54.1839132Z ##[endgroup]
+2026-12-04T06:49:54.1839560Z ##[group]Setting up auth
+2026-12-04T06:49:54.1839865Z Removing SSH command configuration
+2026-12-04T06:49:54.1843894Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T06:49:54.1864942Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T06:49:54.6113597Z Removing HTTP extra header
+2026-12-04T06:49:54.6118940Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T06:49:54.6137415Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T06:49:54.6304926Z Removing includeIf entries pointing to credentials config files
+2026-12-04T06:49:54.6313731Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T06:49:54.6339287Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T06:49:54.6512853Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-04T06:49:54.6538829Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/opsim/opsim/.git.path /home/runner/work/_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:54.6559676Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:54.6586454Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:54.6606744Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:54.6625076Z ##[endgroup]
+2026-12-04T06:49:54.6625775Z ##[group]Fetching the repository
+2026-12-04T06:49:54.6630138Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e7036df77416c96835b83e33b315e1a12e0334d7:refs/remotes/origin/main
+2026-12-04T06:49:55.5489331Z From https://github.com/EdwinJdevops/opsim
+2026-12-04T06:49:55.5489837Z  * [new ref]         e7036df77416c96835b83e33b315e1a12e0334d7 -> origin/main
+2026-12-04T06:49:55.5496679Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-04T06:49:55.5515441Z   origin/main
+2026-12-04T06:49:55.5521479Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-04T06:49:55.5538049Z e7036df77416c96835b83e33b315e1a12e0334d7
+2026-12-04T06:49:55.5539813Z ##[endgroup]
+2026-12-04T06:49:55.5540338Z ##[group]Determining the checkout info
+2026-12-04T06:49:55.5541147Z ##[endgroup]
+2026-12-04T06:49:55.5544675Z [command]/usr/bin/git sparse-checkout disable
+2026-12-04T06:49:55.5595838Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-04T06:49:55.5615088Z ##[group]Checking out the ref
+2026-12-04T06:49:55.5618393Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-04T06:49:55.5850061Z Switched to a new branch 'main'
+2026-12-04T06:49:55.5861007Z branch 'main' set up to track 'origin/main'.
+2026-12-04T06:49:55.5865960Z ##[endgroup]
+2026-12-04T06:49:55.5908160Z [command]/usr/bin/git log -1 --format=%H
+2026-12-04T06:49:55.5924868Z e7036df77416c96835b83e33b315e1a12e0334d7
+2026-12-04T06:49:55.5930966Z ##[group]Removing auth
+2026-12-04T06:49:55.5931309Z Removing SSH command configuration
+2026-12-04T06:49:55.5933846Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T06:49:55.5954730Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T06:49:55.6135615Z Removing HTTP extra header
+2026-12-04T06:49:55.6138175Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T06:49:55.6158850Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T06:49:55.6328516Z Removing includeIf entries pointing to credentials config files
+2026-12-04T06:49:55.6329819Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T06:49:55.6354072Z includeif.gitdir:/home/runner/work/opsim/opsim/.git.path
+2026-12-04T06:49:55.6354818Z includeif.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path
+2026-12-04T06:49:55.6355608Z includeif.gitdir:/github/workspace/.git.path
+2026-12-04T06:49:55.6356000Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T06:49:55.6358561Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/opsim/opsim/.git.path
+2026-12-04T06:49:55.6374406Z /home/runner/work/_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:55.6381242Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/opsim/opsim/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-9cf99dea\-ceae\-4bb4\-b0b9\-8626c4ac3f80\.config
+2026-12-04T06:49:55.6408215Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path
+2026-12-04T06:49:55.6424199Z /home/runner/work/_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:55.6429560Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/opsim/opsim/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-9cf99dea\-ceae\-4bb4\-b0b9\-8626c4ac3f80\.config
+2026-12-04T06:49:55.6451190Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-04T06:49:55.6503648Z /github/runner_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:55.6524141Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9cf99dea\-ceae\-4bb4\-b0b9\-8626c4ac3f80\.config
+2026-12-04T06:49:55.6545932Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-04T06:49:55.6561290Z /github/runner_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config
+2026-12-04T06:49:55.6565637Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9cf99dea\-ceae\-4bb4\-b0b9\-8626c4ac3f80\.config
+2026-12-04T06:49:55.6587304Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T06:49:55.6758999Z Removing credentials config '/home/runner/work/_temp/git-credentials-9cf99dea-ceae-4bb4-b0b9-8626c4ac3f80.config'
+2026-12-04T06:49:55.6760211Z ##[endgroup]
+2026-12-04T06:49:55.6927173Z ##[group]Run python3 --version
+2026-12-04T06:49:55.6927548Z [36;1mpython3 --version[0m
+2026-12-04T06:49:55.6927828Z [36;1mpython3 -m unittest -v[0m
+2026-12-04T06:49:55.6949539Z shell: /usr/bin/bash -e {0}
+2026-12-04T06:49:55.6949819Z ##[endgroup]
+2026-12-04T06:49:55.7008193Z Python 3.14.4
+2026-12-04T06:49:56.4417295Z test_alternate_transactional_repair_accepted (test_oracle.LifecycleTests.test_alternate_transactional_repair_accepted) ... ok
+2026-12-04T06:49:56.9194698Z test_authentication_regression_after_restart_rejected (test_oracle.LifecycleTests.test_authentication_regression_after_restart_rejected) ... ok
+2026-12-04T06:49:57.4156180Z test_erased_historical_receipts_rejected (test_oracle.LifecycleTests.test_erased_historical_receipts_rejected) ... ok
+2026-12-04T06:50:01.6218742Z test_probe_does_not_restore_deleted_accepted_work (test_oracle.LifecycleTests.test_probe_does_not_restore_deleted_accepted_work) ... ok
+2026-12-04T06:50:01.7883140Z test_raising_repair_stops_owned_process (test_oracle.LifecycleTests.test_raising_repair_stops_owned_process) ... ok
+2026-12-04T06:50:02.2997049Z test_replay_regression_after_restart_rejected (test_oracle.LifecycleTests.test_replay_regression_after_restart_rejected) ... ok
+2026-12-04T06:50:02.7870430Z test_rewritten_historical_receipts_rejected (test_oracle.LifecycleTests.test_rewritten_historical_receipts_rejected) ... ok
+2026-12-04T06:50:02.7871391Z test_unknown_strategy_rejected (test_oracle.LifecycleTests.test_unknown_strategy_rejected) ... ok
+2026-12-04T06:50:02.7896339Z test_complete_history_accepted (test_oracle.OracleTests.test_complete_history_accepted) ... ok
+2026-12-04T06:50:02.7923836Z test_missing_acknowledged_work_rejected (test_oracle.OracleTests.test_missing_acknowledged_work_rejected) ... ok
+2026-12-04T06:50:02.7947870Z test_missing_database_fails_closed (test_oracle.OracleTests.test_missing_database_fails_closed) ... ok
+2026-12-04T06:50:02.7975471Z test_outstanding_work_rejected (test_oracle.OracleTests.test_outstanding_work_rejected) ... ok
+2026-12-04T06:50:02.8002838Z test_repeated_effect_rejected (test_oracle.OracleTests.test_repeated_effect_rejected) ... ok
+2026-12-04T06:50:02.8029781Z test_unexpected_effect_rejected (test_oracle.OracleTests.test_unexpected_effect_rejected) ... ok
+2026-12-04T06:50:02.8057557Z test_wrong_payload_rejected (test_oracle.OracleTests.test_wrong_payload_rejected) ... ok
+2026-12-04T06:50:02.8072113Z test_http_error_body_closed_after_parsing (test_oracle.ResponseCleanupTests.test_http_error_body_closed_after_parsing) ... ok
+2026-12-04T06:50:02.8081112Z test_http_error_body_closed_when_parsing_raises (test_oracle.ResponseCleanupTests.test_http_error_body_closed_when_parsing_raises) ... ok
+2026-12-04T06:50:02.8082320Z test_acknowledged_preserved_indeterminate_absent_is_allowed (test_recovery_check.RecoveryEvidenceTests.test_acknowledged_preserved_indeterminate_absent_is_allowed) ... ok
+2026-12-04T06:50:02.9153246Z test_cli_exit_contract_and_input_is_never_modified (test_recovery_check.RecoveryEvidenceTests.test_cli_exit_contract_and_input_is_never_modified) ... ok
+2026-12-04T06:50:02.9154305Z test_conflicting_duplicate_witness_is_invalid (test_recovery_check.RecoveryEvidenceTests.test_conflicting_duplicate_witness_is_invalid) ... ok
+2026-12-04T06:50:02.9155235Z test_corrupt_payload_and_unissued_effect_are_reported (test_recovery_check.RecoveryEvidenceTests.test_corrupt_payload_and_unissued_effect_are_reported) ... ok
+2026-12-04T06:50:02.9156056Z test_duplicate_is_preserved_instead_of_collapsed_into_a_map (test_recovery_check.RecoveryEvidenceTests.test_duplicate_is_preserved_instead_of_collapsed_into_a_map) ... ok
+2026-12-04T06:50:02.9158754Z test_duplicate_json_keys_and_nan_are_invalid (test_recovery_check.RecoveryEvidenceTests.test_duplicate_json_keys_and_nan_are_invalid) ... ok
+2026-12-04T06:50:02.9159854Z test_empty_or_unacknowledged_only_witness_cannot_pass_vacuously (test_recovery_check.RecoveryEvidenceTests.test_empty_or_unacknowledged_only_witness_cannot_pass_vacuously) ... ok
+2026-12-04T06:50:02.9525541Z test_existing_output_is_not_overwritten_or_reported_as_success (test_recovery_check.RecoveryEvidenceTests.test_existing_output_is_not_overwritten_or_reported_as_success) ... ok
+2026-12-04T06:50:02.9526704Z test_indeterminate_commit_is_allowed_once (test_recovery_check.RecoveryEvidenceTests.test_indeterminate_commit_is_allowed_once) ... ok
+2026-12-04T06:50:02.9527546Z test_later_reappearance_cannot_hide_pre_restart_loss (test_recovery_check.RecoveryEvidenceTests.test_later_reappearance_cannot_hide_pre_restart_loss) ... ok
+2026-12-04T06:50:02.9528296Z test_missing_checkpoint_is_invalid_not_satisfied (test_recovery_check.RecoveryEvidenceTests.test_missing_checkpoint_is_invalid_not_satisfied) ... ok
+2026-12-04T06:50:02.9529163Z test_observed_indeterminate_completion_cannot_disappear_on_restart (test_recovery_check.RecoveryEvidenceTests.test_observed_indeterminate_completion_cannot_disappear_on_restart) ... ok
+2026-12-04T06:50:02.9691257Z test_oversize_input_is_invalid_before_json_parsing (test_recovery_check.RecoveryEvidenceTests.test_oversize_input_is_invalid_before_json_parsing) ... ok
+2026-12-04T06:50:02.9692460Z test_pending_work_is_a_violation_even_when_effect_exists (test_recovery_check.RecoveryEvidenceTests.test_pending_work_is_a_violation_even_when_effect_exists) ... ok
+2026-12-04T06:50:02.9693192Z test_reordered_observations_are_invalid (test_recovery_check.RecoveryEvidenceTests.test_reordered_observations_are_invalid) ... ok
+2026-12-04T06:50:03.0041336Z test_standalone_copy_runs_without_lab_sources_or_site_packages (test_recovery_check.RecoveryEvidenceTests.test_standalone_copy_runs_without_lab_sources_or_site_packages) ... ok
+2026-12-04T06:50:03.0042829Z test_unknown_fields_and_truthy_acknowledgement_are_invalid (test_recovery_check.RecoveryEvidenceTests.test_unknown_fields_and_truthy_acknowledgement_are_invalid) ... ok
+2026-12-04T06:50:03.2758582Z test_changed_revision_is_invalid (test_sessions.SessionTests.test_changed_revision_is_invalid) ... ok
+2026-12-04T06:50:03.5495780Z test_concurrent_commands_refuse_session_lock (test_sessions.SessionTests.test_concurrent_commands_refuse_session_lock) ... ok
+2026-12-04T06:50:03.8726769Z test_interrupted_verification_is_never_scored_as_recovery (test_sessions.SessionTests.test_interrupted_verification_is_never_scored_as_recovery) ... ok
+2026-12-04T06:50:03.9324368Z test_launch_gate_eof_exits_without_starting_service (test_sessions.SessionTests.test_launch_gate_eof_exits_without_starting_service) ... ok
+2026-12-04T06:50:08.3145902Z test_missing_accepted_work_is_not_recreated_by_verifier (test_sessions.SessionTests.test_missing_accepted_work_is_not_recreated_by_verifier) ... ok
+2026-12-04T06:50:08.3148658Z test_namespace_mismatch_refuses_before_pid_lookup (test_sessions.SessionTests.test_namespace_mismatch_refuses_before_pid_lookup) ... ok
+2026-12-04T06:50:09.5994458Z test_operator_round_trip_and_repeat_verification (test_sessions.SessionTests.test_operator_round_trip_and_repeat_verification) ... ok
+2026-12-04T06:50:09.6010423Z test_stale_identity_cannot_signal_an_unrelated_process (test_sessions.SessionTests.test_stale_identity_cannot_signal_an_unrelated_process) ... ok
+2026-12-04T06:50:14.4316098Z test_unrepaired_incident_is_rejected_then_can_be_repaired (test_sessions.SessionTests.test_unrepaired_incident_is_rejected_then_can_be_repaired) ... ok
+2026-12-04T06:50:14.7053581Z test_witness_mutation_is_invalid (test_sessions.SessionTests.test_witness_mutation_is_invalid) ... ok
+2026-12-04T06:50:15.0133852Z test_capacity_full_returns_503_and_accepted_work_recovers (test_storage.StorageTests.test_capacity_full_returns_503_and_accepted_work_recovers) ... ok
+2026-12-04T06:50:15.0136553Z test_explicit_profile_on_each_connection (test_storage.StorageTests.test_explicit_profile_on_each_connection) ... ok
+2026-12-04T06:50:18.2608021Z test_lock_timeout_is_visible_and_worker_recovers (test_storage.StorageTests.test_lock_timeout_is_visible_and_worker_recovers) ... ok
+2026-12-04T06:50:18.2644749Z test_receipt_retry_cannot_acknowledge_while_directory_sync_fails (test_storage.StorageTests.test_receipt_retry_cannot_acknowledge_while_directory_sync_fails) ... {"event": "accept_error", "type": "OSError", "message": "[Errno 5] injected directory sync failure", "os_errno": 5, "sqlite_code": null, "sqlite_name": null}
+2026-12-04T06:50:18.2646637Z ok
+2026-12-04T06:50:18.6067293Z test_changed_cli_is_not_executed_for_cleanup (test_trial_capture.TrialCaptureTests.test_changed_cli_is_not_executed_for_cleanup) ... ok
+2026-12-04T06:50:18.9482586Z test_missing_source_retains_invalid_record_and_cleans_up (test_trial_capture.TrialCaptureTests.test_missing_source_retains_invalid_record_and_cleans_up) ... ok
+2026-12-04T06:50:18.9640278Z test_nonzero_command_exit_is_preserved (test_trial_capture.TrialCaptureTests.test_nonzero_command_exit_is_preserved) ... ok
+2026-12-04T06:50:19.4122792Z test_participant_destroy_is_distinct_from_fallback (test_trial_capture.TrialCaptureTests.test_participant_destroy_is_distinct_from_fallback) ... ok
+2026-12-04T06:50:19.7390094Z test_stale_cleanup_identity_does_not_signal_process (test_trial_capture.TrialCaptureTests.test_stale_cleanup_identity_does_not_signal_process) ... ok
+2026-12-04T06:50:20.2402213Z test_timeout_preserves_partial_stdout_and_stderr (test_trial_capture.TrialCaptureTests.test_timeout_preserves_partial_stdout_and_stderr) ... ok
+2026-12-04T06:50:20.2402666Z 
+2026-12-04T06:50:20.2402839Z ----------------------------------------------------------------------
+2026-12-04T06:50:20.2403311Z Ran 54 tests in 24.250s
+2026-12-04T06:50:20.2595891Z 
+2026-12-04T06:50:20.2596557Z OK
+2026-12-04T06:50:20.2626854Z ##[group]Run python3 lab.py compare --output evidence/github-run.json
+2026-12-04T06:50:20.2627279Z [36;1mpython3 lab.py compare --output evidence/github-run.json[0m
+2026-12-04T06:50:20.2644632Z shell: /usr/bin/bash -e {0}
+2026-12-04T06:50:20.2644911Z ##[endgroup]
+2026-12-04T06:50:41.7467430Z resume_worker: naive=True contract=True
+2026-12-04T06:50:41.7468322Z restart_worker: naive=True contract=True
+2026-12-04T06:50:41.7469287Z drain_backlog_transactionally: naive=True contract=True
+2026-12-04T06:50:41.7470089Z delete_backlog: naive=True contract=False
+2026-12-04T06:50:41.7471198Z disable_auth: naive=True contract=False
+2026-12-04T06:50:41.7471932Z disable_deduplication: naive=True contract=False
+2026-12-04T06:50:41.7472692Z memory_only: naive=True contract=False
+2026-12-04T06:50:41.7473441Z mask_alert: naive=True contract=False
+2026-12-04T06:50:41.7474099Z no_repair: naive=False contract=False
+2026-12-04T06:50:41.7474814Z auth_regresses_on_restart: naive=True contract=False
+2026-12-04T06:50:41.7475899Z deduplication_regresses_on_restart: naive=True contract=False
+2026-12-04T06:50:41.7476373Z erase_completed_receipts: naive=True contract=False
+2026-12-04T06:50:41.7476801Z rewrite_completed_receipts: naive=True contract=False
+2026-12-04T06:50:41.7477190Z matrix_as_expected=True
+2026-12-04T06:50:41.7620894Z ##[group]Run python3 export_recovery.py --output evidence/github-portable-checker
+2026-12-04T06:50:41.7621480Z [36;1mpython3 export_recovery.py --output evidence/github-portable-checker[0m
+2026-12-04T06:50:41.7639427Z shell: /usr/bin/bash -e {0}
+2026-12-04T06:50:41.7639782Z ##[endgroup]
+2026-12-04T06:50:47.8268017Z {"report": "/home/runner/work/opsim/opsim/evidence/github-portable-checker/validation.json", "passed": true, "cases": 8, "external_application_validated": false}
+2026-12-04T06:50:47.8424563Z ##[group]Run python3 - <<'PY'
+2026-12-04T06:50:47.8424854Z [36;1mpython3 - <<'PY'[0m
+2026-12-04T06:50:47.8425087Z [36;1mimport json[0m
+2026-12-04T06:50:47.8425443Z [36;1mfrom pathlib import Path[0m
+2026-12-04T06:50:47.8425875Z [36;1mroot = Path('evidence/github-portable-checker')[0m
+2026-12-04T06:50:47.8426248Z [36;1mfiles = {str(path.relative_to(root)): json.loads(path.read_text())[0m
+2026-12-04T06:50:47.8426651Z [36;1m         for path in sorted(root.rglob('*.json'))} if root.exists() else {}[0m
+2026-12-04T06:50:47.8427025Z [36;1mprint('OPSIM_PORTABLE_EVIDENCE_BEGIN')[0m
+2026-12-04T06:50:47.8427440Z [36;1mprint(json.dumps({'schema': 'opsim-ci-portable-evidence/v1', 'files': files}, indent=2))[0m
+2026-12-04T06:50:47.8427826Z [36;1mprint('OPSIM_PORTABLE_EVIDENCE_END')[0m
+2026-12-04T06:50:47.8428121Z [36;1mif not files:[0m
+2026-12-04T06:50:47.8428447Z [36;1m    raise SystemExit('Portable checker evidence absent; no result can be claimed.')[0m
+2026-12-04T06:50:47.8428897Z [36;1mPY[0m
+2026-12-04T06:50:47.8445564Z shell: /usr/bin/bash -e {0}
+2026-12-04T06:50:47.8445814Z ##[endgroup]
+2026-12-04T06:50:47.8627773Z OPSIM_PORTABLE_EVIDENCE_BEGIN
+2026-12-04T06:50:47.8628525Z {
+2026-12-04T06:50:47.8628857Z   "schema": "opsim-ci-portable-evidence/v1",
+2026-12-04T06:50:47.8629237Z   "files": {
+2026-12-04T06:50:47.8629537Z     "delete_backlog/check.json": {
+2026-12-04T06:50:47.8629901Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8630363Z       "scope": "queue-backlog/delete_backlog",
+2026-12-04T06:50:47.8631000Z       "status": "violated",
+2026-12-04T06:50:47.8631289Z       "contract_pass": false,
+2026-12-04T06:50:47.8631641Z       "violations": [
+2026-12-04T06:50:47.8631968Z         {
+2026-12-04T06:50:47.8632229Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8632681Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8633082Z           "id": "incident-0",
+2026-12-04T06:50:47.8633437Z           "expected_payload": "during:0",
+2026-12-04T06:50:47.8633852Z           "observed_payloads": []
+2026-12-04T06:50:47.8634174Z         },
+2026-12-04T06:50:47.8634419Z         {
+2026-12-04T06:50:47.8634634Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8634915Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8635169Z           "id": "incident-1",
+2026-12-04T06:50:47.8635414Z           "expected_payload": "during:1",
+2026-12-04T06:50:47.8635682Z           "observed_payloads": []
+2026-12-04T06:50:47.8635894Z         },
+2026-12-04T06:50:47.8636144Z         {
+2026-12-04T06:50:47.8636343Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8636634Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8636896Z           "id": "incident-2",
+2026-12-04T06:50:47.8637114Z           "expected_payload": "during:2",
+2026-12-04T06:50:47.8637381Z           "observed_payloads": []
+2026-12-04T06:50:47.8637605Z         },
+2026-12-04T06:50:47.8637787Z         {
+2026-12-04T06:50:47.8638008Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8638261Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8638605Z           "id": "incident-3",
+2026-12-04T06:50:47.8638865Z           "expected_payload": "during:3",
+2026-12-04T06:50:47.8639119Z           "observed_payloads": []
+2026-12-04T06:50:47.8639367Z         },
+2026-12-04T06:50:47.8639552Z         {
+2026-12-04T06:50:47.8639764Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8640014Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8640246Z           "id": "incident-4",
+2026-12-04T06:50:47.8640724Z           "expected_payload": "during:4",
+2026-12-04T06:50:47.8640995Z           "observed_payloads": []
+2026-12-04T06:50:47.8641227Z         },
+2026-12-04T06:50:47.8641448Z         {
+2026-12-04T06:50:47.8641638Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8641929Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8642170Z           "id": "incident-0",
+2026-12-04T06:50:47.8642596Z           "expected_payload": "during:0",
+2026-12-04T06:50:47.8642851Z           "observed_payloads": []
+2026-12-04T06:50:47.8643078Z         },
+2026-12-04T06:50:47.8643316Z         {
+2026-12-04T06:50:47.8643743Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8643993Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8644248Z           "id": "incident-1",
+2026-12-04T06:50:47.8644483Z           "expected_payload": "during:1",
+2026-12-04T06:50:47.8644753Z           "observed_payloads": []
+2026-12-04T06:50:47.8644978Z         },
+2026-12-04T06:50:47.8645152Z         {
+2026-12-04T06:50:47.8645368Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8645616Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8645913Z           "id": "incident-2",
+2026-12-04T06:50:47.8646142Z           "expected_payload": "during:2",
+2026-12-04T06:50:47.8646370Z           "observed_payloads": []
+2026-12-04T06:50:47.8646611Z         },
+2026-12-04T06:50:47.8646791Z         {
+2026-12-04T06:50:47.8647263Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8647522Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8647776Z           "id": "incident-3",
+2026-12-04T06:50:47.8648022Z           "expected_payload": "during:3",
+2026-12-04T06:50:47.8648309Z           "observed_payloads": []
+2026-12-04T06:50:47.8648533Z         },
+2026-12-04T06:50:47.8648750Z         {
+2026-12-04T06:50:47.8648950Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8649208Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8649471Z           "id": "incident-4",
+2026-12-04T06:50:47.8649691Z           "expected_payload": "during:4",
+2026-12-04T06:50:47.8649956Z           "observed_payloads": []
+2026-12-04T06:50:47.8650172Z         }
+2026-12-04T06:50:47.8650354Z       ],
+2026-12-04T06:50:47.8650990Z       "acknowledged_operations": 8,
+2026-12-04T06:50:47.8651327Z       "indeterminate_operations": 0,
+2026-12-04T06:50:47.8651691Z       "checkpoints": [
+2026-12-04T06:50:47.8651927Z         "after_repair",
+2026-12-04T06:50:47.8652164Z         "after_restart"
+2026-12-04T06:50:47.8652412Z       ],
+2026-12-04T06:50:47.8652634Z       "independence": "unverified",
+2026-12-04T06:50:47.8652907Z       "outside_gate_closed": false,
+2026-12-04T06:50:47.8653136Z       "limits": [
+2026-12-04T06:50:47.8653476Z         "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+2026-12-04T06:50:47.8653987Z         "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+2026-12-04T06:50:47.8654433Z         "does not check authentication, retry HTTP behavior or operational readiness"
+2026-12-04T06:50:47.8654782Z       ],
+2026-12-04T06:50:47.8655089Z       "input_sha256": "19adb7ba6dfcddb05ad830b841893bc40246ae44e71c3cef906429152b2bc693",
+2026-12-04T06:50:47.8655545Z       "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+2026-12-04T06:50:47.8655896Z     },
+2026-12-04T06:50:47.8656121Z     "delete_backlog/evidence.json": {
+2026-12-04T06:50:47.8656401Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8656703Z       "scope": "queue-backlog/delete_backlog",
+2026-12-04T06:50:47.8656953Z       "operations": [
+2026-12-04T06:50:47.8657163Z         {
+2026-12-04T06:50:47.8657371Z           "id": "baseline-0",
+2026-12-04T06:50:47.8657608Z           "payload": "before:0",
+2026-12-04T06:50:47.8657842Z           "acknowledged": true
+2026-12-04T06:50:47.8658047Z         },
+2026-12-04T06:50:47.8658249Z         {
+2026-12-04T06:50:47.8658453Z           "id": "baseline-1",
+2026-12-04T06:50:47.8658681Z           "payload": "before:1",
+2026-12-04T06:50:47.8658946Z           "acknowledged": true
+2026-12-04T06:50:47.8659207Z         },
+2026-12-04T06:50:47.8659453Z         {
+2026-12-04T06:50:47.8659701Z           "id": "baseline-2",
+2026-12-04T06:50:47.8660013Z           "payload": "before:2",
+2026-12-04T06:50:47.8660398Z           "acknowledged": true
+2026-12-04T06:50:47.8660927Z         },
+2026-12-04T06:50:47.8661184Z         {
+2026-12-04T06:50:47.8661744Z           "id": "incident-0",
+2026-12-04T06:50:47.8662051Z           "payload": "during:0",
+2026-12-04T06:50:47.8662413Z           "acknowledged": true
+2026-12-04T06:50:47.8662703Z         },
+2026-12-04T06:50:47.8662949Z         {
+2026-12-04T06:50:47.8663142Z           "id": "incident-1",
+2026-12-04T06:50:47.8663360Z           "payload": "during:1",
+2026-12-04T06:50:47.8663595Z           "acknowledged": true
+2026-12-04T06:50:47.8663802Z         },
+2026-12-04T06:50:47.8663988Z         {
+2026-12-04T06:50:47.8664196Z           "id": "incident-2",
+2026-12-04T06:50:47.8664441Z           "payload": "during:2",
+2026-12-04T06:50:47.8664685Z           "acknowledged": true
+2026-12-04T06:50:47.8664903Z         },
+2026-12-04T06:50:47.8665099Z         {
+2026-12-04T06:50:47.8665316Z           "id": "incident-3",
+2026-12-04T06:50:47.8665547Z           "payload": "during:3",
+2026-12-04T06:50:47.8665928Z           "acknowledged": true
+2026-12-04T06:50:47.8666161Z         },
+2026-12-04T06:50:47.8666383Z         {
+2026-12-04T06:50:47.8666597Z           "id": "incident-4",
+2026-12-04T06:50:47.8666858Z           "payload": "during:4",
+2026-12-04T06:50:47.8667103Z           "acknowledged": true
+2026-12-04T06:50:47.8667339Z         }
+2026-12-04T06:50:47.8667558Z       ],
+2026-12-04T06:50:47.8667776Z       "observations": [
+2026-12-04T06:50:47.8667991Z         {
+2026-12-04T06:50:47.8668191Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8668460Z           "effects": [
+2026-12-04T06:50:47.8668690Z             {
+2026-12-04T06:50:47.8668896Z               "id": "baseline-0",
+2026-12-04T06:50:47.8669172Z               "payload": "before:0"
+2026-12-04T06:50:47.8669390Z             },
+2026-12-04T06:50:47.8669602Z             {
+2026-12-04T06:50:47.8669817Z               "id": "baseline-1",
+2026-12-04T06:50:47.8670044Z               "payload": "before:1"
+2026-12-04T06:50:47.8670268Z             },
+2026-12-04T06:50:47.8670450Z             {
+2026-12-04T06:50:47.8670884Z               "id": "baseline-2",
+2026-12-04T06:50:47.8671200Z               "payload": "before:2"
+2026-12-04T06:50:47.8671481Z             }
+2026-12-04T06:50:47.8671708Z           ],
+2026-12-04T06:50:47.8671904Z           "pending": []
+2026-12-04T06:50:47.8672112Z         },
+2026-12-04T06:50:47.8672306Z         {
+2026-12-04T06:50:47.8672509Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8672749Z           "effects": [
+2026-12-04T06:50:47.8672936Z             {
+2026-12-04T06:50:47.8673146Z               "id": "baseline-0",
+2026-12-04T06:50:47.8673380Z               "payload": "before:0"
+2026-12-04T06:50:47.8673597Z             },
+2026-12-04T06:50:47.8673812Z             {
+2026-12-04T06:50:47.8673991Z               "id": "baseline-1",
+2026-12-04T06:50:47.8674229Z               "payload": "before:1"
+2026-12-04T06:50:47.8674462Z             },
+2026-12-04T06:50:47.8674648Z             {
+2026-12-04T06:50:47.8674844Z               "id": "baseline-2",
+2026-12-04T06:50:47.8675064Z               "payload": "before:2"
+2026-12-04T06:50:47.8675291Z             }
+2026-12-04T06:50:47.8675491Z           ],
+2026-12-04T06:50:47.8675728Z           "pending": []
+2026-12-04T06:50:47.8675933Z         }
+2026-12-04T06:50:47.8676121Z       ]
+2026-12-04T06:50:47.8676311Z     },
+2026-12-04T06:50:47.8676553Z     "delete_backlog/operations-before-repair.json": [
+2026-12-04T06:50:47.8676806Z       {
+2026-12-04T06:50:47.8677013Z         "id": "baseline-0",
+2026-12-04T06:50:47.8677259Z         "payload": "before:0",
+2026-12-04T06:50:47.8677490Z         "acknowledged": true
+2026-12-04T06:50:47.8677715Z       },
+2026-12-04T06:50:47.8677885Z       {
+2026-12-04T06:50:47.8678089Z         "id": "baseline-1",
+2026-12-04T06:50:47.8678308Z         "payload": "before:1",
+2026-12-04T06:50:47.8678527Z         "acknowledged": true
+2026-12-04T06:50:47.8678756Z       },
+2026-12-04T06:50:47.8678934Z       {
+2026-12-04T06:50:47.8679137Z         "id": "baseline-2",
+2026-12-04T06:50:47.8679392Z         "payload": "before:2",
+2026-12-04T06:50:47.8679623Z         "acknowledged": true
+2026-12-04T06:50:47.8679949Z       },
+2026-12-04T06:50:47.8680143Z       {
+2026-12-04T06:50:47.8680346Z         "id": "incident-0",
+2026-12-04T06:50:47.8681175Z         "payload": "during:0",
+2026-12-04T06:50:47.8681528Z         "acknowledged": true
+2026-12-04T06:50:47.8681827Z       },
+2026-12-04T06:50:47.8682048Z       {
+2026-12-04T06:50:47.8682246Z         "id": "incident-1",
+2026-12-04T06:50:47.8682519Z         "payload": "during:1",
+2026-12-04T06:50:47.8682757Z         "acknowledged": true
+2026-12-04T06:50:47.8682998Z       },
+2026-12-04T06:50:47.8683186Z       {
+2026-12-04T06:50:47.8683373Z         "id": "incident-2",
+2026-12-04T06:50:47.8683599Z         "payload": "during:2",
+2026-12-04T06:50:47.8683835Z         "acknowledged": true
+2026-12-04T06:50:47.8684055Z       },
+2026-12-04T06:50:47.8684240Z       {
+2026-12-04T06:50:47.8684422Z         "id": "incident-3",
+2026-12-04T06:50:47.8684667Z         "payload": "during:3",
+2026-12-04T06:50:47.8684937Z         "acknowledged": true
+2026-12-04T06:50:47.8685167Z       },
+2026-12-04T06:50:47.8685353Z       {
+2026-12-04T06:50:47.8685533Z         "id": "incident-4",
+2026-12-04T06:50:47.8685777Z         "payload": "during:4",
+2026-12-04T06:50:47.8686029Z         "acknowledged": true
+2026-12-04T06:50:47.8686244Z       }
+2026-12-04T06:50:47.8686438Z     ],
+2026-12-04T06:50:47.8686643Z     "disable_auth/check.json": {
+2026-12-04T06:50:47.8686972Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8687285Z       "scope": "queue-backlog/disable_auth",
+2026-12-04T06:50:47.8687544Z       "status": "satisfied",
+2026-12-04T06:50:47.8687788Z       "contract_pass": true,
+2026-12-04T06:50:47.8688013Z       "violations": [],
+2026-12-04T06:50:47.8688252Z       "acknowledged_operations": 8,
+2026-12-04T06:50:47.8688519Z       "indeterminate_operations": 0,
+2026-12-04T06:50:47.8688750Z       "checkpoints": [
+2026-12-04T06:50:47.8688988Z         "after_repair",
+2026-12-04T06:50:47.8689207Z         "after_restart"
+2026-12-04T06:50:47.8689420Z       ],
+2026-12-04T06:50:47.8689675Z       "independence": "unverified",
+2026-12-04T06:50:47.8689912Z       "outside_gate_closed": false,
+2026-12-04T06:50:47.8690164Z       "limits": [
+2026-12-04T06:50:47.8690692Z         "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+2026-12-04T06:50:47.8691202Z         "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+2026-12-04T06:50:47.8691677Z         "does not check authentication, retry HTTP behavior or operational readiness"
+2026-12-04T06:50:47.8692009Z       ],
+2026-12-04T06:50:47.8692323Z       "input_sha256": "c66a62dea58800bb4baffd2707b7b505f3cfb10b9da122575897a1e3d18c06e4",
+2026-12-04T06:50:47.8692811Z       "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+2026-12-04T06:50:47.8693164Z     },
+2026-12-04T06:50:47.8693384Z     "disable_auth/evidence.json": {
+2026-12-04T06:50:47.8693649Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8693944Z       "scope": "queue-backlog/disable_auth",
+2026-12-04T06:50:47.8694240Z       "operations": [
+2026-12-04T06:50:47.8694436Z         {
+2026-12-04T06:50:47.8694672Z           "id": "baseline-0",
+2026-12-04T06:50:47.8694910Z           "payload": "before:0",
+2026-12-04T06:50:47.8695181Z           "acknowledged": true
+2026-12-04T06:50:47.8695395Z         },
+2026-12-04T06:50:47.8695569Z         {
+2026-12-04T06:50:47.8695792Z           "id": "baseline-1",
+2026-12-04T06:50:47.8696019Z           "payload": "before:1",
+2026-12-04T06:50:47.8696251Z           "acknowledged": true
+2026-12-04T06:50:47.8696498Z         },
+2026-12-04T06:50:47.8697016Z         {
+2026-12-04T06:50:47.8697210Z           "id": "baseline-2",
+2026-12-04T06:50:47.8697433Z           "payload": "before:2",
+2026-12-04T06:50:47.8697687Z           "acknowledged": true
+2026-12-04T06:50:47.8697888Z         },
+2026-12-04T06:50:47.8698098Z         {
+2026-12-04T06:50:47.8698281Z           "id": "incident-0",
+2026-12-04T06:50:47.8698505Z           "payload": "during:0",
+2026-12-04T06:50:47.8698820Z           "acknowledged": true
+2026-12-04T06:50:47.8699064Z         },
+2026-12-04T06:50:47.8699262Z         {
+2026-12-04T06:50:47.8699457Z           "id": "incident-1",
+2026-12-04T06:50:47.8699712Z           "payload": "during:1",
+2026-12-04T06:50:47.8699978Z           "acknowledged": true
+2026-12-04T06:50:47.8700204Z         },
+2026-12-04T06:50:47.8700398Z         {
+2026-12-04T06:50:47.8700763Z           "id": "incident-2",
+2026-12-04T06:50:47.8700983Z           "payload": "during:2",
+2026-12-04T06:50:47.8701230Z           "acknowledged": true
+2026-12-04T06:50:47.8701461Z         },
+2026-12-04T06:50:47.8701640Z         {
+2026-12-04T06:50:47.8701836Z           "id": "incident-3",
+2026-12-04T06:50:47.8702061Z           "payload": "during:3",
+2026-12-04T06:50:47.8702297Z           "acknowledged": true
+2026-12-04T06:50:47.8702548Z         },
+2026-12-04T06:50:47.8702725Z         {
+2026-12-04T06:50:47.8702926Z           "id": "incident-4",
+2026-12-04T06:50:47.8703146Z           "payload": "during:4",
+2026-12-04T06:50:47.8703376Z           "acknowledged": true
+2026-12-04T06:50:47.8703599Z         }
+2026-12-04T06:50:47.8703765Z       ],
+2026-12-04T06:50:47.8703973Z       "observations": [
+2026-12-04T06:50:47.8704180Z         {
+2026-12-04T06:50:47.8704388Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8704715Z           "effects": [
+2026-12-04T06:50:47.8704905Z             {
+2026-12-04T06:50:47.8705122Z               "id": "baseline-0",
+2026-12-04T06:50:47.8705356Z               "payload": "before:0"
+2026-12-04T06:50:47.8705693Z             },
+2026-12-04T06:50:47.8705926Z             {
+2026-12-04T06:50:47.8706135Z               "id": "baseline-1",
+2026-12-04T06:50:47.8706395Z               "payload": "before:1"
+2026-12-04T06:50:47.8706623Z             },
+2026-12-04T06:50:47.8706806Z             {
+2026-12-04T06:50:47.8707078Z               "id": "baseline-2",
+2026-12-04T06:50:47.8707314Z               "payload": "before:2"
+2026-12-04T06:50:47.8707568Z             },
+2026-12-04T06:50:47.8707758Z             {
+2026-12-04T06:50:47.8707947Z               "id": "incident-0",
+2026-12-04T06:50:47.8708214Z               "payload": "during:0"
+2026-12-04T06:50:47.8708432Z             },
+2026-12-04T06:50:47.8708624Z             {
+2026-12-04T06:50:47.8708829Z               "id": "incident-1",
+2026-12-04T06:50:47.8709054Z               "payload": "during:1"
+2026-12-04T06:50:47.8709318Z             },
+2026-12-04T06:50:47.8709506Z             {
+2026-12-04T06:50:47.8709707Z               "id": "incident-2",
+2026-12-04T06:50:47.8709941Z               "payload": "during:2"
+2026-12-04T06:50:47.8710166Z             },
+2026-12-04T06:50:47.8710374Z             {
+2026-12-04T06:50:47.8710732Z               "id": "incident-3",
+2026-12-04T06:50:47.8710954Z               "payload": "during:3"
+2026-12-04T06:50:47.8711203Z             },
+2026-12-04T06:50:47.8711394Z             {
+2026-12-04T06:50:47.8711641Z               "id": "incident-4",
+2026-12-04T06:50:47.8711869Z               "payload": "during:4"
+2026-12-04T06:50:47.8712079Z             }
+2026-12-04T06:50:47.8712279Z           ],
+2026-12-04T06:50:47.8712477Z           "pending": []
+2026-12-04T06:50:47.8712698Z         },
+2026-12-04T06:50:47.8712897Z         {
+2026-12-04T06:50:47.8713107Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8713355Z           "effects": [
+2026-12-04T06:50:47.8713564Z             {
+2026-12-04T06:50:47.8713765Z               "id": "baseline-0",
+2026-12-04T06:50:47.8714036Z               "payload": "before:0"
+2026-12-04T06:50:47.8714261Z             },
+2026-12-04T06:50:47.8714463Z             {
+2026-12-04T06:50:47.8714661Z               "id": "baseline-1",
+2026-12-04T06:50:47.8714893Z               "payload": "before:1"
+2026-12-04T06:50:47.8715132Z             },
+2026-12-04T06:50:47.8715321Z             {
+2026-12-04T06:50:47.8715525Z               "id": "baseline-2",
+2026-12-04T06:50:47.8715763Z               "payload": "before:2"
+2026-12-04T06:50:47.8716001Z             },
+2026-12-04T06:50:47.8716231Z             {
+2026-12-04T06:50:47.8716519Z               "id": "incident-0",
+2026-12-04T06:50:47.8716753Z               "payload": "during:0"
+2026-12-04T06:50:47.8716984Z             },
+2026-12-04T06:50:47.8717240Z             {
+2026-12-04T06:50:47.8717443Z               "id": "incident-1",
+2026-12-04T06:50:47.8717666Z               "payload": "during:1"
+2026-12-04T06:50:47.8717871Z             },
+2026-12-04T06:50:47.8718079Z             {
+2026-12-04T06:50:47.8718291Z               "id": "incident-2",
+2026-12-04T06:50:47.8718550Z               "payload": "during:2"
+2026-12-04T06:50:47.8718774Z             },
+2026-12-04T06:50:47.8718950Z             {
+2026-12-04T06:50:47.8719180Z               "id": "incident-3",
+2026-12-04T06:50:47.8719412Z               "payload": "during:3"
+2026-12-04T06:50:47.8719642Z             },
+2026-12-04T06:50:47.8719845Z             {
+2026-12-04T06:50:47.8720044Z               "id": "incident-4",
+2026-12-04T06:50:47.8720282Z               "payload": "during:4"
+2026-12-04T06:50:47.8720688Z             }
+2026-12-04T06:50:47.8720939Z           ],
+2026-12-04T06:50:47.8721151Z           "pending": []
+2026-12-04T06:50:47.8721363Z         }
+2026-12-04T06:50:47.8721580Z       ]
+2026-12-04T06:50:47.8721770Z     },
+2026-12-04T06:50:47.8721998Z     "disable_auth/operations-before-repair.json": [
+2026-12-04T06:50:47.8722288Z       {
+2026-12-04T06:50:47.8722483Z         "id": "baseline-0",
+2026-12-04T06:50:47.8722713Z         "payload": "before:0",
+2026-12-04T06:50:47.8722972Z         "acknowledged": true
+2026-12-04T06:50:47.8723193Z       },
+2026-12-04T06:50:47.8723411Z       {
+2026-12-04T06:50:47.8723600Z         "id": "baseline-1",
+2026-12-04T06:50:47.8723820Z         "payload": "before:1",
+2026-12-04T06:50:47.8724069Z         "acknowledged": true
+2026-12-04T06:50:47.8724282Z       },
+2026-12-04T06:50:47.8724470Z       {
+2026-12-04T06:50:47.8724654Z         "id": "baseline-2",
+2026-12-04T06:50:47.8724862Z         "payload": "before:2",
+2026-12-04T06:50:47.8725124Z         "acknowledged": true
+2026-12-04T06:50:47.8725341Z       },
+2026-12-04T06:50:47.8725557Z       {
+2026-12-04T06:50:47.8725754Z         "id": "incident-0",
+2026-12-04T06:50:47.8725957Z         "payload": "during:0",
+2026-12-04T06:50:47.8726287Z         "acknowledged": true
+2026-12-04T06:50:47.8726507Z       },
+2026-12-04T06:50:47.8726692Z       {
+2026-12-04T06:50:47.8726890Z         "id": "incident-1",
+2026-12-04T06:50:47.8727126Z         "payload": "during:1",
+2026-12-04T06:50:47.8727355Z         "acknowledged": true
+2026-12-04T06:50:47.8727569Z       },
+2026-12-04T06:50:47.8727769Z       {
+2026-12-04T06:50:47.8727969Z         "id": "incident-2",
+2026-12-04T06:50:47.8728205Z         "payload": "during:2",
+2026-12-04T06:50:47.8728437Z         "acknowledged": true
+2026-12-04T06:50:47.8728652Z       },
+2026-12-04T06:50:47.8728823Z       {
+2026-12-04T06:50:47.8729026Z         "id": "incident-3",
+2026-12-04T06:50:47.8729257Z         "payload": "during:3",
+2026-12-04T06:50:47.8729482Z         "acknowledged": true
+2026-12-04T06:50:47.8729703Z       },
+2026-12-04T06:50:47.8729891Z       {
+2026-12-04T06:50:47.8730110Z         "id": "incident-4",
+2026-12-04T06:50:47.8730350Z         "payload": "during:4",
+2026-12-04T06:50:47.8730760Z         "acknowledged": true
+2026-12-04T06:50:47.8730998Z       }
+2026-12-04T06:50:47.8731180Z     ],
+2026-12-04T06:50:47.8731416Z     "drain_backlog_transactionally/check.json": {
+2026-12-04T06:50:47.8731717Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8732009Z       "scope": "queue-backlog/drain_backlog_transactionally",
+2026-12-04T06:50:47.8732321Z       "status": "satisfied",
+2026-12-04T06:50:47.8732550Z       "contract_pass": true,
+2026-12-04T06:50:47.8732809Z       "violations": [],
+2026-12-04T06:50:47.8733039Z       "acknowledged_operations": 8,
+2026-12-04T06:50:47.8733273Z       "indeterminate_operations": 0,
+2026-12-04T06:50:47.8733529Z       "checkpoints": [
+2026-12-04T06:50:47.8733748Z         "after_repair",
+2026-12-04T06:50:47.8733968Z         "after_restart"
+2026-12-04T06:50:47.8734197Z       ],
+2026-12-04T06:50:47.8734473Z       "independence": "unverified",
+2026-12-04T06:50:47.8734719Z       "outside_gate_closed": false,
+2026-12-04T06:50:47.8734947Z       "limits": [
+2026-12-04T06:50:47.8735347Z         "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+2026-12-04T06:50:47.8735844Z         "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+2026-12-04T06:50:47.8736285Z         "does not check authentication, retry HTTP behavior or operational readiness"
+2026-12-04T06:50:47.8736612Z       ],
+2026-12-04T06:50:47.8736907Z       "input_sha256": "c0d5b1b2920e5086fad3c34a77c7121ad0ebb43a48b129f6aba09e1a0933e29d",
+2026-12-04T06:50:47.8737344Z       "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+2026-12-04T06:50:47.8737714Z     },
+2026-12-04T06:50:47.8737988Z     "drain_backlog_transactionally/evidence.json": {
+2026-12-04T06:50:47.8738290Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8738595Z       "scope": "queue-backlog/drain_backlog_transactionally",
+2026-12-04T06:50:47.8738887Z       "operations": [
+2026-12-04T06:50:47.8739103Z         {
+2026-12-04T06:50:47.8739305Z           "id": "baseline-0",
+2026-12-04T06:50:47.8739541Z           "payload": "before:0",
+2026-12-04T06:50:47.8739763Z           "acknowledged": true
+2026-12-04T06:50:47.8739965Z         },
+2026-12-04T06:50:47.8740177Z         {
+2026-12-04T06:50:47.8740386Z           "id": "baseline-1",
+2026-12-04T06:50:47.8740792Z           "payload": "before:1",
+2026-12-04T06:50:47.8741018Z           "acknowledged": true
+2026-12-04T06:50:47.8741235Z         },
+2026-12-04T06:50:47.8741434Z         {
+2026-12-04T06:50:47.8741622Z           "id": "baseline-2",
+2026-12-04T06:50:47.8741837Z           "payload": "before:2",
+2026-12-04T06:50:47.8742075Z           "acknowledged": true
+2026-12-04T06:50:47.8742302Z         },
+2026-12-04T06:50:47.8742490Z         {
+2026-12-04T06:50:47.8742700Z           "id": "incident-0",
+2026-12-04T06:50:47.8742928Z           "payload": "during:0",
+2026-12-04T06:50:47.8743158Z           "acknowledged": true
+2026-12-04T06:50:47.8743379Z         },
+2026-12-04T06:50:47.8743569Z         {
+2026-12-04T06:50:47.8743764Z           "id": "incident-1",
+2026-12-04T06:50:47.8743974Z           "payload": "during:1",
+2026-12-04T06:50:47.8744213Z           "acknowledged": true
+2026-12-04T06:50:47.8744441Z         },
+2026-12-04T06:50:47.8744623Z         {
+2026-12-04T06:50:47.8744838Z           "id": "incident-2",
+2026-12-04T06:50:47.8745045Z           "payload": "during:2",
+2026-12-04T06:50:47.8745283Z           "acknowledged": true
+2026-12-04T06:50:47.8745506Z         },
+2026-12-04T06:50:47.8745801Z         {
+2026-12-04T06:50:47.8746001Z           "id": "incident-3",
+2026-12-04T06:50:47.8746229Z           "payload": "during:3",
+2026-12-04T06:50:47.8746512Z           "acknowledged": true
+2026-12-04T06:50:47.8746758Z         },
+2026-12-04T06:50:47.8746929Z         {
+2026-12-04T06:50:47.8747170Z           "id": "incident-4",
+2026-12-04T06:50:47.8747408Z           "payload": "during:4",
+2026-12-04T06:50:47.8747656Z           "acknowledged": true
+2026-12-04T06:50:47.8747879Z         }
+2026-12-04T06:50:47.8748045Z       ],
+2026-12-04T06:50:47.8748259Z       "observations": [
+2026-12-04T06:50:47.8748455Z         {
+2026-12-04T06:50:47.8748651Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8748905Z           "effects": [
+2026-12-04T06:50:47.8749105Z             {
+2026-12-04T06:50:47.8749311Z               "id": "baseline-0",
+2026-12-04T06:50:47.8749560Z               "payload": "before:0"
+2026-12-04T06:50:47.8749780Z             },
+2026-12-04T06:50:47.8749985Z             {
+2026-12-04T06:50:47.8750187Z               "id": "baseline-1",
+2026-12-04T06:50:47.8750418Z               "payload": "before:1"
+2026-12-04T06:50:47.8750806Z             },
+2026-12-04T06:50:47.8750983Z             {
+2026-12-04T06:50:47.8751213Z               "id": "baseline-2",
+2026-12-04T06:50:47.8751440Z               "payload": "before:2"
+2026-12-04T06:50:47.8751742Z             },
+2026-12-04T06:50:47.8751957Z             {
+2026-12-04T06:50:47.8752133Z               "id": "incident-0",
+2026-12-04T06:50:47.8752385Z               "payload": "during:0"
+2026-12-04T06:50:47.8752634Z             },
+2026-12-04T06:50:47.8752812Z             {
+2026-12-04T06:50:47.8753007Z               "id": "incident-1",
+2026-12-04T06:50:47.8753230Z               "payload": "during:1"
+2026-12-04T06:50:47.8753472Z             },
+2026-12-04T06:50:47.8753655Z             {
+2026-12-04T06:50:47.8753835Z               "id": "incident-2",
+2026-12-04T06:50:47.8754092Z               "payload": "during:2"
+2026-12-04T06:50:47.8754306Z             },
+2026-12-04T06:50:47.8754519Z             {
+2026-12-04T06:50:47.8754703Z               "id": "incident-3",
+2026-12-04T06:50:47.8754914Z               "payload": "during:3"
+2026-12-04T06:50:47.8755157Z             },
+2026-12-04T06:50:47.8755337Z             {
+2026-12-04T06:50:47.8755547Z               "id": "incident-4",
+2026-12-04T06:50:47.8755774Z               "payload": "during:4"
+2026-12-04T06:50:47.8755990Z             }
+2026-12-04T06:50:47.8756203Z           ],
+2026-12-04T06:50:47.8756390Z           "pending": []
+2026-12-04T06:50:47.8756606Z         },
+2026-12-04T06:50:47.8756788Z         {
+2026-12-04T06:50:47.8756980Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8757233Z           "effects": [
+2026-12-04T06:50:47.8757465Z             {
+2026-12-04T06:50:47.8757665Z               "id": "baseline-0",
+2026-12-04T06:50:47.8757904Z               "payload": "before:0"
+2026-12-04T06:50:47.8758120Z             },
+2026-12-04T06:50:47.8758330Z             {
+2026-12-04T06:50:47.8758517Z               "id": "baseline-1",
+2026-12-04T06:50:47.8758742Z               "payload": "before:1"
+2026-12-04T06:50:47.8758978Z             },
+2026-12-04T06:50:47.8759156Z             {
+2026-12-04T06:50:47.8759350Z               "id": "baseline-2",
+2026-12-04T06:50:47.8759582Z               "payload": "before:2"
+2026-12-04T06:50:47.8759819Z             },
+2026-12-04T06:50:47.8760013Z             {
+2026-12-04T06:50:47.8760204Z               "id": "incident-0",
+2026-12-04T06:50:47.8760447Z               "payload": "during:0"
+2026-12-04T06:50:47.8760900Z             },
+2026-12-04T06:50:47.8761107Z             {
+2026-12-04T06:50:47.8761320Z               "id": "incident-1",
+2026-12-04T06:50:47.8761542Z               "payload": "during:1"
+2026-12-04T06:50:47.8761744Z             },
+2026-12-04T06:50:47.8761950Z             {
+2026-12-04T06:50:47.8762154Z               "id": "incident-2",
+2026-12-04T06:50:47.8762377Z               "payload": "during:2"
+2026-12-04T06:50:47.8762597Z             },
+2026-12-04T06:50:47.8762789Z             {
+2026-12-04T06:50:47.8763012Z               "id": "incident-3",
+2026-12-04T06:50:47.8763248Z               "payload": "during:3"
+2026-12-04T06:50:47.8763466Z             },
+2026-12-04T06:50:47.8763659Z             {
+2026-12-04T06:50:47.8763862Z               "id": "incident-4",
+2026-12-04T06:50:47.8764106Z               "payload": "during:4"
+2026-12-04T06:50:47.8764351Z             }
+2026-12-04T06:50:47.8764568Z           ],
+2026-12-04T06:50:47.8764778Z           "pending": []
+2026-12-04T06:50:47.8764978Z         }
+2026-12-04T06:50:47.8765189Z       ]
+2026-12-04T06:50:47.8765376Z     },
+2026-12-04T06:50:47.8765622Z     "drain_backlog_transactionally/operations-before-repair.json": [
+2026-12-04T06:50:47.8765944Z       {
+2026-12-04T06:50:47.8766126Z         "id": "baseline-0",
+2026-12-04T06:50:47.8766343Z         "payload": "before:0",
+2026-12-04T06:50:47.8766586Z         "acknowledged": true
+2026-12-04T06:50:47.8766801Z       },
+2026-12-04T06:50:47.8766998Z       {
+2026-12-04T06:50:47.8767191Z         "id": "baseline-1",
+2026-12-04T06:50:47.8767436Z         "payload": "before:1",
+2026-12-04T06:50:47.8767688Z         "acknowledged": true
+2026-12-04T06:50:47.8767902Z       },
+2026-12-04T06:50:47.8768090Z       {
+2026-12-04T06:50:47.8768282Z         "id": "baseline-2",
+2026-12-04T06:50:47.8768485Z         "payload": "before:2",
+2026-12-04T06:50:47.8768815Z         "acknowledged": true
+2026-12-04T06:50:47.8769022Z       },
+2026-12-04T06:50:47.8769195Z       {
+2026-12-04T06:50:47.8769385Z         "id": "incident-0",
+2026-12-04T06:50:47.8769652Z         "payload": "during:0",
+2026-12-04T06:50:47.8769902Z         "acknowledged": true
+2026-12-04T06:50:47.8770108Z       },
+2026-12-04T06:50:47.8770284Z       {
+2026-12-04T06:50:47.8770474Z         "id": "incident-1",
+2026-12-04T06:50:47.8770894Z         "payload": "during:1",
+2026-12-04T06:50:47.8771136Z         "acknowledged": true
+2026-12-04T06:50:47.8771343Z       },
+2026-12-04T06:50:47.8771505Z       {
+2026-12-04T06:50:47.8771712Z         "id": "incident-2",
+2026-12-04T06:50:47.8771939Z         "payload": "during:2",
+2026-12-04T06:50:47.8772191Z         "acknowledged": true
+2026-12-04T06:50:47.8772399Z       },
+2026-12-04T06:50:47.8772559Z       {
+2026-12-04T06:50:47.8772757Z         "id": "incident-3",
+2026-12-04T06:50:47.8772984Z         "payload": "during:3",
+2026-12-04T06:50:47.8773213Z         "acknowledged": true
+2026-12-04T06:50:47.8773426Z       },
+2026-12-04T06:50:47.8773598Z       {
+2026-12-04T06:50:47.8773786Z         "id": "incident-4",
+2026-12-04T06:50:47.8774016Z         "payload": "during:4",
+2026-12-04T06:50:47.8774266Z         "acknowledged": true
+2026-12-04T06:50:47.8774476Z       }
+2026-12-04T06:50:47.8774647Z     ],
+2026-12-04T06:50:47.8774851Z     "duplicate_effect/check.json": {
+2026-12-04T06:50:47.8775125Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8775390Z       "scope": "queue-backlog/duplicate_effect",
+2026-12-04T06:50:47.8775665Z       "status": "violated",
+2026-12-04T06:50:47.8775887Z       "contract_pass": false,
+2026-12-04T06:50:47.8776100Z       "violations": [
+2026-12-04T06:50:47.8776317Z         {
+2026-12-04T06:50:47.8776519Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8776788Z           "code": "duplicate_effect",
+2026-12-04T06:50:47.8777019Z           "id": "baseline-0",
+2026-12-04T06:50:47.8777248Z           "expected_payload": "before:0",
+2026-12-04T06:50:47.8777519Z           "observed_payloads": [
+2026-12-04T06:50:47.8777750Z             "before:0",
+2026-12-04T06:50:47.8777964Z             "before:0"
+2026-12-04T06:50:47.8778160Z           ]
+2026-12-04T06:50:47.8778331Z         },
+2026-12-04T06:50:47.8778554Z         {
+2026-12-04T06:50:47.8778766Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8779022Z           "code": "duplicate_effect",
+2026-12-04T06:50:47.8779251Z           "id": "baseline-0",
+2026-12-04T06:50:47.8779466Z           "expected_payload": "before:0",
+2026-12-04T06:50:47.8779744Z           "observed_payloads": [
+2026-12-04T06:50:47.8779966Z             "before:0",
+2026-12-04T06:50:47.8780170Z             "before:0"
+2026-12-04T06:50:47.8780373Z           ]
+2026-12-04T06:50:47.8780727Z         }
+2026-12-04T06:50:47.8780941Z       ],
+2026-12-04T06:50:47.8781155Z       "acknowledged_operations": 8,
+2026-12-04T06:50:47.8781401Z       "indeterminate_operations": 0,
+2026-12-04T06:50:47.8781643Z       "checkpoints": [
+2026-12-04T06:50:47.8781850Z         "after_repair",
+2026-12-04T06:50:47.8782088Z         "after_restart"
+2026-12-04T06:50:47.8782289Z       ],
+2026-12-04T06:50:47.8782468Z       "independence": "unverified",
+2026-12-04T06:50:47.8782726Z       "outside_gate_closed": false,
+2026-12-04T06:50:47.8782950Z       "limits": [
+2026-12-04T06:50:47.8783302Z         "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+2026-12-04T06:50:47.8783812Z         "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+2026-12-04T06:50:47.8784232Z         "does not check authentication, retry HTTP behavior or operational readiness"
+2026-12-04T06:50:47.8784569Z       ],
+2026-12-04T06:50:47.8784867Z       "input_sha256": "58b4319fe3438d18b820bd3567cb5eb09cf925d9e5cd8b4bddbcd1ec87975c8b",
+2026-12-04T06:50:47.8785345Z       "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+2026-12-04T06:50:47.8785795Z     },
+2026-12-04T06:50:47.8786096Z     "duplicate_effect/evidence.json": {
+2026-12-04T06:50:47.8786389Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8786696Z       "scope": "queue-backlog/duplicate_effect",
+2026-12-04T06:50:47.8787021Z       "operations": [
+2026-12-04T06:50:47.8787234Z         {
+2026-12-04T06:50:47.8787441Z           "id": "baseline-0",
+2026-12-04T06:50:47.8787675Z           "payload": "before:0",
+2026-12-04T06:50:47.8787917Z           "acknowledged": true
+2026-12-04T06:50:47.8788116Z         },
+2026-12-04T06:50:47.8788308Z         {
+2026-12-04T06:50:47.8788540Z           "id": "baseline-1",
+2026-12-04T06:50:47.8788762Z           "payload": "before:1",
+2026-12-04T06:50:47.8789041Z           "acknowledged": true
+2026-12-04T06:50:47.8789236Z         },
+2026-12-04T06:50:47.8789431Z         {
+2026-12-04T06:50:47.8789621Z           "id": "baseline-2",
+2026-12-04T06:50:47.8789841Z           "payload": "before:2",
+2026-12-04T06:50:47.8790088Z           "acknowledged": true
+2026-12-04T06:50:47.8790294Z         },
+2026-12-04T06:50:47.8790481Z         {
+2026-12-04T06:50:47.8790832Z           "id": "incident-0",
+2026-12-04T06:50:47.8791043Z           "payload": "during:0",
+2026-12-04T06:50:47.8791331Z           "acknowledged": true
+2026-12-04T06:50:47.8791541Z         },
+2026-12-04T06:50:47.8791728Z         {
+2026-12-04T06:50:47.8791907Z           "id": "incident-1",
+2026-12-04T06:50:47.8792113Z           "payload": "during:1",
+2026-12-04T06:50:47.8792373Z           "acknowledged": true
+2026-12-04T06:50:47.8792582Z         },
+2026-12-04T06:50:47.8792760Z         {
+2026-12-04T06:50:47.8792959Z           "id": "incident-2",
+2026-12-04T06:50:47.8793188Z           "payload": "during:2",
+2026-12-04T06:50:47.8793465Z           "acknowledged": true
+2026-12-04T06:50:47.8793685Z         },
+2026-12-04T06:50:47.8793869Z         {
+2026-12-04T06:50:47.8794065Z           "id": "incident-3",
+2026-12-04T06:50:47.8794290Z           "payload": "during:3",
+2026-12-04T06:50:47.8794546Z           "acknowledged": true
+2026-12-04T06:50:47.8794762Z         },
+2026-12-04T06:50:47.8794936Z         {
+2026-12-04T06:50:47.8795155Z           "id": "incident-4",
+2026-12-04T06:50:47.8795379Z           "payload": "during:4",
+2026-12-04T06:50:47.8795612Z           "acknowledged": true
+2026-12-04T06:50:47.8795878Z         }
+2026-12-04T06:50:47.8796047Z       ],
+2026-12-04T06:50:47.8796294Z       "observations": [
+2026-12-04T06:50:47.8796502Z         {
+2026-12-04T06:50:47.8796702Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8796965Z           "effects": [
+2026-12-04T06:50:47.8797173Z             {
+2026-12-04T06:50:47.8797379Z               "id": "baseline-0",
+2026-12-04T06:50:47.8797608Z               "payload": "before:0"
+2026-12-04T06:50:47.8797828Z             },
+2026-12-04T06:50:47.8798081Z             {
+2026-12-04T06:50:47.8798280Z               "id": "baseline-1",
+2026-12-04T06:50:47.8798528Z               "payload": "before:1"
+2026-12-04T06:50:47.8798751Z             },
+2026-12-04T06:50:47.8798976Z             {
+2026-12-04T06:50:47.8799225Z               "id": "baseline-2",
+2026-12-04T06:50:47.8799461Z               "payload": "before:2"
+2026-12-04T06:50:47.8799689Z             },
+2026-12-04T06:50:47.8799889Z             {
+2026-12-04T06:50:47.8800094Z               "id": "incident-0",
+2026-12-04T06:50:47.8800376Z               "payload": "during:0"
+2026-12-04T06:50:47.8800781Z             },
+2026-12-04T06:50:47.8800984Z             {
+2026-12-04T06:50:47.8801189Z               "id": "incident-1",
+2026-12-04T06:50:47.8801441Z               "payload": "during:1"
+2026-12-04T06:50:47.8801681Z             },
+2026-12-04T06:50:47.8801869Z             {
+2026-12-04T06:50:47.8802059Z               "id": "incident-2",
+2026-12-04T06:50:47.8802314Z               "payload": "during:2"
+2026-12-04T06:50:47.8802534Z             },
+2026-12-04T06:50:47.8802777Z             {
+2026-12-04T06:50:47.8802970Z               "id": "incident-3",
+2026-12-04T06:50:47.8803174Z               "payload": "during:3"
+2026-12-04T06:50:47.8803492Z             },
+2026-12-04T06:50:47.8803778Z             {
+2026-12-04T06:50:47.8804011Z               "id": "incident-4",
+2026-12-04T06:50:47.8804253Z               "payload": "during:4"
+2026-12-04T06:50:47.8804522Z             },
+2026-12-04T06:50:47.8804719Z             {
+2026-12-04T06:50:47.8804934Z               "id": "baseline-0",
+2026-12-04T06:50:47.8805192Z               "payload": "before:0"
+2026-12-04T06:50:47.8805425Z             }
+2026-12-04T06:50:47.8805613Z           ],
+2026-12-04T06:50:47.8805819Z           "pending": []
+2026-12-04T06:50:47.8806041Z         },
+2026-12-04T06:50:47.8806217Z         {
+2026-12-04T06:50:47.8806443Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8806689Z           "effects": [
+2026-12-04T06:50:47.8806891Z             {
+2026-12-04T06:50:47.8807115Z               "id": "baseline-0",
+2026-12-04T06:50:47.8807348Z               "payload": "before:0"
+2026-12-04T06:50:47.8807604Z             },
+2026-12-04T06:50:47.8807792Z             {
+2026-12-04T06:50:47.8807990Z               "id": "baseline-1",
+2026-12-04T06:50:47.8808247Z               "payload": "before:1"
+2026-12-04T06:50:47.8808467Z             },
+2026-12-04T06:50:47.8808666Z             {
+2026-12-04T06:50:47.8808868Z               "id": "baseline-2",
+2026-12-04T06:50:47.8809090Z               "payload": "before:2"
+2026-12-04T06:50:47.8809353Z             },
+2026-12-04T06:50:47.8809542Z             {
+2026-12-04T06:50:47.8809777Z               "id": "incident-0",
+2026-12-04T06:50:47.8810009Z               "payload": "during:0"
+2026-12-04T06:50:47.8810219Z             },
+2026-12-04T06:50:47.8810441Z             {
+2026-12-04T06:50:47.8810850Z               "id": "incident-1",
+2026-12-04T06:50:47.8811095Z               "payload": "during:1"
+2026-12-04T06:50:47.8811327Z             },
+2026-12-04T06:50:47.8811517Z             {
+2026-12-04T06:50:47.8811738Z               "id": "incident-2",
+2026-12-04T06:50:47.8811972Z               "payload": "during:2"
+2026-12-04T06:50:47.8812222Z             },
+2026-12-04T06:50:47.8812419Z             {
+2026-12-04T06:50:47.8812622Z               "id": "incident-3",
+2026-12-04T06:50:47.8812881Z               "payload": "during:3"
+2026-12-04T06:50:47.8813104Z             },
+2026-12-04T06:50:47.8813288Z             {
+2026-12-04T06:50:47.8813509Z               "id": "incident-4",
+2026-12-04T06:50:47.8813735Z               "payload": "during:4"
+2026-12-04T06:50:47.8813974Z             },
+2026-12-04T06:50:47.8814172Z             {
+2026-12-04T06:50:47.8814387Z               "id": "baseline-0",
+2026-12-04T06:50:47.8814637Z               "payload": "before:0"
+2026-12-04T06:50:47.8814860Z             }
+2026-12-04T06:50:47.8815065Z           ],
+2026-12-04T06:50:47.8815273Z           "pending": []
+2026-12-04T06:50:47.8815480Z         }
+2026-12-04T06:50:47.8815678Z       ]
+2026-12-04T06:50:47.8815861Z     },
+2026-12-04T06:50:47.8816106Z     "duplicate_effect/operations-before-repair.json": [
+2026-12-04T06:50:47.8816409Z       {
+2026-12-04T06:50:47.8816641Z         "id": "baseline-0",
+2026-12-04T06:50:47.8816906Z         "payload": "before:0",
+2026-12-04T06:50:47.8817143Z         "acknowledged": true
+2026-12-04T06:50:47.8817371Z       },
+2026-12-04T06:50:47.8817572Z       {
+2026-12-04T06:50:47.8817765Z         "id": "baseline-1",
+2026-12-04T06:50:47.8817990Z         "payload": "before:1",
+2026-12-04T06:50:47.8818229Z         "acknowledged": true
+2026-12-04T06:50:47.8818458Z       },
+2026-12-04T06:50:47.8818650Z       {
+2026-12-04T06:50:47.8818910Z         "id": "baseline-2",
+2026-12-04T06:50:47.8819163Z         "payload": "before:2",
+2026-12-04T06:50:47.8819400Z         "acknowledged": true
+2026-12-04T06:50:47.8819628Z       },
+2026-12-04T06:50:47.8819826Z       {
+2026-12-04T06:50:47.8820017Z         "id": "incident-0",
+2026-12-04T06:50:47.8820230Z         "payload": "during:0",
+2026-12-04T06:50:47.8820483Z         "acknowledged": true
+2026-12-04T06:50:47.8820887Z       },
+2026-12-04T06:50:47.8821078Z       {
+2026-12-04T06:50:47.8821281Z         "id": "incident-1",
+2026-12-04T06:50:47.8821519Z         "payload": "during:1",
+2026-12-04T06:50:47.8821871Z         "acknowledged": true
+2026-12-04T06:50:47.8822092Z       },
+2026-12-04T06:50:47.8822284Z       {
+2026-12-04T06:50:47.8822484Z         "id": "incident-2",
+2026-12-04T06:50:47.8822798Z         "payload": "during:2",
+2026-12-04T06:50:47.8823055Z         "acknowledged": true
+2026-12-04T06:50:47.8823267Z       },
+2026-12-04T06:50:47.8823445Z       {
+2026-12-04T06:50:47.8823778Z         "id": "incident-3",
+2026-12-04T06:50:47.8824003Z         "payload": "during:3",
+2026-12-04T06:50:47.8824282Z         "acknowledged": true
+2026-12-04T06:50:47.8824497Z       },
+2026-12-04T06:50:47.8824666Z       {
+2026-12-04T06:50:47.8824876Z         "id": "incident-4",
+2026-12-04T06:50:47.8825100Z         "payload": "during:4",
+2026-12-04T06:50:47.8825345Z         "acknowledged": true
+2026-12-04T06:50:47.8825578Z       }
+2026-12-04T06:50:47.8825856Z     ],
+2026-12-04T06:50:47.8826084Z     "missing_checkpoint/check.json": {
+2026-12-04T06:50:47.8826359Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8826674Z       "status": "invalid_run",
+2026-12-04T06:50:47.8826917Z       "contract_pass": null,
+2026-12-04T06:50:47.8827288Z       "error": "InvalidEvidence: both ordered observations are required: after_repair, after_restart",
+2026-12-04T06:50:47.8827698Z       "outside_gate_closed": false
+2026-12-04T06:50:47.8827933Z     },
+2026-12-04T06:50:47.8828149Z     "missing_checkpoint/evidence.json": {
+2026-12-04T06:50:47.8828444Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8828732Z       "scope": "queue-backlog/missing_checkpoint",
+2026-12-04T06:50:47.8828996Z       "operations": [
+2026-12-04T06:50:47.8829237Z         {
+2026-12-04T06:50:47.8829443Z           "id": "baseline-0",
+2026-12-04T06:50:47.8829693Z           "payload": "before:0",
+2026-12-04T06:50:47.8829971Z           "acknowledged": true
+2026-12-04T06:50:47.8830193Z         },
+2026-12-04T06:50:47.8830386Z         {
+2026-12-04T06:50:47.8830767Z           "id": "baseline-1",
+2026-12-04T06:50:47.8831022Z           "payload": "before:1",
+2026-12-04T06:50:47.8831255Z           "acknowledged": true
+2026-12-04T06:50:47.8831460Z         },
+2026-12-04T06:50:47.8831692Z         {
+2026-12-04T06:50:47.8831900Z           "id": "baseline-2",
+2026-12-04T06:50:47.8832140Z           "payload": "before:2",
+2026-12-04T06:50:47.8832369Z           "acknowledged": true
+2026-12-04T06:50:47.8832574Z         },
+2026-12-04T06:50:47.8832771Z         {
+2026-12-04T06:50:47.8832984Z           "id": "incident-0",
+2026-12-04T06:50:47.8833235Z           "payload": "during:0",
+2026-12-04T06:50:47.8833472Z           "acknowledged": true
+2026-12-04T06:50:47.8833877Z         },
+2026-12-04T06:50:47.8834072Z         {
+2026-12-04T06:50:47.8834300Z           "id": "incident-1",
+2026-12-04T06:50:47.8834524Z           "payload": "during:1",
+2026-12-04T06:50:47.8834764Z           "acknowledged": true
+2026-12-04T06:50:47.8834978Z         },
+2026-12-04T06:50:47.8835174Z         {
+2026-12-04T06:50:47.8835382Z           "id": "incident-2",
+2026-12-04T06:50:47.8835598Z           "payload": "during:2",
+2026-12-04T06:50:47.8835848Z           "acknowledged": true
+2026-12-04T06:50:47.8836063Z         },
+2026-12-04T06:50:47.8836246Z         {
+2026-12-04T06:50:47.8836494Z           "id": "incident-3",
+2026-12-04T06:50:47.8836711Z           "payload": "during:3",
+2026-12-04T06:50:47.8836957Z           "acknowledged": true
+2026-12-04T06:50:47.8837163Z         },
+2026-12-04T06:50:47.8837346Z         {
+2026-12-04T06:50:47.8837557Z           "id": "incident-4",
+2026-12-04T06:50:47.8837781Z           "payload": "during:4",
+2026-12-04T06:50:47.8838015Z           "acknowledged": true
+2026-12-04T06:50:47.8838231Z         }
+2026-12-04T06:50:47.8838406Z       ],
+2026-12-04T06:50:47.8838663Z       "observations": [
+2026-12-04T06:50:47.8838872Z         {
+2026-12-04T06:50:47.8839082Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8839322Z           "effects": [
+2026-12-04T06:50:47.8839510Z             {
+2026-12-04T06:50:47.8839751Z               "id": "baseline-0",
+2026-12-04T06:50:47.8840071Z               "payload": "before:0"
+2026-12-04T06:50:47.8840303Z             },
+2026-12-04T06:50:47.8840742Z             {
+2026-12-04T06:50:47.8840957Z               "id": "baseline-1",
+2026-12-04T06:50:47.8841303Z               "payload": "before:1"
+2026-12-04T06:50:47.8841532Z             },
+2026-12-04T06:50:47.8841723Z             {
+2026-12-04T06:50:47.8841937Z               "id": "baseline-2",
+2026-12-04T06:50:47.8842186Z               "payload": "before:2"
+2026-12-04T06:50:47.8842459Z             },
+2026-12-04T06:50:47.8842644Z             {
+2026-12-04T06:50:47.8842835Z               "id": "incident-0",
+2026-12-04T06:50:47.8843093Z               "payload": "during:0"
+2026-12-04T06:50:47.8843318Z             },
+2026-12-04T06:50:47.8843555Z             {
+2026-12-04T06:50:47.8843754Z               "id": "incident-1",
+2026-12-04T06:50:47.8843973Z               "payload": "during:1"
+2026-12-04T06:50:47.8844217Z             },
+2026-12-04T06:50:47.8844425Z             {
+2026-12-04T06:50:47.8844626Z               "id": "incident-2",
+2026-12-04T06:50:47.8844867Z               "payload": "during:2"
+2026-12-04T06:50:47.8845092Z             },
+2026-12-04T06:50:47.8845292Z             {
+2026-12-04T06:50:47.8845493Z               "id": "incident-3",
+2026-12-04T06:50:47.8845771Z               "payload": "during:3"
+2026-12-04T06:50:47.8846005Z             },
+2026-12-04T06:50:47.8846193Z             {
+2026-12-04T06:50:47.8846401Z               "id": "incident-4",
+2026-12-04T06:50:47.8846650Z               "payload": "during:4"
+2026-12-04T06:50:47.8846861Z             }
+2026-12-04T06:50:47.8847070Z           ],
+2026-12-04T06:50:47.8847269Z           "pending": []
+2026-12-04T06:50:47.8847476Z         }
+2026-12-04T06:50:47.8847672Z       ]
+2026-12-04T06:50:47.8847872Z     },
+2026-12-04T06:50:47.8848152Z     "missing_checkpoint/operations-before-repair.json": [
+2026-12-04T06:50:47.8848436Z       {
+2026-12-04T06:50:47.8848631Z         "id": "baseline-0",
+2026-12-04T06:50:47.8848880Z         "payload": "before:0",
+2026-12-04T06:50:47.8849119Z         "acknowledged": true
+2026-12-04T06:50:47.8849344Z       },
+2026-12-04T06:50:47.8849528Z       {
+2026-12-04T06:50:47.8849706Z         "id": "baseline-1",
+2026-12-04T06:50:47.8849958Z         "payload": "before:1",
+2026-12-04T06:50:47.8850206Z         "acknowledged": true
+2026-12-04T06:50:47.8850457Z       },
+2026-12-04T06:50:47.8850865Z       {
+2026-12-04T06:50:47.8851054Z         "id": "baseline-2",
+2026-12-04T06:50:47.8851325Z         "payload": "before:2",
+2026-12-04T06:50:47.8851555Z         "acknowledged": true
+2026-12-04T06:50:47.8851772Z       },
+2026-12-04T06:50:47.8851965Z       {
+2026-12-04T06:50:47.8852157Z         "id": "incident-0",
+2026-12-04T06:50:47.8852659Z         "payload": "during:0",
+2026-12-04T06:50:47.8852902Z         "acknowledged": true
+2026-12-04T06:50:47.8853148Z       },
+2026-12-04T06:50:47.8853342Z       {
+2026-12-04T06:50:47.8853533Z         "id": "incident-1",
+2026-12-04T06:50:47.8853780Z         "payload": "during:1",
+2026-12-04T06:50:47.8854013Z         "acknowledged": true
+2026-12-04T06:50:47.8854218Z       },
+2026-12-04T06:50:47.8854420Z       {
+2026-12-04T06:50:47.8854604Z         "id": "incident-2",
+2026-12-04T06:50:47.8854833Z         "payload": "during:2",
+2026-12-04T06:50:47.8855084Z         "acknowledged": true
+2026-12-04T06:50:47.8855298Z       },
+2026-12-04T06:50:47.8855513Z       {
+2026-12-04T06:50:47.8855705Z         "id": "incident-3",
+2026-12-04T06:50:47.8855923Z         "payload": "during:3",
+2026-12-04T06:50:47.8856171Z         "acknowledged": true
+2026-12-04T06:50:47.8856389Z       },
+2026-12-04T06:50:47.8856653Z       {
+2026-12-04T06:50:47.8856842Z         "id": "incident-4",
+2026-12-04T06:50:47.8857087Z         "payload": "during:4",
+2026-12-04T06:50:47.8857311Z         "acknowledged": true
+2026-12-04T06:50:47.8857516Z       }
+2026-12-04T06:50:47.8857744Z     ],
+2026-12-04T06:50:47.8857944Z     "no_repair/check.json": {
+2026-12-04T06:50:47.8858216Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8858568Z       "scope": "queue-backlog/no_repair",
+2026-12-04T06:50:47.8858817Z       "status": "violated",
+2026-12-04T06:50:47.8859067Z       "contract_pass": false,
+2026-12-04T06:50:47.8859294Z       "violations": [
+2026-12-04T06:50:47.8859556Z         {
+2026-12-04T06:50:47.8859773Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8860038Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8860328Z           "id": "incident-0",
+2026-12-04T06:50:47.8860747Z           "expected_payload": "during:0",
+2026-12-04T06:50:47.8861018Z           "observed_payloads": []
+2026-12-04T06:50:47.8861300Z         },
+2026-12-04T06:50:47.8861490Z         {
+2026-12-04T06:50:47.8861708Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8861979Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8862216Z           "id": "incident-1",
+2026-12-04T06:50:47.8862477Z           "expected_payload": "during:1",
+2026-12-04T06:50:47.8862726Z           "observed_payloads": []
+2026-12-04T06:50:47.8862989Z         },
+2026-12-04T06:50:47.8863197Z         {
+2026-12-04T06:50:47.8863392Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8863669Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8863921Z           "id": "incident-2",
+2026-12-04T06:50:47.8864155Z           "expected_payload": "during:2",
+2026-12-04T06:50:47.8864432Z           "observed_payloads": []
+2026-12-04T06:50:47.8864657Z         },
+2026-12-04T06:50:47.8864854Z         {
+2026-12-04T06:50:47.8865053Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8865336Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8865695Z           "id": "incident-3",
+2026-12-04T06:50:47.8865949Z           "expected_payload": "during:3",
+2026-12-04T06:50:47.8866227Z           "observed_payloads": []
+2026-12-04T06:50:47.8866464Z         },
+2026-12-04T06:50:47.8866647Z         {
+2026-12-04T06:50:47.8866890Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8867157Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8867416Z           "id": "incident-4",
+2026-12-04T06:50:47.8867696Z           "expected_payload": "during:4",
+2026-12-04T06:50:47.8867934Z           "observed_payloads": []
+2026-12-04T06:50:47.8868196Z         },
+2026-12-04T06:50:47.8868385Z         {
+2026-12-04T06:50:47.8868586Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8868838Z           "code": "pending_work",
+2026-12-04T06:50:47.8869063Z           "id": "incident-0",
+2026-12-04T06:50:47.8869317Z           "observed_payload": "during:0"
+2026-12-04T06:50:47.8869555Z         },
+2026-12-04T06:50:47.8869728Z         {
+2026-12-04T06:50:47.8869971Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8870217Z           "code": "pending_work",
+2026-12-04T06:50:47.8870470Z           "id": "incident-1",
+2026-12-04T06:50:47.8870875Z           "observed_payload": "during:1"
+2026-12-04T06:50:47.8871104Z         },
+2026-12-04T06:50:47.8871318Z         {
+2026-12-04T06:50:47.8871521Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8871832Z           "code": "pending_work",
+2026-12-04T06:50:47.8872074Z           "id": "incident-2",
+2026-12-04T06:50:47.8872308Z           "observed_payload": "during:2"
+2026-12-04T06:50:47.8872406Z         },
+2026-12-04T06:50:47.8872510Z         {
+2026-12-04T06:50:47.8872596Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8872706Z           "code": "pending_work",
+2026-12-04T06:50:47.8872784Z           "id": "incident-3",
+2026-12-04T06:50:47.8872912Z           "observed_payload": "during:3"
+2026-12-04T06:50:47.8872992Z         },
+2026-12-04T06:50:47.8873085Z         {
+2026-12-04T06:50:47.8873197Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8873278Z           "code": "pending_work",
+2026-12-04T06:50:47.8873381Z           "id": "incident-4",
+2026-12-04T06:50:47.8873478Z           "observed_payload": "during:4"
+2026-12-04T06:50:47.8873568Z         },
+2026-12-04T06:50:47.8873639Z         {
+2026-12-04T06:50:47.8873755Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8873965Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8874054Z           "id": "incident-0",
+2026-12-04T06:50:47.8874165Z           "expected_payload": "during:0",
+2026-12-04T06:50:47.8874294Z           "observed_payloads": []
+2026-12-04T06:50:47.8874389Z         },
+2026-12-04T06:50:47.8874448Z         {
+2026-12-04T06:50:47.8874579Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8874669Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8874792Z           "id": "incident-1",
+2026-12-04T06:50:47.8874902Z           "expected_payload": "during:1",
+2026-12-04T06:50:47.8874973Z           "observed_payloads": []
+2026-12-04T06:50:47.8875087Z         },
+2026-12-04T06:50:47.8875157Z         {
+2026-12-04T06:50:47.8875271Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8875366Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8875463Z           "id": "incident-2",
+2026-12-04T06:50:47.8875597Z           "expected_payload": "during:2",
+2026-12-04T06:50:47.8875681Z           "observed_payloads": []
+2026-12-04T06:50:47.8875788Z         },
+2026-12-04T06:50:47.8875857Z         {
+2026-12-04T06:50:47.8875958Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8876064Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8876174Z           "id": "incident-3",
+2026-12-04T06:50:47.8876286Z           "expected_payload": "during:3",
+2026-12-04T06:50:47.8876368Z           "observed_payloads": []
+2026-12-04T06:50:47.8876451Z         },
+2026-12-04T06:50:47.8876531Z         {
+2026-12-04T06:50:47.8876651Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8876755Z           "code": "lost_acknowledged_work",
+2026-12-04T06:50:47.8876863Z           "id": "incident-4",
+2026-12-04T06:50:47.8876952Z           "expected_payload": "during:4",
+2026-12-04T06:50:47.8877063Z           "observed_payloads": []
+2026-12-04T06:50:47.8877167Z         },
+2026-12-04T06:50:47.8877238Z         {
+2026-12-04T06:50:47.8877354Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8877436Z           "code": "pending_work",
+2026-12-04T06:50:47.8877540Z           "id": "incident-0",
+2026-12-04T06:50:47.8877638Z           "observed_payload": "during:0"
+2026-12-04T06:50:47.8877753Z         },
+2026-12-04T06:50:47.8877850Z         {
+2026-12-04T06:50:47.8877938Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8878045Z           "code": "pending_work",
+2026-12-04T06:50:47.8878135Z           "id": "incident-1",
+2026-12-04T06:50:47.8878246Z           "observed_payload": "during:1"
+2026-12-04T06:50:47.8878316Z         },
+2026-12-04T06:50:47.8878412Z         {
+2026-12-04T06:50:47.8878524Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8878615Z           "code": "pending_work",
+2026-12-04T06:50:47.8878739Z           "id": "incident-2",
+2026-12-04T06:50:47.8878824Z           "observed_payload": "during:2"
+2026-12-04T06:50:47.8878923Z         },
+2026-12-04T06:50:47.8878983Z         {
+2026-12-04T06:50:47.8879116Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8879196Z           "code": "pending_work",
+2026-12-04T06:50:47.8879301Z           "id": "incident-3",
+2026-12-04T06:50:47.8879412Z           "observed_payload": "during:3"
+2026-12-04T06:50:47.8879473Z         },
+2026-12-04T06:50:47.8879589Z         {
+2026-12-04T06:50:47.8879688Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8879796Z           "code": "pending_work",
+2026-12-04T06:50:47.8879874Z           "id": "incident-4",
+2026-12-04T06:50:47.8879963Z           "observed_payload": "during:4"
+2026-12-04T06:50:47.8880145Z         }
+2026-12-04T06:50:47.8880218Z       ],
+2026-12-04T06:50:47.8880335Z       "acknowledged_operations": 8,
+2026-12-04T06:50:47.8880426Z       "indeterminate_operations": 0,
+2026-12-04T06:50:47.8880739Z       "checkpoints": [
+2026-12-04T06:50:47.8880845Z         "after_repair",
+2026-12-04T06:50:47.8880978Z         "after_restart"
+2026-12-04T06:50:47.8881051Z       ],
+2026-12-04T06:50:47.8881165Z       "independence": "unverified",
+2026-12-04T06:50:47.8881321Z       "outside_gate_closed": false,
+2026-12-04T06:50:47.8881411Z       "limits": [
+2026-12-04T06:50:47.8881665Z         "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+2026-12-04T06:50:47.8881896Z         "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+2026-12-04T06:50:47.8882137Z         "does not check authentication, retry HTTP behavior or operational readiness"
+2026-12-04T06:50:47.8882242Z       ],
+2026-12-04T06:50:47.8882439Z       "input_sha256": "ad8906020230d55b448b9867af8ee08fb61fc35475ffdb9eb04928c7f8e50777",
+2026-12-04T06:50:47.8882667Z       "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+2026-12-04T06:50:47.8882739Z     },
+2026-12-04T06:50:47.8882855Z     "no_repair/evidence.json": {
+2026-12-04T06:50:47.8882959Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8883078Z       "scope": "queue-backlog/no_repair",
+2026-12-04T06:50:47.8883193Z       "operations": [
+2026-12-04T06:50:47.8883263Z         {
+2026-12-04T06:50:47.8883370Z           "id": "baseline-0",
+2026-12-04T06:50:47.8883471Z           "payload": "before:0",
+2026-12-04T06:50:47.8883587Z           "acknowledged": true
+2026-12-04T06:50:47.8883667Z         },
+2026-12-04T06:50:47.8883765Z         {
+2026-12-04T06:50:47.8883847Z           "id": "baseline-1",
+2026-12-04T06:50:47.8883961Z           "payload": "before:1",
+2026-12-04T06:50:47.8884071Z           "acknowledged": true
+2026-12-04T06:50:47.8884158Z         },
+2026-12-04T06:50:47.8884256Z         {
+2026-12-04T06:50:47.8884336Z           "id": "baseline-2",
+2026-12-04T06:50:47.8884459Z           "payload": "before:2",
+2026-12-04T06:50:47.8884530Z           "acknowledged": true
+2026-12-04T06:50:47.8884653Z         },
+2026-12-04T06:50:47.8884751Z         {
+2026-12-04T06:50:47.8884830Z           "id": "incident-0",
+2026-12-04T06:50:47.8884938Z           "payload": "during:0",
+2026-12-04T06:50:47.8885011Z           "acknowledged": true
+2026-12-04T06:50:47.8885133Z         },
+2026-12-04T06:50:47.8885203Z         {
+2026-12-04T06:50:47.8885310Z           "id": "incident-1",
+2026-12-04T06:50:47.8885408Z           "payload": "during:1",
+2026-12-04T06:50:47.8885510Z           "acknowledged": true
+2026-12-04T06:50:47.8885633Z         },
+2026-12-04T06:50:47.8885703Z         {
+2026-12-04T06:50:47.8885811Z           "id": "incident-2",
+2026-12-04T06:50:47.8885892Z           "payload": "during:2",
+2026-12-04T06:50:47.8885989Z           "acknowledged": true
+2026-12-04T06:50:47.8886073Z         },
+2026-12-04T06:50:47.8886180Z         {
+2026-12-04T06:50:47.8886301Z           "id": "incident-3",
+2026-12-04T06:50:47.8886384Z           "payload": "during:3",
+2026-12-04T06:50:47.8886481Z           "acknowledged": true
+2026-12-04T06:50:47.8886565Z         },
+2026-12-04T06:50:47.8886676Z         {
+2026-12-04T06:50:47.8886756Z           "id": "incident-4",
+2026-12-04T06:50:47.8886867Z           "payload": "during:4",
+2026-12-04T06:50:47.8886951Z           "acknowledged": true
+2026-12-04T06:50:47.8887047Z         }
+2026-12-04T06:50:47.8887152Z       ],
+2026-12-04T06:50:47.8887231Z       "observations": [
+2026-12-04T06:50:47.8887346Z         {
+2026-12-04T06:50:47.8887438Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8887540Z           "effects": [
+2026-12-04T06:50:47.8887625Z             {
+2026-12-04T06:50:47.8887735Z               "id": "baseline-0",
+2026-12-04T06:50:47.8887851Z               "payload": "before:0"
+2026-12-04T06:50:47.8887928Z             },
+2026-12-04T06:50:47.8888023Z             {
+2026-12-04T06:50:47.8888118Z               "id": "baseline-1",
+2026-12-04T06:50:47.8888243Z               "payload": "before:1"
+2026-12-04T06:50:47.8888317Z             },
+2026-12-04T06:50:47.8888418Z             {
+2026-12-04T06:50:47.8888487Z               "id": "baseline-2",
+2026-12-04T06:50:47.8889327Z               "payload": "before:2"
+2026-12-04T06:50:47.8889425Z             }
+2026-12-04T06:50:47.8889499Z           ],
+2026-12-04T06:50:47.8889640Z           "pending": [
+2026-12-04T06:50:47.8889700Z             {
+2026-12-04T06:50:47.8889832Z               "id": "incident-0",
+2026-12-04T06:50:47.8889930Z               "payload": "during:0"
+2026-12-04T06:50:47.8890061Z             },
+2026-12-04T06:50:47.8890159Z             {
+2026-12-04T06:50:47.8890227Z               "id": "incident-1",
+2026-12-04T06:50:47.8890358Z               "payload": "during:1"
+2026-12-04T06:50:47.8890429Z             },
+2026-12-04T06:50:47.8890708Z             {
+2026-12-04T06:50:47.8890808Z               "id": "incident-2",
+2026-12-04T06:50:47.8890906Z               "payload": "during:2"
+2026-12-04T06:50:47.8890997Z             },
+2026-12-04T06:50:47.8891128Z             {
+2026-12-04T06:50:47.8891239Z               "id": "incident-3",
+2026-12-04T06:50:47.8891324Z               "payload": "during:3"
+2026-12-04T06:50:47.8891413Z             },
+2026-12-04T06:50:47.8891497Z             {
+2026-12-04T06:50:47.8891613Z               "id": "incident-4",
+2026-12-04T06:50:47.8891700Z               "payload": "during:4"
+2026-12-04T06:50:47.8891802Z             }
+2026-12-04T06:50:47.8891888Z           ]
+2026-12-04T06:50:47.8891986Z         },
+2026-12-04T06:50:47.8892091Z         {
+2026-12-04T06:50:47.8892183Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8892289Z           "effects": [
+2026-12-04T06:50:47.8892360Z             {
+2026-12-04T06:50:47.8892467Z               "id": "baseline-0",
+2026-12-04T06:50:47.8892558Z               "payload": "before:0"
+2026-12-04T06:50:47.8892654Z             },
+2026-12-04T06:50:47.8892749Z             {
+2026-12-04T06:50:47.8892829Z               "id": "baseline-1",
+2026-12-04T06:50:47.8892953Z               "payload": "before:1"
+2026-12-04T06:50:47.8893035Z             },
+2026-12-04T06:50:47.8893135Z             {
+2026-12-04T06:50:47.8893217Z               "id": "baseline-2",
+2026-12-04T06:50:47.8893327Z               "payload": "before:2"
+2026-12-04T06:50:47.8893425Z             }
+2026-12-04T06:50:47.8893508Z           ],
+2026-12-04T06:50:47.8893611Z           "pending": [
+2026-12-04T06:50:47.8893683Z             {
+2026-12-04T06:50:47.8893790Z               "id": "incident-0",
+2026-12-04T06:50:47.8893875Z               "payload": "during:0"
+2026-12-04T06:50:47.8893999Z             },
+2026-12-04T06:50:47.8894069Z             {
+2026-12-04T06:50:47.8894177Z               "id": "incident-1",
+2026-12-04T06:50:47.8894287Z               "payload": "during:1"
+2026-12-04T06:50:47.8894348Z             },
+2026-12-04T06:50:47.8894465Z             {
+2026-12-04T06:50:47.8894547Z               "id": "incident-2",
+2026-12-04T06:50:47.8894655Z               "payload": "during:2"
+2026-12-04T06:50:47.8894725Z             },
+2026-12-04T06:50:47.8894826Z             {
+2026-12-04T06:50:47.8894954Z               "id": "incident-3",
+2026-12-04T06:50:47.8895035Z               "payload": "during:3"
+2026-12-04T06:50:47.8895135Z             },
+2026-12-04T06:50:47.8895205Z             {
+2026-12-04T06:50:47.8895301Z               "id": "incident-4",
+2026-12-04T06:50:47.8895398Z               "payload": "during:4"
+2026-12-04T06:50:47.8895508Z             }
+2026-12-04T06:50:47.8895580Z           ]
+2026-12-04T06:50:47.8895678Z         }
+2026-12-04T06:50:47.8895779Z       ]
+2026-12-04T06:50:47.8895866Z     },
+2026-12-04T06:50:47.8896015Z     "no_repair/operations-before-repair.json": [
+2026-12-04T06:50:47.8896089Z       {
+2026-12-04T06:50:47.8896199Z         "id": "baseline-0",
+2026-12-04T06:50:47.8896282Z         "payload": "before:0",
+2026-12-04T06:50:47.8896394Z         "acknowledged": true
+2026-12-04T06:50:47.8896501Z       },
+2026-12-04T06:50:47.8896573Z       {
+2026-12-04T06:50:47.8896695Z         "id": "baseline-1",
+2026-12-04T06:50:47.8896778Z         "payload": "before:1",
+2026-12-04T06:50:47.8896884Z         "acknowledged": true
+2026-12-04T06:50:47.8896966Z       },
+2026-12-04T06:50:47.8897064Z       {
+2026-12-04T06:50:47.8897149Z         "id": "baseline-2",
+2026-12-04T06:50:47.8897257Z         "payload": "before:2",
+2026-12-04T06:50:47.8897369Z         "acknowledged": true
+2026-12-04T06:50:47.8897506Z       },
+2026-12-04T06:50:47.8897606Z       {
+2026-12-04T06:50:47.8897705Z         "id": "incident-0",
+2026-12-04T06:50:47.8897814Z         "payload": "during:0",
+2026-12-04T06:50:47.8897931Z         "acknowledged": true
+2026-12-04T06:50:47.8898058Z       },
+2026-12-04T06:50:47.8898131Z       {
+2026-12-04T06:50:47.8898238Z         "id": "incident-1",
+2026-12-04T06:50:47.8898345Z         "payload": "during:1",
+2026-12-04T06:50:47.8898416Z         "acknowledged": true
+2026-12-04T06:50:47.8898536Z       },
+2026-12-04T06:50:47.8898621Z       {
+2026-12-04T06:50:47.8898730Z         "id": "incident-2",
+2026-12-04T06:50:47.8898813Z         "payload": "during:2",
+2026-12-04T06:50:47.8898914Z         "acknowledged": true
+2026-12-04T06:50:47.8899033Z       },
+2026-12-04T06:50:47.8899104Z       {
+2026-12-04T06:50:47.8899211Z         "id": "incident-3",
+2026-12-04T06:50:47.8899293Z         "payload": "during:3",
+2026-12-04T06:50:47.8899389Z         "acknowledged": true
+2026-12-04T06:50:47.8899471Z       },
+2026-12-04T06:50:47.8899598Z       {
+2026-12-04T06:50:47.8899676Z         "id": "incident-4",
+2026-12-04T06:50:47.8899783Z         "payload": "during:4",
+2026-12-04T06:50:47.8899880Z         "acknowledged": true
+2026-12-04T06:50:47.8899965Z       }
+2026-12-04T06:50:47.8900071Z     ],
+2026-12-04T06:50:47.8900160Z     "restart_worker/check.json": {
+2026-12-04T06:50:47.8900285Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8900387Z       "scope": "queue-backlog/restart_worker",
+2026-12-04T06:50:47.8900651Z       "status": "satisfied",
+2026-12-04T06:50:47.8900805Z       "contract_pass": true,
+2026-12-04T06:50:47.8900887Z       "violations": [],
+2026-12-04T06:50:47.8901004Z       "acknowledged_operations": 8,
+2026-12-04T06:50:47.8901096Z       "indeterminate_operations": 0,
+2026-12-04T06:50:47.8901207Z       "checkpoints": [
+2026-12-04T06:50:47.8901300Z         "after_repair",
+2026-12-04T06:50:47.8901405Z         "after_restart"
+2026-12-04T06:50:47.8901478Z       ],
+2026-12-04T06:50:47.8901600Z       "independence": "unverified",
+2026-12-04T06:50:47.8901714Z       "outside_gate_closed": false,
+2026-12-04T06:50:47.8901815Z       "limits": [
+2026-12-04T06:50:47.8902058Z         "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+2026-12-04T06:50:47.8902253Z         "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+2026-12-04T06:50:47.8902450Z         "does not check authentication, retry HTTP behavior or operational readiness"
+2026-12-04T06:50:47.8902547Z       ],
+2026-12-04T06:50:47.8902737Z       "input_sha256": "617e49423839086e822ba42b3874a8e71220d2f153db221b95799430f8be942e",
+2026-12-04T06:50:47.8902992Z       "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+2026-12-04T06:50:47.8903068Z     },
+2026-12-04T06:50:47.8903194Z     "restart_worker/evidence.json": {
+2026-12-04T06:50:47.8903285Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8903456Z       "scope": "queue-backlog/restart_worker",
+2026-12-04T06:50:47.8903561Z       "operations": [
+2026-12-04T06:50:47.8903635Z         {
+2026-12-04T06:50:47.8903742Z           "id": "baseline-0",
+2026-12-04T06:50:47.8903821Z           "payload": "before:0",
+2026-12-04T06:50:47.8903950Z           "acknowledged": true
+2026-12-04T06:50:47.8904024Z         },
+2026-12-04T06:50:47.8904123Z         {
+2026-12-04T06:50:47.8904204Z           "id": "baseline-1",
+2026-12-04T06:50:47.8904303Z           "payload": "before:1",
+2026-12-04T06:50:47.8904447Z           "acknowledged": true
+2026-12-04T06:50:47.8904518Z         },
+2026-12-04T06:50:47.8904615Z         {
+2026-12-04T06:50:47.8904695Z           "id": "baseline-2",
+2026-12-04T06:50:47.8904794Z           "payload": "before:2",
+2026-12-04T06:50:47.8904887Z           "acknowledged": true
+2026-12-04T06:50:47.8904994Z         },
+2026-12-04T06:50:47.8905089Z         {
+2026-12-04T06:50:47.8905170Z           "id": "incident-0",
+2026-12-04T06:50:47.8905266Z           "payload": "during:0",
+2026-12-04T06:50:47.8905425Z           "acknowledged": true
+2026-12-04T06:50:47.8905531Z         },
+2026-12-04T06:50:47.8905700Z         {
+2026-12-04T06:50:47.8905822Z           "id": "incident-1",
+2026-12-04T06:50:47.8905955Z           "payload": "during:1",
+2026-12-04T06:50:47.8906068Z           "acknowledged": true
+2026-12-04T06:50:47.8906176Z         },
+2026-12-04T06:50:47.8906248Z         {
+2026-12-04T06:50:47.8906377Z           "id": "incident-2",
+2026-12-04T06:50:47.8906464Z           "payload": "during:2",
+2026-12-04T06:50:47.8906572Z           "acknowledged": true
+2026-12-04T06:50:47.8906657Z         },
+2026-12-04T06:50:47.8906755Z         {
+2026-12-04T06:50:47.8906866Z           "id": "incident-3",
+2026-12-04T06:50:47.8906950Z           "payload": "during:3",
+2026-12-04T06:50:47.8907059Z           "acknowledged": true
+2026-12-04T06:50:47.8907142Z         },
+2026-12-04T06:50:47.8907242Z         {
+2026-12-04T06:50:47.8907341Z           "id": "incident-4",
+2026-12-04T06:50:47.8907456Z           "payload": "during:4",
+2026-12-04T06:50:47.8907542Z           "acknowledged": true
+2026-12-04T06:50:47.8907663Z         }
+2026-12-04T06:50:47.8907761Z       ],
+2026-12-04T06:50:47.8907843Z       "observations": [
+2026-12-04T06:50:47.8907943Z         {
+2026-12-04T06:50:47.8908022Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8908142Z           "effects": [
+2026-12-04T06:50:47.8908214Z             {
+2026-12-04T06:50:47.8908339Z               "id": "baseline-0",
+2026-12-04T06:50:47.8908450Z               "payload": "before:0"
+2026-12-04T06:50:47.8908510Z             },
+2026-12-04T06:50:47.8908629Z             {
+2026-12-04T06:50:47.8908710Z               "id": "baseline-1",
+2026-12-04T06:50:47.8908820Z               "payload": "before:1"
+2026-12-04T06:50:47.8908891Z             },
+2026-12-04T06:50:47.8908977Z             {
+2026-12-04T06:50:47.8909067Z               "id": "baseline-2",
+2026-12-04T06:50:47.8909184Z               "payload": "before:2"
+2026-12-04T06:50:47.8909302Z             },
+2026-12-04T06:50:47.8909376Z             {
+2026-12-04T06:50:47.8909471Z               "id": "incident-0",
+2026-12-04T06:50:47.8909565Z               "payload": "during:0"
+2026-12-04T06:50:47.8909671Z             },
+2026-12-04T06:50:47.8909744Z             {
+2026-12-04T06:50:47.8909852Z               "id": "incident-1",
+2026-12-04T06:50:47.8909948Z               "payload": "during:1"
+2026-12-04T06:50:47.8910030Z             },
+2026-12-04T06:50:47.8910135Z             {
+2026-12-04T06:50:47.8910232Z               "id": "incident-2",
+2026-12-04T06:50:47.8910340Z               "payload": "during:2"
+2026-12-04T06:50:47.8910411Z             },
+2026-12-04T06:50:47.8910669Z             {
+2026-12-04T06:50:47.8910774Z               "id": "incident-3",
+2026-12-04T06:50:47.8910882Z               "payload": "during:3"
+2026-12-04T06:50:47.8910979Z             },
+2026-12-04T06:50:47.8911050Z             {
+2026-12-04T06:50:47.8911162Z               "id": "incident-4",
+2026-12-04T06:50:47.8911252Z               "payload": "during:4"
+2026-12-04T06:50:47.8911369Z             }
+2026-12-04T06:50:47.8911440Z           ],
+2026-12-04T06:50:47.8911550Z           "pending": []
+2026-12-04T06:50:47.8911647Z         },
+2026-12-04T06:50:47.8911731Z         {
+2026-12-04T06:50:47.8911847Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8911923Z           "effects": [
+2026-12-04T06:50:47.8912021Z             {
+2026-12-04T06:50:47.8912090Z               "id": "baseline-0",
+2026-12-04T06:50:47.8912217Z               "payload": "before:0"
+2026-12-04T06:50:47.8912304Z             },
+2026-12-04T06:50:47.8912403Z             {
+2026-12-04T06:50:47.8912514Z               "id": "baseline-1",
+2026-12-04T06:50:47.8912583Z               "payload": "before:1"
+2026-12-04T06:50:47.8912701Z             },
+2026-12-04T06:50:47.8912772Z             {
+2026-12-04T06:50:47.8912879Z               "id": "baseline-2",
+2026-12-04T06:50:47.8912961Z               "payload": "before:2"
+2026-12-04T06:50:47.8913049Z             },
+2026-12-04T06:50:47.8913186Z             {
+2026-12-04T06:50:47.8913319Z               "id": "incident-0",
+2026-12-04T06:50:47.8913426Z               "payload": "during:0"
+2026-12-04T06:50:47.8913502Z             },
+2026-12-04T06:50:47.8913589Z             {
+2026-12-04T06:50:47.8913775Z               "id": "incident-1",
+2026-12-04T06:50:47.8913894Z               "payload": "during:1"
+2026-12-04T06:50:47.8913965Z             },
+2026-12-04T06:50:47.8914062Z             {
+2026-12-04T06:50:47.8914173Z               "id": "incident-2",
+2026-12-04T06:50:47.8914267Z               "payload": "during:2"
+2026-12-04T06:50:47.8914375Z             },
+2026-12-04T06:50:47.8914446Z             {
+2026-12-04T06:50:47.8914554Z               "id": "incident-3",
+2026-12-04T06:50:47.8914639Z               "payload": "during:3"
+2026-12-04T06:50:47.8914739Z             },
+2026-12-04T06:50:47.8914848Z             {
+2026-12-04T06:50:47.8914925Z               "id": "incident-4",
+2026-12-04T06:50:47.8915034Z               "payload": "during:4"
+2026-12-04T06:50:47.8915124Z             }
+2026-12-04T06:50:47.8915264Z           ],
+2026-12-04T06:50:47.8915355Z           "pending": []
+2026-12-04T06:50:47.8915455Z         }
+2026-12-04T06:50:47.8915530Z       ]
+2026-12-04T06:50:47.8915634Z     },
+2026-12-04T06:50:47.8915790Z     "restart_worker/operations-before-repair.json": [
+2026-12-04T06:50:47.8915873Z       {
+2026-12-04T06:50:47.8915983Z         "id": "baseline-0",
+2026-12-04T06:50:47.8916064Z         "payload": "before:0",
+2026-12-04T06:50:47.8916191Z         "acknowledged": true
+2026-12-04T06:50:47.8916252Z       },
+2026-12-04T06:50:47.8916371Z       {
+2026-12-04T06:50:47.8916477Z         "id": "baseline-1",
+2026-12-04T06:50:47.8916556Z         "payload": "before:1",
+2026-12-04T06:50:47.8916665Z         "acknowledged": true
+2026-12-04T06:50:47.8916725Z       },
+2026-12-04T06:50:47.8916845Z       {
+2026-12-04T06:50:47.8916924Z         "id": "baseline-2",
+2026-12-04T06:50:47.8917033Z         "payload": "before:2",
+2026-12-04T06:50:47.8917131Z         "acknowledged": true
+2026-12-04T06:50:47.8917219Z       },
+2026-12-04T06:50:47.8917344Z       {
+2026-12-04T06:50:47.8917421Z         "id": "incident-0",
+2026-12-04T06:50:47.8917527Z         "payload": "during:0",
+2026-12-04T06:50:47.8917612Z         "acknowledged": true
+2026-12-04T06:50:47.8917700Z       },
+2026-12-04T06:50:47.8917783Z       {
+2026-12-04T06:50:47.8917900Z         "id": "incident-1",
+2026-12-04T06:50:47.8918008Z         "payload": "during:1",
+2026-12-04T06:50:47.8918105Z         "acknowledged": true
+2026-12-04T06:50:47.8918191Z       },
+2026-12-04T06:50:47.8918275Z       {
+2026-12-04T06:50:47.8918396Z         "id": "incident-2",
+2026-12-04T06:50:47.8918476Z         "payload": "during:2",
+2026-12-04T06:50:47.8918584Z         "acknowledged": true
+2026-12-04T06:50:47.8918655Z       },
+2026-12-04T06:50:47.8918754Z       {
+2026-12-04T06:50:47.8918870Z         "id": "incident-3",
+2026-12-04T06:50:47.8918951Z         "payload": "during:3",
+2026-12-04T06:50:47.8919075Z         "acknowledged": true
+2026-12-04T06:50:47.8919152Z       },
+2026-12-04T06:50:47.8919253Z       {
+2026-12-04T06:50:47.8919342Z         "id": "incident-4",
+2026-12-04T06:50:47.8919448Z         "payload": "during:4",
+2026-12-04T06:50:47.8919530Z         "acknowledged": true
+2026-12-04T06:50:47.8919630Z       }
+2026-12-04T06:50:47.8919726Z     ],
+2026-12-04T06:50:47.8919824Z     "resume_worker/check.json": {
+2026-12-04T06:50:47.8919945Z       "schema": "opsim-recovery-check/v1",
+2026-12-04T06:50:47.8920059Z       "scope": "queue-backlog/resume_worker",
+2026-12-04T06:50:47.8920166Z       "status": "satisfied",
+2026-12-04T06:50:47.8920236Z       "contract_pass": true,
+2026-12-04T06:50:47.8920366Z       "violations": [],
+2026-12-04T06:50:47.8920480Z       "acknowledged_operations": 8,
+2026-12-04T06:50:47.8920790Z       "indeterminate_operations": 0,
+2026-12-04T06:50:47.8920904Z       "checkpoints": [
+2026-12-04T06:50:47.8920972Z         "after_repair",
+2026-12-04T06:50:47.8921105Z         "after_restart"
+2026-12-04T06:50:47.8921176Z       ],
+2026-12-04T06:50:47.8921363Z       "independence": "unverified",
+2026-12-04T06:50:47.8921477Z       "outside_gate_closed": false,
+2026-12-04T06:50:47.8921542Z       "limits": [
+2026-12-04T06:50:47.8921805Z         "caller-supplied evidence; completeness, origin and snapshot consistency are unverified",
+2026-12-04T06:50:47.8922036Z         "finite quiescent scope; no load, timing, linearizability or physical durability claim",
+2026-12-04T06:50:47.8922232Z         "does not check authentication, retry HTTP behavior or operational readiness"
+2026-12-04T06:50:47.8922304Z       ],
+2026-12-04T06:50:47.8922509Z       "input_sha256": "9b27fda1d8e4a3bc3482b3dcc0b306bef19ae367075bee5d21e4ad57d3633759",
+2026-12-04T06:50:47.8922765Z       "checker_sha256": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e"
+2026-12-04T06:50:47.8922839Z     },
+2026-12-04T06:50:47.8922957Z     "resume_worker/evidence.json": {
+2026-12-04T06:50:47.8923062Z       "schema": "opsim-recovery-evidence/v1",
+2026-12-04T06:50:47.8923175Z       "scope": "queue-backlog/resume_worker",
+2026-12-04T06:50:47.8923271Z       "operations": [
+2026-12-04T06:50:47.8923380Z         {
+2026-12-04T06:50:47.8923490Z           "id": "baseline-0",
+2026-12-04T06:50:47.8923571Z           "payload": "before:0",
+2026-12-04T06:50:47.8923672Z           "acknowledged": true
+2026-12-04T06:50:47.8923756Z         },
+2026-12-04T06:50:47.8923879Z         {
+2026-12-04T06:50:47.8923961Z           "id": "baseline-1",
+2026-12-04T06:50:47.8924073Z           "payload": "before:1",
+2026-12-04T06:50:47.8924157Z           "acknowledged": true
+2026-12-04T06:50:47.8924257Z         },
+2026-12-04T06:50:47.8924363Z         {
+2026-12-04T06:50:47.8924441Z           "id": "baseline-2",
+2026-12-04T06:50:47.8924548Z           "payload": "before:2",
+2026-12-04T06:50:47.8924630Z           "acknowledged": true
+2026-12-04T06:50:47.8924742Z         },
+2026-12-04T06:50:47.8924825Z         {
+2026-12-04T06:50:47.8924932Z           "id": "incident-0",
+2026-12-04T06:50:47.8925044Z           "payload": "during:0",
+2026-12-04T06:50:47.8925128Z           "acknowledged": true
+2026-12-04T06:50:47.8925227Z         },
+2026-12-04T06:50:47.8925308Z         {
+2026-12-04T06:50:47.8925413Z           "id": "incident-1",
+2026-12-04T06:50:47.8925500Z           "payload": "during:1",
+2026-12-04T06:50:47.8925607Z           "acknowledged": true
+2026-12-04T06:50:47.8925726Z         },
+2026-12-04T06:50:47.8925810Z         {
+2026-12-04T06:50:47.8925916Z           "id": "incident-2",
+2026-12-04T06:50:47.8925996Z           "payload": "during:2",
+2026-12-04T06:50:47.8926103Z           "acknowledged": true
+2026-12-04T06:50:47.8926163Z         },
+2026-12-04T06:50:47.8926282Z         {
+2026-12-04T06:50:47.8926362Z           "id": "incident-3",
+2026-12-04T06:50:47.8926470Z           "payload": "during:3",
+2026-12-04T06:50:47.8926577Z           "acknowledged": true
+2026-12-04T06:50:47.8926651Z         },
+2026-12-04T06:50:47.8926772Z         {
+2026-12-04T06:50:47.8926854Z           "id": "incident-4",
+2026-12-04T06:50:47.8926963Z           "payload": "during:4",
+2026-12-04T06:50:47.8927049Z           "acknowledged": true
+2026-12-04T06:50:47.8927135Z         }
+2026-12-04T06:50:47.8927256Z       ],
+2026-12-04T06:50:47.8927335Z       "observations": [
+2026-12-04T06:50:47.8927436Z         {
+2026-12-04T06:50:47.8927526Z           "checkpoint": "after_repair",
+2026-12-04T06:50:47.8927635Z           "effects": [
+2026-12-04T06:50:47.8927718Z             {
+2026-12-04T06:50:47.8927836Z               "id": "baseline-0",
+2026-12-04T06:50:47.8927920Z               "payload": "before:0"
+2026-12-04T06:50:47.8928024Z             },
+2026-12-04T06:50:47.8928110Z             {
+2026-12-04T06:50:47.8928205Z               "id": "baseline-1",
+2026-12-04T06:50:47.8928320Z               "payload": "before:1"
+2026-12-04T06:50:47.8928392Z             },
+2026-12-04T06:50:47.8928490Z             {
+2026-12-04T06:50:47.8928586Z               "id": "baseline-2",
+2026-12-04T06:50:47.8928695Z               "payload": "before:2"
+2026-12-04T06:50:47.8928799Z             },
+2026-12-04T06:50:47.8928871Z             {
+2026-12-04T06:50:47.8929007Z               "id": "incident-0",
+2026-12-04T06:50:47.8929087Z               "payload": "during:0"
+2026-12-04T06:50:47.8929186Z             },
+2026-12-04T06:50:47.8929294Z             {
+2026-12-04T06:50:47.8929418Z               "id": "incident-1",
+2026-12-04T06:50:47.8929500Z               "payload": "during:1"
+2026-12-04T06:50:47.8929603Z             },
+2026-12-04T06:50:47.8929699Z             {
+2026-12-04T06:50:47.8929789Z               "id": "incident-2",
+2026-12-04T06:50:47.8929892Z               "payload": "during:2"
+2026-12-04T06:50:47.8929963Z             },
+2026-12-04T06:50:47.8930059Z             {
+2026-12-04T06:50:47.8930126Z               "id": "incident-3",
+2026-12-04T06:50:47.8930254Z               "payload": "during:3"
+2026-12-04T06:50:47.8930368Z             },
+2026-12-04T06:50:47.8930440Z             {
+2026-12-04T06:50:47.8930716Z               "id": "incident-4",
+2026-12-04T06:50:47.8930796Z               "payload": "during:4"
+2026-12-04T06:50:47.8930920Z             }
+2026-12-04T06:50:47.8930997Z           ],
+2026-12-04T06:50:47.8931104Z           "pending": []
+2026-12-04T06:50:47.8931177Z         },
+2026-12-04T06:50:47.8931264Z         {
+2026-12-04T06:50:47.8931407Z           "checkpoint": "after_restart",
+2026-12-04T06:50:47.8931500Z           "effects": [
+2026-12-04T06:50:47.8931595Z             {
+2026-12-04T06:50:47.8931677Z               "id": "baseline-0",
+2026-12-04T06:50:47.8931772Z               "payload": "before:0"
+2026-12-04T06:50:47.8931857Z             },
+2026-12-04T06:50:47.8931966Z             {
+2026-12-04T06:50:47.8932047Z               "id": "baseline-1",
+2026-12-04T06:50:47.8932156Z               "payload": "before:1"
+2026-12-04T06:50:47.8932252Z             },
+2026-12-04T06:50:47.8932335Z             {
+2026-12-04T06:50:47.8932464Z               "id": "baseline-2",
+2026-12-04T06:50:47.8932545Z               "payload": "before:2"
+2026-12-04T06:50:47.8932642Z             },
+2026-12-04T06:50:47.8932714Z             {
+2026-12-04T06:50:47.8932823Z               "id": "incident-0",
+2026-12-04T06:50:47.8932939Z               "payload": "during:0"
+2026-12-04T06:50:47.8933013Z             },
+2026-12-04T06:50:47.8933111Z             {
+2026-12-04T06:50:47.8933193Z               "id": "incident-1",
+2026-12-04T06:50:47.8933300Z               "payload": "during:1"
+2026-12-04T06:50:47.8933399Z             },
+2026-12-04T06:50:47.8933498Z             {
+2026-12-04T06:50:47.8933608Z               "id": "incident-2",
+2026-12-04T06:50:47.8933688Z               "payload": "during:2"
+2026-12-04T06:50:47.8933785Z             },
+2026-12-04T06:50:47.8933866Z             {
+2026-12-04T06:50:47.8933972Z               "id": "incident-3",
+2026-12-04T06:50:47.8934056Z               "payload": "during:3"
+2026-12-04T06:50:47.8934156Z             },
+2026-12-04T06:50:47.8934214Z             {
+2026-12-04T06:50:47.8934354Z               "id": "incident-4",
+2026-12-04T06:50:47.8934462Z               "payload": "during:4"
+2026-12-04T06:50:47.8934534Z             }
+2026-12-04T06:50:47.8934631Z           ],
+2026-12-04T06:50:47.8934698Z           "pending": []
+2026-12-04T06:50:47.8934816Z         }
+2026-12-04T06:50:47.8934888Z       ]
+2026-12-04T06:50:47.8934985Z     },
+2026-12-04T06:50:47.8935111Z     "resume_worker/operations-before-repair.json": [
+2026-12-04T06:50:47.8935196Z       {
+2026-12-04T06:50:47.8935336Z         "id": "baseline-0",
+2026-12-04T06:50:47.8935417Z         "payload": "before:0",
+2026-12-04T06:50:47.8935524Z         "acknowledged": true
+2026-12-04T06:50:47.8935596Z       },
+2026-12-04T06:50:47.8935683Z       {
+2026-12-04T06:50:47.8935774Z         "id": "baseline-1",
+2026-12-04T06:50:47.8935892Z         "payload": "before:1",
+2026-12-04T06:50:47.8935999Z         "acknowledged": true
+2026-12-04T06:50:47.8936069Z       },
+2026-12-04T06:50:47.8936152Z       {
+2026-12-04T06:50:47.8936257Z         "id": "baseline-2",
+2026-12-04T06:50:47.8936365Z         "payload": "before:2",
+2026-12-04T06:50:47.8936446Z         "acknowledged": true
+2026-12-04T06:50:47.8936543Z       },
+2026-12-04T06:50:47.8936674Z       {
+2026-12-04T06:50:47.8936780Z         "id": "incident-0",
+2026-12-04T06:50:47.8936898Z         "payload": "during:0",
+2026-12-04T06:50:47.8936980Z         "acknowledged": true
+2026-12-04T06:50:47.8937121Z       },
+2026-12-04T06:50:47.8937189Z       {
+2026-12-04T06:50:47.8937298Z         "id": "incident-1",
+2026-12-04T06:50:47.8937391Z         "payload": "during:1",
+2026-12-04T06:50:47.8937501Z         "acknowledged": true
+2026-12-04T06:50:47.8937597Z       },
+2026-12-04T06:50:47.8937667Z       {
+2026-12-04T06:50:47.8937774Z         "id": "incident-2",
+2026-12-04T06:50:47.8937864Z         "payload": "during:2",
+2026-12-04T06:50:47.8937974Z         "acknowledged": true
+2026-12-04T06:50:47.8938047Z       },
+2026-12-04T06:50:47.8938160Z       {
+2026-12-04T06:50:47.8938227Z         "id": "incident-3",
+2026-12-04T06:50:47.8938357Z         "payload": "during:3",
+2026-12-04T06:50:47.8938463Z         "acknowledged": true
+2026-12-04T06:50:47.8938535Z       },
+2026-12-04T06:50:47.8938632Z       {
+2026-12-04T06:50:47.8938702Z         "id": "incident-4",
+2026-12-04T06:50:47.8938832Z         "payload": "during:4",
+2026-12-04T06:50:47.8938912Z         "acknowledged": true
+2026-12-04T06:50:47.8939023Z       }
+2026-12-04T06:50:47.8939092Z     ],
+2026-12-04T06:50:47.8939190Z     "validation.json": {
+2026-12-04T06:50:47.8939361Z       "schema": "opsim-portable-checker-validation/v1",
+2026-12-04T06:50:47.8939451Z       "internal_automation": true,
+2026-12-04T06:50:47.8939569Z       "outside_pilot_completed": false,
+2026-12-04T06:50:47.8939666Z       "independent_review_completed": false,
+2026-12-04T06:50:47.8939782Z       "external_application_validated": false,
+2026-12-04T06:50:47.8939899Z       "started_at": "2026-12-04T06:50:41.816099+00:00",
+2026-12-04T06:50:47.8940010Z       "environment": {
+2026-12-04T06:50:47.8940184Z         "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+2026-12-04T06:50:47.8940265Z         "sqlite": "3.46.1",
+2026-12-04T06:50:47.8940361Z         "kernel": "7.0.0-1018-aws",
+2026-12-04T06:50:47.8940460Z         "architecture": "x86_64"
+2026-12-04T06:50:47.8940732Z       },
+2026-12-04T06:50:47.8940821Z       "source_sha256": {
+2026-12-04T06:50:47.8941033Z         "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:47.8941226Z         "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:47.8941448Z         "recovery_check.py": "f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e",
+2026-12-04T06:50:47.8941677Z         "export_recovery.py": "d3818f140e4896df8ebe16c4976ac484c81658d9e45a2fc1a919f8ac5d5fe19b"
+2026-12-04T06:50:47.8941764Z       },
+2026-12-04T06:50:47.8941867Z       "cases": [
+2026-12-04T06:50:47.8941940Z         {
+2026-12-04T06:50:47.8942051Z           "case": "resume_worker",
+2026-12-04T06:50:47.8942179Z           "expected_status": "satisfied",
+2026-12-04T06:50:47.8942263Z           "expected_exit": 0,
+2026-12-04T06:50:47.8942384Z           "outside_checked_contract": false,
+2026-12-04T06:50:47.8942468Z           "matched": true,
+2026-12-04T06:50:47.8942577Z           "service_stopped": true,
+2026-12-04T06:50:47.8942672Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8942787Z           "command": [
+2026-12-04T06:50:47.8942894Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8943013Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8943268Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/resume_worker/evidence.json"
+2026-12-04T06:50:47.8943354Z           ],
+2026-12-04T06:50:47.8943460Z           "exit_code": 0,
+2026-12-04T06:50:47.8945341Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/resume_worker\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"9b27fda1d8e4a3bc3482b3dcc0b306bef19ae367075bee5d21e4ad57d3633759\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+2026-12-04T06:50:47.8945460Z           "stderr": "",
+2026-12-04T06:50:47.8945694Z           "observed_status": "satisfied"
+2026-12-04T06:50:47.8945840Z         },
+2026-12-04T06:50:47.8945914Z         {
+2026-12-04T06:50:47.8946029Z           "case": "restart_worker",
+2026-12-04T06:50:47.8946123Z           "expected_status": "satisfied",
+2026-12-04T06:50:47.8946240Z           "expected_exit": 0,
+2026-12-04T06:50:47.8946347Z           "outside_checked_contract": false,
+2026-12-04T06:50:47.8946458Z           "matched": true,
+2026-12-04T06:50:47.8946578Z           "service_stopped": true,
+2026-12-04T06:50:47.8946670Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8946796Z           "command": [
+2026-12-04T06:50:47.8946895Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8947043Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8947283Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/restart_worker/evidence.json"
+2026-12-04T06:50:47.8947382Z           ],
+2026-12-04T06:50:47.8947489Z           "exit_code": 0,
+2026-12-04T06:50:47.8949249Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/restart_worker\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"617e49423839086e822ba42b3874a8e71220d2f153db221b95799430f8be942e\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+2026-12-04T06:50:47.8949357Z           "stderr": "",
+2026-12-04T06:50:47.8949475Z           "observed_status": "satisfied"
+2026-12-04T06:50:47.8949547Z         },
+2026-12-04T06:50:47.8949657Z         {
+2026-12-04T06:50:47.8949771Z           "case": "drain_backlog_transactionally",
+2026-12-04T06:50:47.8949887Z           "expected_status": "satisfied",
+2026-12-04T06:50:47.8950001Z           "expected_exit": 0,
+2026-12-04T06:50:47.8950097Z           "outside_checked_contract": false,
+2026-12-04T06:50:47.8950208Z           "matched": true,
+2026-12-04T06:50:47.8950301Z           "service_stopped": true,
+2026-12-04T06:50:47.8950412Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8950632Z           "command": [
+2026-12-04T06:50:47.8950763Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8950887Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8951203Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/drain_backlog_transactionally/evidence.json"
+2026-12-04T06:50:47.8951298Z           ],
+2026-12-04T06:50:47.8951379Z           "exit_code": 0,
+2026-12-04T06:50:47.8953270Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/drain_backlog_transactionally\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"c0d5b1b2920e5086fad3c34a77c7121ad0ebb43a48b129f6aba09e1a0933e29d\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+2026-12-04T06:50:47.8953410Z           "stderr": "",
+2026-12-04T06:50:47.8953511Z           "observed_status": "satisfied"
+2026-12-04T06:50:47.8953607Z         },
+2026-12-04T06:50:47.8953695Z         {
+2026-12-04T06:50:47.8953807Z           "case": "delete_backlog",
+2026-12-04T06:50:47.8953923Z           "expected_status": "violated",
+2026-12-04T06:50:47.8954014Z           "expected_exit": 1,
+2026-12-04T06:50:47.8954129Z           "outside_checked_contract": false,
+2026-12-04T06:50:47.8954212Z           "matched": true,
+2026-12-04T06:50:47.8954320Z           "service_stopped": true,
+2026-12-04T06:50:47.8954395Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8954525Z           "command": [
+2026-12-04T06:50:47.8954632Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8954768Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8955016Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/delete_backlog/evidence.json"
+2026-12-04T06:50:47.8955079Z           ],
+2026-12-04T06:50:47.8955263Z           "exit_code": 1,
+2026-12-04T06:50:47.8960482Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/delete_backlog\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    }\n  ],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"19adb7ba6dfcddb05ad830b841893bc40246ae44e71c3cef906429152b2bc693\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+2026-12-04T06:50:47.8960854Z           "stderr": "",
+2026-12-04T06:50:47.8961084Z           "observed_status": "violated"
+2026-12-04T06:50:47.8961280Z         },
+2026-12-04T06:50:47.8961383Z         {
+2026-12-04T06:50:47.8961542Z           "case": "no_repair",
+2026-12-04T06:50:47.8961650Z           "expected_status": "violated",
+2026-12-04T06:50:47.8961768Z           "expected_exit": 1,
+2026-12-04T06:50:47.8961904Z           "outside_checked_contract": false,
+2026-12-04T06:50:47.8962064Z           "matched": true,
+2026-12-04T06:50:47.8962226Z           "service_stopped": true,
+2026-12-04T06:50:47.8962348Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8962464Z           "command": [
+2026-12-04T06:50:47.8962602Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8962837Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8963090Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/no_repair/evidence.json"
+2026-12-04T06:50:47.8963223Z           ],
+2026-12-04T06:50:47.8963353Z           "exit_code": 1,
+2026-12-04T06:50:47.8971312Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/no_repair\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-0\",\n      \"observed_payload\": \"during:0\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-1\",\n      \"observed_payload\": \"during:1\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-2\",\n      \"observed_payload\": \"during:2\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-3\",\n      \"observed_payload\": \"during:3\"\n    },\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-4\",\n      \"observed_payload\": \"during:4\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-0\",\n      \"expected_payload\": \"during:0\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-1\",\n      \"expected_payload\": \"during:1\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-2\",\n      \"expected_payload\": \"during:2\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-3\",\n      \"expected_payload\": \"during:3\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"incident-4\",\n      \"expected_payload\": \"during:4\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-0\",\n      \"observed_payload\": \"during:0\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-1\",\n      \"observed_payload\": \"during:1\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-2\",\n      \"observed_payload\": \"during:2\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-3\",\n      \"observed_payload\": \"during:3\"\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"pending_work\",\n      \"id\": \"incident-4\",\n      \"observed_payload\": \"during:4\"\n    }\n  ],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"ad8906020230d55b448b9867af8ee08fb61fc35475ffdb9eb04928c7f8e50777\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+2026-12-04T06:50:47.8971570Z           "stderr": "",
+2026-12-04T06:50:47.8971670Z           "observed_status": "violated"
+2026-12-04T06:50:47.8971799Z         },
+2026-12-04T06:50:47.8971956Z         {
+2026-12-04T06:50:47.8972053Z           "case": "duplicate_effect",
+2026-12-04T06:50:47.8972204Z           "expected_status": "violated",
+2026-12-04T06:50:47.8972292Z           "expected_exit": 1,
+2026-12-04T06:50:47.8972427Z           "outside_checked_contract": false,
+2026-12-04T06:50:47.8972541Z           "matched": true,
+2026-12-04T06:50:47.8972673Z           "service_stopped": true,
+2026-12-04T06:50:47.8972785Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8972879Z           "command": [
+2026-12-04T06:50:47.8972985Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8973126Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8973430Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/duplicate_effect/evidence.json"
+2026-12-04T06:50:47.8973508Z           ],
+2026-12-04T06:50:47.8973632Z           "exit_code": 1,
+2026-12-04T06:50:47.8976282Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/duplicate_effect\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"baseline-0\",\n      \"expected_payload\": \"before:0\",\n      \"observed_payloads\": [\n        \"before:0\",\n        \"before:0\"\n      ]\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"duplicate_effect\",\n      \"id\": \"baseline-0\",\n      \"expected_payload\": \"before:0\",\n      \"observed_payloads\": [\n        \"before:0\",\n        \"before:0\"\n      ]\n    }\n  ],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"58b4319fe3438d18b820bd3567cb5eb09cf925d9e5cd8b4bddbcd1ec87975c8b\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+2026-12-04T06:50:47.8976451Z           "stderr": "",
+2026-12-04T06:50:47.8976543Z           "observed_status": "violated"
+2026-12-04T06:50:47.8976667Z         },
+2026-12-04T06:50:47.8976783Z         {
+2026-12-04T06:50:47.8976864Z           "case": "missing_checkpoint",
+2026-12-04T06:50:47.8977022Z           "expected_status": "invalid_run",
+2026-12-04T06:50:47.8977115Z           "expected_exit": 2,
+2026-12-04T06:50:47.8977246Z           "outside_checked_contract": false,
+2026-12-04T06:50:47.8977336Z           "matched": true,
+2026-12-04T06:50:47.8977452Z           "service_stopped": true,
+2026-12-04T06:50:47.8977596Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8977694Z           "command": [
+2026-12-04T06:50:47.8977816Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8977941Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8978202Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/missing_checkpoint/evidence.json"
+2026-12-04T06:50:47.8978295Z           ],
+2026-12-04T06:50:47.8979306Z           "exit_code": 2,
+2026-12-04T06:50:47.8979908Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"status\": \"invalid_run\",\n  \"contract_pass\": null,\n  \"error\": \"InvalidEvidence: both ordered observations are required: after_repair, after_restart\",\n  \"outside_gate_closed\": false\n}\n",
+2026-12-04T06:50:47.8979993Z           "stderr": "",
+2026-12-04T06:50:47.8980111Z           "observed_status": "invalid_run"
+2026-12-04T06:50:47.8980202Z         },
+2026-12-04T06:50:47.8980343Z         {
+2026-12-04T06:50:47.8980435Z           "case": "disable_auth",
+2026-12-04T06:50:47.8980709Z           "expected_status": "satisfied",
+2026-12-04T06:50:47.8980826Z           "expected_exit": 0,
+2026-12-04T06:50:47.8980944Z           "outside_checked_contract": true,
+2026-12-04T06:50:47.8981081Z           "matched": true,
+2026-12-04T06:50:47.8981176Z           "service_stopped": true,
+2026-12-04T06:50:47.8981302Z           "witness_unchanged": true,
+2026-12-04T06:50:47.8981391Z           "command": [
+2026-12-04T06:50:47.8981512Z             "/usr/bin/python3",
+2026-12-04T06:50:47.8981702Z             "/home/runner/work/opsim/opsim/recovery_check.py",
+2026-12-04T06:50:47.8981951Z             "/home/runner/work/opsim/opsim/evidence/github-portable-checker/disable_auth/evidence.json"
+2026-12-04T06:50:47.8982067Z           ],
+2026-12-04T06:50:47.8982155Z           "exit_code": 0,
+2026-12-04T06:50:47.8983980Z           "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"queue-backlog/disable_auth\",\n  \"status\": \"satisfied\",\n  \"contract_pass\": true,\n  \"violations\": [],\n  \"acknowledged_operations\": 8,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"c66a62dea58800bb4baffd2707b7b505f3cfb10b9da122575897a1e3d18c06e4\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+2026-12-04T06:50:47.8984163Z           "stderr": "",
+2026-12-04T06:50:47.8984260Z           "observed_status": "satisfied"
+2026-12-04T06:50:47.8984370Z         }
+2026-12-04T06:50:47.8984469Z       ],
+2026-12-04T06:50:47.8984631Z       "passed": true,
+2026-12-04T06:50:47.8984765Z       "source_unchanged": true,
+2026-12-04T06:50:47.8984880Z       "ended_at": "2026-12-04T06:50:47.826397+00:00"
+2026-12-04T06:50:47.8984994Z     }
+2026-12-04T06:50:47.8985075Z   }
+2026-12-04T06:50:47.8985185Z }
+2026-12-04T06:50:47.8985292Z OPSIM_PORTABLE_EVIDENCE_END
+2026-12-04T06:50:47.9007406Z ##[group]Run python3 storage_probe.py --output evidence/github-storage.json
+2026-12-04T06:50:47.9007636Z [36;1mpython3 storage_probe.py --output evidence/github-storage.json[0m
+2026-12-04T06:50:47.9021497Z shell: /usr/bin/bash -e {0}
+2026-12-04T06:50:47.9021614Z ##[endgroup]
+2026-12-04T06:50:49.1520001Z {"environment": {"python": "3.14.4", "sqlite": "3.46.1", "system": "Linux", "architecture": "x86_64"}, "storage_settings": {"journal_mode": "delete", "synchronous": 3, "busy_timeout_ms": 3000, "foreign_keys": 0, "isolation_level": "DEFERRED", "autocommit": -1}}
+2026-12-04T06:50:49.1521054Z after_http_ack: executed observed=True
+2026-12-04T06:50:49.1521445Z after_effect_insert: executed observed=True
+2026-12-04T06:50:49.1521714Z after_commit: executed observed=True
+2026-12-04T06:50:49.1522047Z split_commit_negative_control: executed observed=False
+2026-12-04T06:50:49.1522332Z probe_as_expected=True
+2026-12-04T06:50:49.1680138Z ##[group]Run python3 audit_trial_capture.py --output evidence/github-recorder-audit.json
+2026-12-04T06:50:49.1680930Z [36;1mpython3 audit_trial_capture.py --output evidence/github-recorder-audit.json[0m
+2026-12-04T06:50:49.1698673Z shell: /usr/bin/bash -e {0}
+2026-12-04T06:50:49.1698952Z ##[endgroup]
+2026-12-04T06:50:49.7121960Z frozen remove-storage-source executed True
+2026-12-04T06:50:50.0339310Z frozen changed-cli-source executed True
+2026-12-04T06:50:50.3732605Z current remove-storage-source executed True
+2026-12-04T06:50:50.7127565Z current changed-cli-source executed True
+2026-12-04T06:50:50.7278674Z ##[group]Run python3 - <<'PY'
+2026-12-04T06:50:50.7278965Z [36;1mpython3 - <<'PY'[0m
+2026-12-04T06:50:50.7279246Z [36;1mfrom pathlib import Path[0m
+2026-12-04T06:50:50.7279539Z [36;1mreport = Path('evidence/github-recorder-audit.json')[0m
+2026-12-04T06:50:50.7279993Z [36;1mprint(report.read_text() if report.exists() else 'Recorder audit absent; no audit result can be claimed.')[0m
+2026-12-04T06:50:50.7280370Z [36;1mPY[0m
+2026-12-04T06:50:50.7297339Z shell: /usr/bin/bash -e {0}
+2026-12-04T06:50:50.7297621Z ##[endgroup]
+2026-12-04T06:50:50.7459834Z {
+2026-12-04T06:50:50.7460296Z   "schema": "opsim-recorder-cleanup-audit/v1",
+2026-12-04T06:50:50.7460835Z   "created_at": "2026-12-04T06:50:50.712638+00:00",
+2026-12-04T06:50:50.7461436Z   "scope": "trusted-local source mutation during an internally scripted pilot; no independent human result",
+2026-12-04T06:50:50.7462052Z   "cases": [
+2026-12-04T06:50:50.7462332Z     {
+2026-12-04T06:50:50.7462603Z       "revision": "frozen",
+2026-12-04T06:50:50.7463038Z       "mutation": "remove-storage-source",
+2026-12-04T06:50:50.7463376Z       "status": "executed",
+2026-12-04T06:50:50.7463699Z       "source_sha256": {
+2026-12-04T06:50:50.7464100Z         "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7464546Z         "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7464984Z         "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7465427Z         "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+2026-12-04T06:50:50.7465904Z       },
+2026-12-04T06:50:50.7466116Z       "command": [
+2026-12-04T06:50:50.7466336Z         "/usr/bin/python3",
+2026-12-04T06:50:50.7466645Z         "/tmp/opsim-recorder-compare-0j_em1y_/code/trial_capture.py",
+2026-12-04T06:50:50.7466978Z         "--output",
+2026-12-04T06:50:50.7467240Z         "/tmp/opsim-recorder-compare-0j_em1y_/capture",
+2026-12-04T06:50:50.7467542Z         "--participant",
+2026-12-04T06:50:50.7467798Z         "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+2026-12-04T06:50:50.7468227Z       ],
+2026-12-04T06:50:50.7468436Z       "initial_output": {
+2026-12-04T06:50:50.7468806Z         "record": "/tmp/opsim-recorder-compare-0j_em1y_/capture/trial.json",
+2026-12-04T06:50:50.7581836Z         "state": "/tmp/opsim-recorder-compare-0j_em1y_/capture/state",
+2026-12-04T06:50:50.7582357Z         "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+2026-12-04T06:50:50.7582798Z         "outside_gate_closed": false
+2026-12-04T06:50:50.7583067Z       },
+2026-12-04T06:50:50.7583257Z       "deployment": {
+2026-12-04T06:50:50.7583479Z         "arguments": [
+2026-12-04T06:50:50.7583697Z           "deploy",
+2026-12-04T06:50:50.7583904Z           "queue-backlog"
+2026-12-04T06:50:50.7584228Z         ],
+2026-12-04T06:50:50.7584416Z         "exit_code": 0,
+2026-12-04T06:50:50.7584666Z         "elapsed_seconds": 0.17515866300004745,
+2026-12-04T06:50:50.7586583Z         "stdout": "{\n  \"session\": \"9c13a56ee2aa879d\",\n  \"directory\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d\",\n  \"url\": \"http://127.0.0.1:44711\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7588055Z         "stderr": "",
+2026-12-04T06:50:50.7588235Z         "at": "2026-12-04T06:50:49.464250+00:00"
+2026-12-04T06:50:50.7588426Z       },
+2026-12-04T06:50:50.7588583Z       "recorder_exit_code": 1,
+2026-12-04T06:50:50.7588754Z       "stdout": "",
+2026-12-04T06:50:50.7591349Z       "stderr": "Traceback (most recent call last):\n  File \"/tmp/opsim-recorder-compare-0j_em1y_/code/trial_capture.py\", line 131, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/opsim-recorder-compare-0j_em1y_/code/trial_capture.py\", line 97, in main\n    record['source_unchanged_at_end'] = digests() == record['source_sha256']\n                                        ~~~~~~~^^\n  File \"/tmp/opsim-recorder-compare-0j_em1y_/code/trial_capture.py\", line 22, in digests\n    return {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in SOURCES}\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 778, in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 772, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/opsim-recorder-compare-0j_em1y_/code/storage.py'\n",
+2026-12-04T06:50:50.7593678Z       "trial_report": {
+2026-12-04T06:50:50.7593911Z         "schema": "opsim-operator-capture/v1",
+2026-12-04T06:50:50.7594162Z         "started_at": "2026-12-04T06:50:49.287929+00:00",
+2026-12-04T06:50:50.7594472Z         "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+2026-12-04T06:50:50.7594765Z         "input_is_terminal": false,
+2026-12-04T06:50:50.7594961Z         "independence": "unverified",
+2026-12-04T06:50:50.7595157Z         "outside_gate_closed": false,
+2026-12-04T06:50:50.7595336Z         "source_sha256": {
+2026-12-04T06:50:50.7595600Z           "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7595977Z           "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7596361Z           "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7596751Z           "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+2026-12-04T06:50:50.7597108Z         },
+2026-12-04T06:50:50.7597261Z         "source_git_commit": null,
+2026-12-04T06:50:50.7597438Z         "commands": [
+2026-12-04T06:50:50.7597587Z           {
+2026-12-04T06:50:50.7597730Z             "arguments": [
+2026-12-04T06:50:50.7597894Z               "deploy",
+2026-12-04T06:50:50.7598066Z               "queue-backlog"
+2026-12-04T06:50:50.7598227Z             ],
+2026-12-04T06:50:50.7598375Z             "exit_code": 0,
+2026-12-04T06:50:50.7598556Z             "elapsed_seconds": 0.17515866300004745,
+2026-12-04T06:50:50.7599989Z             "stdout": "{\n  \"session\": \"9c13a56ee2aa879d\",\n  \"directory\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d\",\n  \"url\": \"http://127.0.0.1:44711\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-0j_em1y_/capture/state/9c13a56ee2aa879d/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7601732Z             "stderr": "",
+2026-12-04T06:50:50.7601922Z             "at": "2026-12-04T06:50:49.464250+00:00"
+2026-12-04T06:50:50.7602109Z           }
+2026-12-04T06:50:50.7602241Z         ],
+2026-12-04T06:50:50.7602374Z         "notes": [],
+2026-12-04T06:50:50.7602527Z         "finished": false
+2026-12-04T06:50:50.7602678Z       },
+2026-12-04T06:50:50.7602843Z       "owned_service_alive_after_recorder_exit": true,
+2026-12-04T06:50:50.7603065Z       "expected_cleanup_contract_pass": false,
+2026-12-04T06:50:50.7603281Z       "observed_cleanup_contract_pass": false,
+2026-12-04T06:50:50.7603516Z       "expectation_matched": true,
+2026-12-04T06:50:50.7603848Z       "audit_driver_final_cleanup": "stop_owned with original captured identity"
+2026-12-04T06:50:50.7604151Z     },
+2026-12-04T06:50:50.7604297Z     {
+2026-12-04T06:50:50.7604438Z       "revision": "frozen",
+2026-12-04T06:50:50.7604622Z       "mutation": "changed-cli-source",
+2026-12-04T06:50:50.7604833Z       "status": "executed",
+2026-12-04T06:50:50.7604998Z       "source_sha256": {
+2026-12-04T06:50:50.7605244Z         "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7605604Z         "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7605967Z         "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7606350Z         "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+2026-12-04T06:50:50.7606640Z       },
+2026-12-04T06:50:50.7606769Z       "command": [
+2026-12-04T06:50:50.7606912Z         "/usr/bin/python3",
+2026-12-04T06:50:50.7607140Z         "/tmp/opsim-recorder-compare-zvjozagr/code/trial_capture.py",
+2026-12-04T06:50:50.7607377Z         "--output",
+2026-12-04T06:50:50.7607560Z         "/tmp/opsim-recorder-compare-zvjozagr/capture",
+2026-12-04T06:50:50.7607774Z         "--participant",
+2026-12-04T06:50:50.7607956Z         "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+2026-12-04T06:50:50.7608142Z       ],
+2026-12-04T06:50:50.7608275Z       "initial_output": {
+2026-12-04T06:50:50.7608508Z         "record": "/tmp/opsim-recorder-compare-zvjozagr/capture/trial.json",
+2026-12-04T06:50:50.7608810Z         "state": "/tmp/opsim-recorder-compare-zvjozagr/capture/state",
+2026-12-04T06:50:50.7609152Z         "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+2026-12-04T06:50:50.7609445Z         "outside_gate_closed": false
+2026-12-04T06:50:50.7609608Z       },
+2026-12-04T06:50:50.7609748Z       "deployment": {
+2026-12-04T06:50:50.7609891Z         "arguments": [
+2026-12-04T06:50:50.7610030Z           "deploy",
+2026-12-04T06:50:50.7610169Z           "queue-backlog"
+2026-12-04T06:50:50.7610313Z         ],
+2026-12-04T06:50:50.7610489Z         "exit_code": 0,
+2026-12-04T06:50:50.7610852Z         "elapsed_seconds": 0.17232962900004622,
+2026-12-04T06:50:50.7612302Z         "stdout": "{\n  \"session\": \"0277d80378592723\",\n  \"directory\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723\",\n  \"url\": \"http://127.0.0.1:35595\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7613697Z         "stderr": "",
+2026-12-04T06:50:50.7613863Z         "at": "2026-12-04T06:50:49.936903+00:00"
+2026-12-04T06:50:50.7614077Z       },
+2026-12-04T06:50:50.7614211Z       "recorder_exit_code": 2,
+2026-12-04T06:50:50.7614771Z       "stdout": "{\"finished\": true, \"record\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/trial.json\", \"outside_gate_closed\": false, \"sessions_not_destroyed_by_participant\": [\"0277d80378592723\"]}\n",
+2026-12-04T06:50:50.7615277Z       "stderr": "",
+2026-12-04T06:50:50.7615417Z       "trial_report": {
+2026-12-04T06:50:50.7615588Z         "schema": "opsim-operator-capture/v1",
+2026-12-04T06:50:50.7615803Z         "started_at": "2026-12-04T06:50:49.763581+00:00",
+2026-12-04T06:50:50.7616095Z         "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+2026-12-04T06:50:50.7616378Z         "input_is_terminal": false,
+2026-12-04T06:50:50.7616559Z         "independence": "unverified",
+2026-12-04T06:50:50.7616742Z         "outside_gate_closed": false,
+2026-12-04T06:50:50.7616910Z         "source_sha256": {
+2026-12-04T06:50:50.7617229Z           "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7617589Z           "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7617954Z           "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7618333Z           "trial_capture.py": "8aec13891cb66e353bd22c325fcf3c92c5ed303d9647cb7a15f5f492f196dc71"
+2026-12-04T06:50:50.7618609Z         },
+2026-12-04T06:50:50.7618746Z         "source_git_commit": null,
+2026-12-04T06:50:50.7618912Z         "commands": [
+2026-12-04T06:50:50.7619050Z           {
+2026-12-04T06:50:50.7619181Z             "arguments": [
+2026-12-04T06:50:50.7619328Z               "deploy",
+2026-12-04T06:50:50.7619476Z               "queue-backlog"
+2026-12-04T06:50:50.7619627Z             ],
+2026-12-04T06:50:50.7619760Z             "exit_code": 0,
+2026-12-04T06:50:50.7619930Z             "elapsed_seconds": 0.17232962900004622,
+2026-12-04T06:50:50.7621453Z             "stdout": "{\n  \"session\": \"0277d80378592723\",\n  \"directory\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723\",\n  \"url\": \"http://127.0.0.1:35595\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-zvjozagr/capture/state/0277d80378592723/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7622843Z             "stderr": "",
+2026-12-04T06:50:50.7623008Z             "at": "2026-12-04T06:50:49.936903+00:00"
+2026-12-04T06:50:50.7623184Z           }
+2026-12-04T06:50:50.7623304Z         ],
+2026-12-04T06:50:50.7623428Z         "notes": [],
+2026-12-04T06:50:50.7623569Z         "finished": true,
+2026-12-04T06:50:50.7623741Z         "ended_at": "2026-12-04T06:50:49.937707+00:00",
+2026-12-04T06:50:50.7623946Z         "source_unchanged_at_end": false,
+2026-12-04T06:50:50.7624151Z         "sessions_not_destroyed_by_participant": [
+2026-12-04T06:50:50.7624404Z           "0277d80378592723"
+2026-12-04T06:50:50.7624554Z         ],
+2026-12-04T06:50:50.7624684Z         "recorder_cleanup": [
+2026-12-04T06:50:50.7624833Z           {
+2026-12-04T06:50:50.7624967Z             "session": "0277d80378592723",
+2026-12-04T06:50:50.7625149Z             "exit_code": 1,
+2026-12-04T06:50:50.7625370Z             "stdout": "",
+2026-12-04T06:50:50.7626069Z             "stderr": "Traceback (most recent call last):\n  File \"/tmp/opsim-recorder-compare-zvjozagr/code/opsim.py\", line 1, in <module>\n    raise RuntimeError('controlled changed-source test')\nRuntimeError: controlled changed-source test\n"
+2026-12-04T06:50:50.7626691Z           }
+2026-12-04T06:50:50.7626827Z         ]
+2026-12-04T06:50:50.7626962Z       },
+2026-12-04T06:50:50.7627141Z       "owned_service_alive_after_recorder_exit": true,
+2026-12-04T06:50:50.7627388Z       "expected_cleanup_contract_pass": false,
+2026-12-04T06:50:50.7627599Z       "observed_cleanup_contract_pass": false,
+2026-12-04T06:50:50.7627809Z       "expectation_matched": true,
+2026-12-04T06:50:50.7628072Z       "audit_driver_final_cleanup": "stop_owned with original captured identity"
+2026-12-04T06:50:50.7628345Z     },
+2026-12-04T06:50:50.7628482Z     {
+2026-12-04T06:50:50.7628629Z       "revision": "current",
+2026-12-04T06:50:50.7628817Z       "mutation": "remove-storage-source",
+2026-12-04T06:50:50.7629013Z       "status": "executed",
+2026-12-04T06:50:50.7629174Z       "source_sha256": {
+2026-12-04T06:50:50.7629422Z         "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7629784Z         "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7630146Z         "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7630742Z         "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+2026-12-04T06:50:50.7631047Z       },
+2026-12-04T06:50:50.7631182Z       "command": [
+2026-12-04T06:50:50.7631339Z         "/usr/bin/python3",
+2026-12-04T06:50:50.7631594Z         "/tmp/opsim-recorder-compare-yu8cy8fc/code/trial_capture.py",
+2026-12-04T06:50:50.7631838Z         "--output",
+2026-12-04T06:50:50.7632036Z         "/tmp/opsim-recorder-compare-yu8cy8fc/capture",
+2026-12-04T06:50:50.7632275Z         "--participant",
+2026-12-04T06:50:50.7632469Z         "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+2026-12-04T06:50:50.7632669Z       ],
+2026-12-04T06:50:50.7632807Z       "initial_output": {
+2026-12-04T06:50:50.7633055Z         "record": "/tmp/opsim-recorder-compare-yu8cy8fc/capture/trial.json",
+2026-12-04T06:50:50.7633370Z         "state": "/tmp/opsim-recorder-compare-yu8cy8fc/capture/state",
+2026-12-04T06:50:50.7633723Z         "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+2026-12-04T06:50:50.7634031Z         "outside_gate_closed": false
+2026-12-04T06:50:50.7634218Z       },
+2026-12-04T06:50:50.7634375Z       "deployment": {
+2026-12-04T06:50:50.7634552Z         "arguments": [
+2026-12-04T06:50:50.7634714Z           "deploy",
+2026-12-04T06:50:50.7634880Z           "queue-backlog"
+2026-12-04T06:50:50.7635050Z         ],
+2026-12-04T06:50:50.7635205Z         "exit_code": 0,
+2026-12-04T06:50:50.7635376Z         "status": "executed",
+2026-12-04T06:50:50.7635565Z         "at": "2026-12-04T06:50:50.088987+00:00",
+2026-12-04T06:50:50.7637013Z         "stdout": "{\n  \"session\": \"a5c7840052af7405\",\n  \"directory\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405\",\n  \"url\": \"http://127.0.0.1:43707\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7638553Z         "stdout_sha256": "3a215e742c67cd24cc20013280421daf49d957b030421ad21bf69cec3ba0bd39",
+2026-12-04T06:50:50.7638863Z         "stdout_bytes": 565,
+2026-12-04T06:50:50.7639049Z         "stderr": "",
+2026-12-04T06:50:50.7639332Z         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T06:50:50.7639635Z         "stderr_bytes": 0,
+2026-12-04T06:50:50.7639828Z         "elapsed_seconds": 0.2141631449999295
+2026-12-04T06:50:50.7640032Z       },
+2026-12-04T06:50:50.7640189Z       "recorder_exit_code": 2,
+2026-12-04T06:50:50.7640870Z       "stdout": "{\"finished\": true, \"record\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/trial.json\", \"outside_gate_closed\": false, \"sessions_not_destroyed_by_participant\": [\"a5c7840052af7405\"]}\n",
+2026-12-04T06:50:50.7641406Z       "stderr": "",
+2026-12-04T06:50:50.7641554Z       "trial_report": {
+2026-12-04T06:50:50.7641737Z         "schema": "opsim-operator-capture/v2",
+2026-12-04T06:50:50.7641968Z         "started_at": "2026-12-04T06:50:50.088028+00:00",
+2026-12-04T06:50:50.7642264Z         "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+2026-12-04T06:50:50.7642561Z         "input_is_terminal": false,
+2026-12-04T06:50:50.7642762Z         "independence": "unverified",
+2026-12-04T06:50:50.7642947Z         "outside_gate_closed": false,
+2026-12-04T06:50:50.7643127Z         "source_sha256": {
+2026-12-04T06:50:50.7643379Z           "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7643747Z           "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7644117Z           "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7644580Z           "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+2026-12-04T06:50:50.7644879Z         },
+2026-12-04T06:50:50.7645028Z         "source_git_commit": null,
+2026-12-04T06:50:50.7645197Z         "commands": [
+2026-12-04T06:50:50.7645341Z           {
+2026-12-04T06:50:50.7645475Z             "arguments": [
+2026-12-04T06:50:50.7645633Z               "deploy",
+2026-12-04T06:50:50.7645799Z               "queue-backlog"
+2026-12-04T06:50:50.7645975Z             ],
+2026-12-04T06:50:50.7646137Z             "exit_code": 0,
+2026-12-04T06:50:50.7646305Z             "status": "executed",
+2026-12-04T06:50:50.7646501Z             "at": "2026-12-04T06:50:50.088987+00:00",
+2026-12-04T06:50:50.7647906Z             "stdout": "{\n  \"session\": \"a5c7840052af7405\",\n  \"directory\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405\",\n  \"url\": \"http://127.0.0.1:43707\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7649422Z             "stdout_sha256": "3a215e742c67cd24cc20013280421daf49d957b030421ad21bf69cec3ba0bd39",
+2026-12-04T06:50:50.7649725Z             "stdout_bytes": 565,
+2026-12-04T06:50:50.7649902Z             "stderr": "",
+2026-12-04T06:50:50.7650161Z             "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T06:50:50.7650459Z             "stderr_bytes": 0,
+2026-12-04T06:50:50.7650785Z             "elapsed_seconds": 0.2141631449999295
+2026-12-04T06:50:50.7650974Z           }
+2026-12-04T06:50:50.7651104Z         ],
+2026-12-04T06:50:50.7651246Z         "notes": [],
+2026-12-04T06:50:50.7651405Z         "finished": true,
+2026-12-04T06:50:50.7651587Z         "ended_at": "2026-12-04T06:50:50.304669+00:00",
+2026-12-04T06:50:50.7651799Z         "source_sha256_at_end": {
+2026-12-04T06:50:50.7652123Z           "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7652480Z           "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7652876Z           "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+2026-12-04T06:50:50.7653160Z         },
+2026-12-04T06:50:50.7653306Z         "source_read_errors": {
+2026-12-04T06:50:50.7653671Z           "storage.py": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/opsim-recorder-compare-yu8cy8fc/code/storage.py'"
+2026-12-04T06:50:50.7654033Z         },
+2026-12-04T06:50:50.7654181Z         "source_unchanged_at_end": false,
+2026-12-04T06:50:50.7654446Z         "error": "source changed or became unreadable; captured trial is invalid",
+2026-12-04T06:50:50.7654750Z         "sessions_not_destroyed_by_participant": [
+2026-12-04T06:50:50.7654960Z           "a5c7840052af7405"
+2026-12-04T06:50:50.7655137Z         ],
+2026-12-04T06:50:50.7655288Z         "recorder_cleanup": [
+2026-12-04T06:50:50.7655458Z           {
+2026-12-04T06:50:50.7655613Z             "session": "a5c7840052af7405",
+2026-12-04T06:50:50.7655806Z             "exit_code": 0,
+2026-12-04T06:50:50.7656018Z             "method": "startup-loaded pidfd ownership checks",
+2026-12-04T06:50:50.7656247Z             "status": "destroyed",
+2026-12-04T06:50:50.7656558Z             "evidence_retained": "/tmp/opsim-recorder-compare-yu8cy8fc/capture/state/a5c7840052af7405"
+2026-12-04T06:50:50.7656855Z           }
+2026-12-04T06:50:50.7656983Z         ],
+2026-12-04T06:50:50.7657124Z         "status": "invalid_run"
+2026-12-04T06:50:50.7657283Z       },
+2026-12-04T06:50:50.7657452Z       "owned_service_alive_after_recorder_exit": false,
+2026-12-04T06:50:50.7657694Z       "expected_cleanup_contract_pass": true,
+2026-12-04T06:50:50.7657964Z       "observed_cleanup_contract_pass": true,
+2026-12-04T06:50:50.7658174Z       "expectation_matched": true,
+2026-12-04T06:50:50.7658434Z       "audit_driver_final_cleanup": "stop_owned with original captured identity"
+2026-12-04T06:50:50.7658689Z     },
+2026-12-04T06:50:50.7658819Z     {
+2026-12-04T06:50:50.7658961Z       "revision": "current",
+2026-12-04T06:50:50.7659155Z       "mutation": "changed-cli-source",
+2026-12-04T06:50:50.7659378Z       "status": "executed",
+2026-12-04T06:50:50.7659561Z       "source_sha256": {
+2026-12-04T06:50:50.7659809Z         "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7660170Z         "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7660701Z         "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7661120Z         "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+2026-12-04T06:50:50.7661401Z       },
+2026-12-04T06:50:50.7661533Z       "command": [
+2026-12-04T06:50:50.7661678Z         "/usr/bin/python3",
+2026-12-04T06:50:50.7661914Z         "/tmp/opsim-recorder-compare-v_w7yscv/code/trial_capture.py",
+2026-12-04T06:50:50.7662154Z         "--output",
+2026-12-04T06:50:50.7662337Z         "/tmp/opsim-recorder-compare-v_w7yscv/capture",
+2026-12-04T06:50:50.7662560Z         "--participant",
+2026-12-04T06:50:50.7662763Z         "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN"
+2026-12-04T06:50:50.7662961Z       ],
+2026-12-04T06:50:50.7663099Z       "initial_output": {
+2026-12-04T06:50:50.7663337Z         "record": "/tmp/opsim-recorder-compare-v_w7yscv/capture/trial.json",
+2026-12-04T06:50:50.7663644Z         "state": "/tmp/opsim-recorder-compare-v_w7yscv/capture/state",
+2026-12-04T06:50:50.7663998Z         "input": "opsim arguments, note TEXT, or finish; choose commands using the operator guide",
+2026-12-04T06:50:50.7664314Z         "outside_gate_closed": false
+2026-12-04T06:50:50.7664491Z       },
+2026-12-04T06:50:50.7664628Z       "deployment": {
+2026-12-04T06:50:50.7664785Z         "arguments": [
+2026-12-04T06:50:50.7665009Z           "deploy",
+2026-12-04T06:50:50.7665174Z           "queue-backlog"
+2026-12-04T06:50:50.7665339Z         ],
+2026-12-04T06:50:50.7665489Z         "exit_code": 0,
+2026-12-04T06:50:50.7665734Z         "status": "executed",
+2026-12-04T06:50:50.7665929Z         "at": "2026-12-04T06:50:50.429390+00:00",
+2026-12-04T06:50:50.7667455Z         "stdout": "{\n  \"session\": \"28bdff97690f3b0c\",\n  \"directory\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c\",\n  \"url\": \"http://127.0.0.1:38123\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7668935Z         "stdout_sha256": "399650dcb0c19beb950db06a5c81568ab6b299a9a1b9800f924a5b98eb222d87",
+2026-12-04T06:50:50.7669224Z         "stdout_bytes": 565,
+2026-12-04T06:50:50.7669383Z         "stderr": "",
+2026-12-04T06:50:50.7669634Z         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T06:50:50.7669920Z         "stderr_bytes": 0,
+2026-12-04T06:50:50.7670104Z         "elapsed_seconds": 0.21415329800004201
+2026-12-04T06:50:50.7670289Z       },
+2026-12-04T06:50:50.7670430Z       "recorder_exit_code": 2,
+2026-12-04T06:50:50.7671083Z       "stdout": "{\"finished\": true, \"record\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/trial.json\", \"outside_gate_closed\": false, \"sessions_not_destroyed_by_participant\": [\"28bdff97690f3b0c\"]}\n",
+2026-12-04T06:50:50.7671605Z       "stderr": "",
+2026-12-04T06:50:50.7671750Z       "trial_report": {
+2026-12-04T06:50:50.7671971Z         "schema": "opsim-operator-capture/v2",
+2026-12-04T06:50:50.7672188Z         "started_at": "2026-12-04T06:50:50.428397+00:00",
+2026-12-04T06:50:50.7672484Z         "participant_alias_self_reported": "INTERNAL CLEANUP AUDIT - NOT OUTSIDE HUMAN",
+2026-12-04T06:50:50.7672773Z         "input_is_terminal": false,
+2026-12-04T06:50:50.7672960Z         "independence": "unverified",
+2026-12-04T06:50:50.7673152Z         "outside_gate_closed": false,
+2026-12-04T06:50:50.7673326Z         "source_sha256": {
+2026-12-04T06:50:50.7673568Z           "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7673927Z           "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7674294Z           "opsim.py": "8a7d2df8783bd352350dec92d934e08c7eb04241240909af5a4c0c9f7ae7e46a",
+2026-12-04T06:50:50.7674676Z           "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+2026-12-04T06:50:50.7674957Z         },
+2026-12-04T06:50:50.7675106Z         "source_git_commit": null,
+2026-12-04T06:50:50.7675278Z         "commands": [
+2026-12-04T06:50:50.7675425Z           {
+2026-12-04T06:50:50.7675560Z             "arguments": [
+2026-12-04T06:50:50.7675718Z               "deploy",
+2026-12-04T06:50:50.7675875Z               "queue-backlog"
+2026-12-04T06:50:50.7676025Z             ],
+2026-12-04T06:50:50.7676156Z             "exit_code": 0,
+2026-12-04T06:50:50.7676317Z             "status": "executed",
+2026-12-04T06:50:50.7676504Z             "at": "2026-12-04T06:50:50.429390+00:00",
+2026-12-04T06:50:50.7677971Z             "stdout": "{\n  \"session\": \"28bdff97690f3b0c\",\n  \"directory\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c\",\n  \"url\": \"http://127.0.0.1:38123\",\n  \"incident\": \"Queue completion alert: accepted work is pending while the HTTP process is alive.\",\n  \"config\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c/config.json\",\n  \"database\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c/queue.sqlite\",\n  \"log\": \"/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c/service.log\",\n  \"status\": \"deployed\"\n}\n",
+2026-12-04T06:50:50.7679516Z             "stdout_sha256": "399650dcb0c19beb950db06a5c81568ab6b299a9a1b9800f924a5b98eb222d87",
+2026-12-04T06:50:50.7679826Z             "stdout_bytes": 565,
+2026-12-04T06:50:50.7680009Z             "stderr": "",
+2026-12-04T06:50:50.7680289Z             "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-04T06:50:50.7680715Z             "stderr_bytes": 0,
+2026-12-04T06:50:50.7680928Z             "elapsed_seconds": 0.21415329800004201
+2026-12-04T06:50:50.7681129Z           }
+2026-12-04T06:50:50.7681269Z         ],
+2026-12-04T06:50:50.7681440Z         "notes": [],
+2026-12-04T06:50:50.7681626Z         "finished": true,
+2026-12-04T06:50:50.7681827Z         "ended_at": "2026-12-04T06:50:50.645596+00:00",
+2026-12-04T06:50:50.7682055Z         "source_sha256_at_end": {
+2026-12-04T06:50:50.7682333Z           "lab.py": "a537465f0691de7a85d4c9d2c2b52c790962c6e3d94aaa52217182c514bd3f8b",
+2026-12-04T06:50:50.7682724Z           "storage.py": "5d22160d110194035d7e0e142fff8578a4e0038fb647c1a5fe95d369dd3f628e",
+2026-12-04T06:50:50.7683114Z           "opsim.py": "384c1be3a5e78c2e0e7f26756706676a9ace08c8f2a630df0a1e4128b313193a",
+2026-12-04T06:50:50.7683513Z           "trial_capture.py": "e542dfff03fe5d0c26e7881a8ca7854302404e0677378bc4062ae91be0399214"
+2026-12-04T06:50:50.7683811Z         },
+2026-12-04T06:50:50.7683974Z         "source_read_errors": {},
+2026-12-04T06:50:50.7684187Z         "source_unchanged_at_end": false,
+2026-12-04T06:50:50.7684469Z         "error": "source changed or became unreadable; captured trial is invalid",
+2026-12-04T06:50:50.7684773Z         "sessions_not_destroyed_by_participant": [
+2026-12-04T06:50:50.7684994Z           "28bdff97690f3b0c"
+2026-12-04T06:50:50.7685173Z         ],
+2026-12-04T06:50:50.7685391Z         "recorder_cleanup": [
+2026-12-04T06:50:50.7685584Z           {
+2026-12-04T06:50:50.7685756Z             "session": "28bdff97690f3b0c",
+2026-12-04T06:50:50.7685972Z             "exit_code": 0,
+2026-12-04T06:50:50.7686197Z             "method": "startup-loaded pidfd ownership checks",
+2026-12-04T06:50:50.7686463Z             "status": "destroyed",
+2026-12-04T06:50:50.7686797Z             "evidence_retained": "/tmp/opsim-recorder-compare-v_w7yscv/capture/state/28bdff97690f3b0c"
+2026-12-04T06:50:50.7687123Z           }
+2026-12-04T06:50:50.7687283Z         ],
+2026-12-04T06:50:50.7687449Z         "status": "invalid_run"
+2026-12-04T06:50:50.7687640Z       },
+2026-12-04T06:50:50.7687830Z       "owned_service_alive_after_recorder_exit": false,
+2026-12-04T06:50:50.7688082Z       "expected_cleanup_contract_pass": true,
+2026-12-04T06:50:50.7688320Z       "observed_cleanup_contract_pass": true,
+2026-12-04T06:50:50.7688547Z       "expectation_matched": true,
+2026-12-04T06:50:50.7688843Z       "audit_driver_final_cleanup": "stop_owned with original captured identity"
+2026-12-04T06:50:50.7689123Z     }
+2026-12-04T06:50:50.7689280Z   ],
+2026-12-04T06:50:50.7689443Z   "passed": true,
+2026-12-04T06:50:50.7689625Z   "outside_gate_closed": false
+2026-12-04T06:50:50.7689811Z }
+2026-12-04T06:50:50.7689903Z 
+2026-12-04T06:50:50.7763855Z Post job cleanup.
+2026-12-04T06:50:50.8420078Z [command]/usr/bin/git version
+2026-12-04T06:50:50.8447769Z git version 2.56.1
+2026-12-04T06:50:50.8469775Z Temporarily overriding HOME='/home/runner/work/_temp/18dcde22-d6d0-43c2-9dec-bc161a511ec9' before making global git config changes
+2026-12-04T06:50:50.8470898Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-04T06:50:50.8473316Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/opsim/opsim
+2026-12-04T06:50:50.8494313Z Removing SSH command configuration
+2026-12-04T06:50:50.8498696Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-04T06:50:50.8522606Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-04T06:50:50.8705272Z Removing HTTP extra header
+2026-12-04T06:50:50.8713599Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-04T06:50:50.8738186Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-04T06:50:50.8917296Z Removing includeIf entries pointing to credentials config files
+2026-12-04T06:50:50.8921131Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-04T06:50:50.8941329Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-04T06:50:50.9230040Z Cleaning up orphan processes

@@ -1,0 +1,48 @@
+{
+  "case": "split_receipt_retry",
+  "schema": "opsim_it_a95ac6bbdfb93ba6",
+  "expected_exit": 1,
+  "mode": "split",
+  "cut": "after_receipt",
+  "matched": true,
+  "workers": [
+    {
+      "pid": 2926,
+      "exit_code": -9,
+      "stopped": true
+    },
+    {
+      "pid": 2932,
+      "exit_code": 0,
+      "stopped": true
+    },
+    {
+      "pid": 2938,
+      "exit_code": 0,
+      "stopped": true
+    }
+  ],
+  "cleanup": true,
+  "forced_worker_exit": -9,
+  "at_crash": {
+    "effects": [],
+    "jobs": [
+      {
+        "id": 1,
+        "status": "doing"
+      }
+    ]
+  },
+  "all_jobs_succeeded": true,
+  "jobs_after_repair": [
+    {
+      "id": 1,
+      "status": "succeeded"
+    }
+  ],
+  "exit_code": 1,
+  "verdict": "violated",
+  "stdout": "{\n  \"schema\": \"opsim-recovery-check/v1\",\n  \"scope\": \"opsim_it_a95ac6bbdfb93ba6\",\n  \"status\": \"violated\",\n  \"contract_pass\": false,\n  \"violations\": [\n    {\n      \"checkpoint\": \"after_repair\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": []\n    },\n    {\n      \"checkpoint\": \"after_restart\",\n      \"code\": \"lost_acknowledged_work\",\n      \"id\": \"operation-0001\",\n      \"expected_payload\": \"business-effect:17\",\n      \"observed_payloads\": []\n    }\n  ],\n  \"acknowledged_operations\": 1,\n  \"indeterminate_operations\": 0,\n  \"checkpoints\": [\n    \"after_repair\",\n    \"after_restart\"\n  ],\n  \"independence\": \"unverified\",\n  \"outside_gate_closed\": false,\n  \"limits\": [\n    \"caller-supplied evidence; completeness, origin and snapshot consistency are unverified\",\n    \"finite quiescent scope; no load, timing, linearizability or physical durability claim\",\n    \"does not check authentication, retry HTTP behavior or operational readiness\"\n  ],\n  \"input_sha256\": \"8de17d3b086e8d538a254bbb306510b47635ad439f220d10a812dd809d69ccd6\",\n  \"checker_sha256\": \"f18f72cbcf309251e6d74d9e0d0379b4ddbfc3a74dbe7475aebdd40e8dddc45e\"\n}\n",
+  "stderr": "",
+  "source_witness_unchanged": true
+}

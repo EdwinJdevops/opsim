@@ -1,0 +1,9 @@
+case,queue_succeeded,effects_after_repair,effects_after_restart,expected_exit,observed_exit,data_verdict,cleanup
+healthy,True,1,1,0,0,satisfied,True
+retry_before_effect,True,1,1,0,0,satisfied,True
+retry_after_effect,True,2,2,1,1,violated,True
+atomic_receipt_retry,True,1,1,0,0,satisfied,True
+retrofit_without_reconciliation,True,2,2,1,1,violated,True
+reconcile_then_retry,True,1,1,0,0,satisfied,True
+split_receipt_retry,True,0,0,1,1,violated,True
+no_repair,False,0,0,1,1,violated,True

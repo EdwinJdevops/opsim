@@ -1,0 +1,10 @@
+{
+  "job_id": 1,
+  "operations": [
+    {
+      "id": "operation-0001",
+      "payload": "business-effect:17",
+      "acknowledged": true
+    }
+  ]
+}

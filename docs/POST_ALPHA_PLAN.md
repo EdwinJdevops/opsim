@@ -73,11 +73,12 @@ the failed invariant and expected legitimate/unsafe outcomes before coding it.
 Use only components needed to reproduce that mechanism and measure actual setup,
 resource use and cleanup on the advertised runtime.
 
-A candidate involving an HTTP operation, an actual PostgreSQL backend and a
-separate worker could exercise an ambiguous commit/retry boundary. It is not yet
-selected or implemented. Adding containers without a distinct failure mechanism,
-client witness and adversarial checks would enlarge maintenance without proving
-that this evaluator measures useful work.
+The optional [Procrastinate/PostgreSQL integration](PROCRASTINATE_INTEGRATION.md)
+now exercises the business-effect/queue-completion boundary with real worker
+processes. Its declared cases include unsafe retries, idempotency retrofit and
+reconciliation before retry. All eight expected outcomes matched on hosted
+execution. It is an internal technical experiment with a task application authored
+here; an outside user's application, repeat use and demand remain unvalidated.
 
 For any future hiring study, define the target job/tasks, administration and
 scoring rules, assessor agreement and appropriate validity evidence with qualified

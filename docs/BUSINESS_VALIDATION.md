@@ -11,6 +11,14 @@ catalog or a validated product pivot. Its next gate is an outside team exporting
 its own application's evidence and choosing to retain the check for a named task.
 The alpha pilot and independent review gates remain open.
 
+2026-12-04: a [Procrastinate/PostgreSQL integration](PROCRASTINATE_INTEGRATION.md)
+now demonstrates three queue-success outcomes that violate the data contract
+and a reconciliation-before-retry procedure that preserves the observed effect.
+This is technical evidence, not customer validation. The proposed job is to let
+a team check its own queue-recovery procedure in CI against business-operation
+evidence. A team must still supply its application/runbook, review adapter
+assumptions and choose to retain the check. No economic benefit is established.
+
 ## Proposed initial users
 
 | User | Proposed job | Current evidence | Missing evidence |

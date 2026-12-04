@@ -83,8 +83,21 @@ python3 recovery_check.py evidence/portable-checker-20261203/resume_worker/evide
 The report distinguishes satisfied data obligations, concrete violations and
 invalid evidence (exits 0, 1 and 2). A satisfied data contract does not establish
 authentication, retry HTTP behavior, complete recovery or a trusted source for
-the supplied evidence. No external application integration or demand is proven.
+the supplied evidence. A real Procrastinate/PostgreSQL integration now runs
+internally; outside-team application integration and demand remain unproven.
 See the [schema, adapter obligations and limits](docs/PORTABLE_CHECKER.md).
+
+## Recovery procedures on a real queue — main only
+
+The optional [Procrastinate/PostgreSQL experiment](docs/PROCRASTINATE_INTEGRATION.md)
+matched eight declared crash/retry outcomes. In three cases the queue reports
+success while its data contract fails. A reconciliation-before-retry case
+preserves one effect. These are constructed application-level failures, not
+upstream bug claims. The pinned hosted run passed all four jobs.
+
+Review the [captured outcomes](evidence/procrastinate-20261204/review.json)
+without running PostgreSQL. The live experiment has optional hash-locked
+dependencies; the core remains standard-library-only and the alpha stays frozen.
 
 ## What the exercise checks
 

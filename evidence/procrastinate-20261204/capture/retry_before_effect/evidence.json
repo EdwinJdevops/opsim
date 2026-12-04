@@ -1,0 +1,33 @@
+{
+  "schema": "opsim-recovery-evidence/v1",
+  "scope": "opsim_it_615a6546911e5789",
+  "operations": [
+    {
+      "id": "operation-0001",
+      "payload": "business-effect:17",
+      "acknowledged": true
+    }
+  ],
+  "observations": [
+    {
+      "checkpoint": "after_repair",
+      "effects": [
+        {
+          "id": "operation-0001",
+          "payload": "business-effect:17"
+        }
+      ],
+      "pending": []
+    },
+    {
+      "checkpoint": "after_restart",
+      "effects": [
+        {
+          "id": "operation-0001",
+          "payload": "business-effect:17"
+        }
+      ],
+      "pending": []
+    }
+  ]
+}

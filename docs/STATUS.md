@@ -1,10 +1,25 @@
 # Status snapshot
 
-Updated: 2026-12-03. Version: 0.1.0-alpha.1 experimental prerelease.
+Updated: 2026-12-04. Published version: 0.1.0-alpha.1 experimental prerelease;
+main includes later development components.
 
 ## Current implementation and validation
 
-The latest [hosted validation](HOSTED_VALIDATION_20261203.md) passed all three
+The new [Procrastinate/PostgreSQL integration](PROCRASTINATE_INTEGRATION.md)
+matched eight declared recovery outcomes in both initial and pinned-image hosted
+runs. The final [run](https://github.com/EdwinJdevops/opsim/actions/runs/47284361221)
+at `e7036df77416c96835b83e33b315e1a12e0334d7` passed all four jobs, including
+the existing 54-test suite and 13-case original repair matrix. Three cases made
+the queue report success while losing or duplicating a business effect; the
+checker rejected those outcomes. Reconciliation before retry preserved one effect.
+All worker/schema cleanup, source/input hashes, pinned image/dependencies and
+eight local read-only rechecks are in the [review record](../evidence/procrastinate-20261204/review.json).
+This is internal integration of a real third-party queue with a task application
+authored here. No upstream defect, endorsement, outside-team application, adoption,
+independent review, database restart or power-loss validation is claimed. Checked
+review/pilot issues still contain no outside result on 2026-12-04.
+
+The earlier [hosted validation](HOSTED_VALIDATION_20261203.md) passed all three
 jobs at `3bdf5f97fb1b95f2c9d0d31b3e809892551f17e9`: 54 tests, the 13-case full
 matrix, eight portable-checker outcomes, four process-crash outcomes, four paired
 recorder outcomes, real bounded-filesystem ENOSPC, three scoped synchronization

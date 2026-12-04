@@ -9,12 +9,65 @@ on:
       - 'faults/**'
       - 'review/**'
       - 'audit/**'
+      - 'integrations/**'
       - '.github/workflows/validate.yml'
 
 permissions:
   contents: read
 
 jobs:
+  procrastinate-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: opsim
+          POSTGRES_DB: opsim_integration
+          POSTGRES_PASSWORD: opsim-disposable-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U opsim -d opsim_integration"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGDATABASE: opsim_integration
+      PGUSER: opsim
+      PGPASSWORD: opsim-disposable-test-only
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install isolated integration dependencies
+        run: |
+          python3 -m venv .venv-procrastinate
+          .venv-procrastinate/bin/python -m pip install --require-hashes -r integrations/procrastinate/requirements.txt
+      - name: Record actual PostgreSQL image digest
+        run: docker image inspect postgres:17 --format '{{json .RepoDigests}}'
+      - name: Exercise declared worker-crash and recovery procedures
+        run: .venv-procrastinate/bin/python integrations/procrastinate/scenario.py --output evidence/github-procrastinate
+      - name: Retain complete integration evidence
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('evidence/github-procrastinate')
+          files = {str(p.relative_to(root)): p.read_text() for p in sorted(root.rglob('*'))
+                   if p.is_file() and p.suffix in ('.json', '.log')} if root.exists() else {}
+          print('OPSIM_PROCRASTINATE_EVIDENCE_BEGIN')
+          print(json.dumps({'schema': 'opsim-ci-procrastinate-evidence/v1', 'files': files}, indent=2))
+          print('OPSIM_PROCRASTINATE_EVIDENCE_END')
+          if not files:
+              raise SystemExit('Integration evidence absent; no execution result can be claimed.')
+          PY
+
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 8
     services:
       postgres:
-        image: postgres:17
+        image: postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
         env:
           POSTGRES_USER: opsim
           POSTGRES_DB: opsim_integration
@@ -49,7 +49,7 @@ jobs:
           python3 -m venv .venv-procrastinate
           .venv-procrastinate/bin/python -m pip install --require-hashes -r integrations/procrastinate/requirements.txt
       - name: Record actual PostgreSQL image digest
-        run: docker image inspect postgres:17 --format '{{json .RepoDigests}}'
+        run: docker image inspect postgres@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9 --format '{{json .RepoDigests}}'
       - name: Exercise declared worker-crash and recovery procedures
         run: .venv-procrastinate/bin/python integrations/procrastinate/scenario.py --output evidence/github-procrastinate
       - name: Retain complete integration evidence
